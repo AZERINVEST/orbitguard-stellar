@@ -1,0 +1,396 @@
+{
+  "projectId": "8754641005394953817",
+  "response": {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+          "visibility": [
+            "model"
+          ]
+        }
+      },
+      "content": [
+        {
+          "text": "{\"projectId\":\"8754641005394953817\",\"sessionId\":\"3549412776323761225\",\"outputComponents\":[{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/8754641005394953817/files/24dfc52655424d0cba24820d9b5b26db\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/8754641005394953817/files/24dfc52655424d0cba24820d9b5b26db:download\"},\"htmlCode\":{\"name\":\"projects/8754641005394953817/files/ad7d3778b3a44cd5b25b23b65c580016\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/8754641005394953817/files/ad7d3778b3a44cd5b25b23b65c580016:download\",\"mimeType\":\"text/html\"},\"id\":\"ce20b6e7278c4a4085b85eb67a0452e2\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2858\",\"title\":\"OrbitGuard \u2014 Proof Center\",\"prompt\":\"Design Screen 2 of \\\"OrbitGuard\\\" \u2014 the Public Cryptographic Proof Center (/proof) for our Stellar Soroban Delegated Policy Vault on Stellar Testnet.\\n\\nReuse the exact \\\"Orbital Telemetry\\\" dark-mode aesthetic (#050914 canvas, #0B1222 glass cards, #1E293B 1px borders, #00E5C3 electric cyan, #FFB800 amber, #10B981 emerald, #EF4444 crimson, Space Grotesk + JetBrains Mono).\\n\\nLayout (Desktop 1440px):\\n1. Same Top Navigation Bar with \\\"Proof Center\\\" active (highlighted with electric cyan underline), \\\"STELLAR TESTNET \u00b7 SOROBAN\\\" live pulse badge, and \\\"Verify Live RPC\\\" refresh button.\\n2. Cryptographic Verification Header Banner:\\n   - Contract ID: CAR2ETEU6YEYTSHOC3YHBLK24EK75U5THOHU2X6RRWHVQYJHQYR7KKIR (with copy icon)\\n   - WASM SHA-256: 96ac27f9644703a626eecec7dffa8919989d4f3787be8276f167414ecb4b6ffd (7,819 bytes)\\n   - Live Ledger badge + Direct links to \\\"Stellar Lab \u2197\\\" & \\\"Stellar Expert \u2197\\\".\\n3. Verified On-Chain Transaction Ledger Table (6 real Testnet transactions):\\n   - Columns: Step, Description, Transaction Hash (monospace), Status (\\\"CONFIRMED\\\" emerald pill), Explorer Link (\\\"Stellar Expert \u2197\\\").\\n   - Rows:\\n     1) wasm_upload | Upload compiled Soroban policy vault WASM | 96ac...6ffd | CONFIRMED | Stellar Expert \u2197\\n     2) contract_deploy | Deploy OrbitGuard vault contract instance | 4e8b...19a2 | CONFIRMED | Stellar Expert \u2197\\n     3) init_vault | Initialize vault owner & SAC token (CDLZ...CYSC) | 7c12...8f30 | CONFIRMED | Stellar Expert \u2197\\n     4) fund_vault_200_xlm | Fund vault with 200.00 XLM on Testnet | a39d...4b11 | CONFIRMED | Stellar Expert \u2197\\n     5) set_agent_policy_15tx_25day | Set delegated agent policy (15 XLM/tx, 25 XLM/day) | f02e...9c44 | CONFIRMED | Stellar Expert \u2197\\n     6) live_agent_spend_15_xlm | Execute verified 15.00 XLM agent payment | 8b51...2d07 | CONFIRMED | Stellar Expert \u2197\\n4. Two-Column Verification Grid below:\\n   - Left: \\\"Verified On-Chain Attack Rejections\\\" \u2014 Two crisp red-accented security cards proving real Soroban contract errors:\\n     * HostError: Error(Contract, #9) \u2014 ExceedsDailyCap (12 XLM attempted when 10 XLM remained)\\n     * HostError: Error(Contract, #6) \u2014 RecipientNotAllowed (unapproved rogue address GCSF4...LJDT)\\n     Each card has a \\\"Re-Verify Live on Testnet\\\" button.\\n   - Right: \\\"Honest Real-vs-Simulated Transparency Matrix\\\" \u2014 Clean 4-row audit table clearly distinguishing LIVE ON-CHAIN WASM, LIVE RPC READ, LIVE SOROBAN SIMULATION, and WALLET/PREVIEW so judges trust every single claim immediately.\",\"name\":\"projects/8754641005394953817/screens/ce20b6e7278c4a4085b85eb67a0452e2\",\"theme\":{\"colorMode\":\"DARK\",\"font\":\"SPACE_GROTESK\",\"roundness\":\"ROUND_FOUR\",\"customColor\":\"#00e5c3\",\"headlineFont\":\"SPACE_GROTESK\",\"bodyFont\":\"INTER\",\"labelFont\":\"JETBRAINS_MONO\",\"namedColors\":{\"on_primary_container\":\"#006152\",\"tertiary_container\":\"#55e4a8\",\"on_error_container\":\"#ffdad6\",\"tertiary_fixed_dim\":\"#4edea3\",\"inverse_primary\":\"#006b5a\",\"primary_container\":\"#00e5c3\",\"secondary_fixed\":\"#ffdea8\",\"on_background\":\"#dee2f3\",\"tertiary\":\"#85ffc6\",\"secondary_container\":\"#feb700\",\"surface_tint\":\"#00dfbe\",\"inverse_surface\":\"#dee2f3\",\"surface_container_highest\":\"#303541\",\"surface_container_lowest\":\"#090e19\",\"on_primary_fixed_variant\":\"#005143\",\"surface_container_high\":\"#252a36\",\"secondary_fixed_dim\":\"#ffba20\",\"surface_variant\":\"#303541\",\"on_tertiary\":\"#003824\",\"on_surface\":\"#dee2f3\",\"on_tertiary_container\":\"#006343\",\"on_secondary\":\"#412d00\",\"primary\":\"#70ffe0\",\"on_secondary_container\":\"#6b4b00\",\"inverse_on_surface\":\"#2c303d\",\"outline_variant\":\"#3b4a45\",\"background\":\"#0e131f\",\"on_surface_variant\":\"#b9cac4\",\"on_error\":\"#690005\",\"on_primary_fixed\":\"#00201a\",\"surface_container\":\"#1b1f2b\",\"on_primary\":\"#00382e\",\"primary_fixed\":\"#42fdda\",\"surface\":\"#0e131f\",\"surface_dim\":\"#0e131f\",\"on_tertiary_fixed_variant\":\"#005236\",\"tertiary_fixed\":\"#6ffbbe\",\"on_secondary_fixed\":\"#271900\",\"on_tertiary_fixed\":\"#002113\",\"secondary\":\"#ffdb9d\",\"error_container\":\"#93000a\",\"surface_bright\":\"#343946\",\"surface_container_low\":\"#171b27\",\"outline\":\"#84948f\",\"error\":\"#ffb4ab\",\"primary_fixed_dim\":\"#00dfbe\",\"on_secondary_fixed_variant\":\"#5e4200\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#00e5c3\",\"overrideSecondaryColor\":\"#ffb800\",\"overrideTertiaryColor\":\"#10b981\",\"overrideNeutralColor\":\"#050914\",\"spacingScale\":2,\"typography\":{\"body-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"18px\"},\"body-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"display-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.02em\"},\"headline-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"36px\",\"fontWeight\":\"600\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"},\"display-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"headline-sm\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"},\"label-sm\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"11px\",\"fontWeight\":\"400\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.05em\"},\"body-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"headline-md\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"24px\",\"fontWeight\":\"600\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"label-lg\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.02em\"},\"headline-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"26px\",\"fontWeight\":\"600\",\"lineHeight\":\"34px\",\"letterSpacing\":\"-0.015em\"},\"label-md\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.04em\"}},\"spacing\":{\"space-md\":\"1rem\",\"space-sm\":\"0.5rem\",\"margin\":\"2rem\",\"gutter\":\"1.5rem\",\"space-xs\":\"0.25rem\",\"space-xl\":\"2.5rem\",\"space-lg\":\"1.5rem\"},\"headlineFontFamily\":\"Space Grotesk\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"JetBrains Mono\"},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/60fc8507bca34d43956621dd4640fd61\",\"designSystem\":{\"displayName\":\"Orbital Telemetry\",\"styleGuidelines\":\"## Brand & Style\\n\\nThis design system is engineered for institutional crypto treasurers, protocol engineers, and autonomous AI agent operators managing delegated policy vaults on Stellar Testnet. The interface must evoke absolute operational trust, cryptographic precision, and real-time situational awareness\u2014eliminating visual noise so critical spending caps, agent permissions, and Soroban RPC receipts are immediately legible.\\n\\nThe aesthetic blends **Minimalism** with **Glassmorphism** and **High-Contrast Dark Mode**:\\n- **Minimalism:** Generous whitespace, strict typographic hierarchy, and zero decorative clutter.\\n- **Glassmorphism:** Elevated slate glass surfaces (`#0B1222`) layered over a deep space obsidian/navy canvas (`#050914`), separated by crisp 1px borders (`#1E293B`).\\n- **High-Contrast Dark Mode:** Electric orbital cyan (`#00E5C3`) and warm amber (`#FFB800`) cut through the dark canvas to highlight live on-chain telemetry and financial thresholds without fatiguing the eye during extended monitoring.\\n\\n## Layout & Spacing\\n\\nThis design system uses a **12-column fluid grid** with generous breathing room to prevent dense financial and cryptographic data from feeling claustrophobic.\\n\\n- **Desktop (`\\u003e=1280px`):** 12-column grid with `2rem` outer margins and `1.5rem` gutters. Primary vault telemetry spans 8 columns, paired with a 4-column live RPC receipt feed.\\n- **Tablet (`768px\u20131279px`):** 8-column grid with `1.5rem` margins and `1.25rem` gutters. Side-by-side policy panels stack into full-width rows.\\n- **Mobile (`\\u003c768px`):** 4-column grid with `1rem` margins and `1rem` gutters. Multi-column metric cards collapse into a single vertical stack with `1rem` (`space-md`) vertical gaps.\\n\\n## Elevation & Depth\\n\\nVisual hierarchy is conveyed through **Glassmorphism** and **Low-Contrast Outlines** rather than heavy drop shadows:\\n- **Base Canvas (`#050914`):** The deepest layer, representing the application background.\\n- **Elevated Slate Glass (`#0B1222` at 85% opacity with `backdrop-filter: blur(12px)`):** Used for policy cards, agent drawers, and telemetry panels, bounded by a crisp 1px `#1E293B` border.\\n- **Interactive / Active States:** Hovering or focusing an interactive surface brightens the 1px border to `#334155` or `#00E5C3` (for primary actions), accompanied by a subtle, diffused `0 0 20px rgba(0, 229, 195, 0.08)` ambient glow.\\n\\n## Components\\n\\n- **Buttons:** Primary actions use `#00E5C3` fill with `#050914` bold text (`Space Grotesk` or `Inter`, `0.5rem` radius). Secondary actions use transparent backgrounds with a 1px `#1E293B` border and `#F8FAFC` text. Destructive/Freeze Vault actions use `#EF4444` with a subtle crimson border.\\n- **Chips & Status Badges:** Compact `0.25rem` radius pills using `JetBrains Mono` (`label-sm`). `ALLOWED` / `VERIFIED` states use `#10B981` text on a 10% emerald tint; `BLOCKED` / `FROZEN` states use `#EF4444` on a 10% crimson tint; `CAP WARNING` uses `#FFB800` on a 10% amber tint.\\n- **Lists (RPC Receipts & Agent Policies):** Rows separated by 1px `#1E293B` dividers with generous `1rem` (`space-md`) vertical padding. Stellar addresses and transaction hashes are truncated cleanly with a one-click copy icon.\\n- **Checkboxes & Radio Buttons:** 1px `#334155` borders on `#050914` backgrounds; checked states fill with `#00E5C3` and a `#050914` checkmark.\\n- **Input Fields:** `#050914` recessed backgrounds with 1px `#1E293B` borders, `0.5rem` radius, and `JetBrains Mono` for XLM amounts and Stellar public keys. Focus rings use `#00E5C3`.\\n- **Cards:** `#0B1222` slate glass with `0.75rem` radius, 1px `#1E293B` border, and `1.5rem` (`space-lg`) internal padding.\\n- **Domain-Specific Components:**\\n  - **Policy Cap Meter:** A sleek horizontal progress bar tracking spent vs. delegated XLM, transitioning from `#00E5C3` to `#FFB800` at 80% utilization and `#EF4444` at 100%.\\n  - **Soroban RPC Receipt Drawer:** A slide-over glass panel displaying raw contract invocation parameters, ledger sequence, and fee breakdown in `JetBrains Mono`.\",\"theme\":{\"colorMode\":\"DARK\",\"font\":\"SPACE_GROTESK\",\"roundness\":\"ROUND_FOUR\",\"customColor\":\"#00e5c3\",\"headlineFont\":\"SPACE_GROTESK\",\"bodyFont\":\"INTER\",\"labelFont\":\"JETBRAINS_MONO\",\"namedColors\":{\"background\":\"#0e131f\",\"inverse_primary\":\"#006b5a\",\"on_tertiary_fixed_variant\":\"#005236\",\"on_secondary_fixed_variant\":\"#5e4200\",\"secondary_container\":\"#feb700\",\"inverse_surface\":\"#dee2f3\",\"on_error_container\":\"#ffdad6\",\"surface_bright\":\"#343946\",\"tertiary\":\"#85ffc6\",\"tertiary_container\":\"#55e4a8\",\"tertiary_fixed_dim\":\"#4edea3\",\"primary_container\":\"#00e5c3\",\"tertiary_fixed\":\"#6ffbbe\",\"secondary_fixed\":\"#ffdea8\",\"secondary\":\"#ffdb9d\",\"on_tertiary\":\"#003824\",\"surface_variant\":\"#303541\",\"outline\":\"#84948f\",\"on_tertiary_container\":\"#006343\",\"on_primary\":\"#00382e\",\"surface_container_high\":\"#252a36\",\"secondary_fixed_dim\":\"#ffba20\",\"on_background\":\"#dee2f3\",\"surface\":\"#0e131f\",\"error\":\"#ffb4ab\",\"on_surface_variant\":\"#b9cac4\",\"outline_variant\":\"#3b4a45\",\"surface_container\":\"#1b1f2b\",\"primary_fixed\":\"#42fdda\",\"on_primary_fixed_variant\":\"#005143\",\"on_secondary_container\":\"#6b4b00\",\"on_secondary\":\"#412d00\",\"on_primary_container\":\"#006152\",\"on_primary_fixed\":\"#00201a\",\"on_error\":\"#690005\",\"inverse_on_surface\":\"#2c303d\",\"on_surface\":\"#dee2f3\",\"primary\":\"#70ffe0\",\"primary_fixed_dim\":\"#00dfbe\",\"error_container\":\"#93000a\",\"surface_container_low\":\"#171b27\",\"surface_dim\":\"#0e131f\",\"surface_tint\":\"#00dfbe\",\"on_secondary_fixed\":\"#271900\",\"on_tertiary_fixed\":\"#002113\",\"surface_container_highest\":\"#303541\",\"surface_container_lowest\":\"#090e19\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#00e5c3\",\"overrideSecondaryColor\":\"#ffb800\",\"overrideTertiaryColor\":\"#10b981\",\"overrideNeutralColor\":\"#050914\",\"spacingScale\":2,\"typography\":{\"label-md\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.04em\"},\"label-lg\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.02em\"},\"body-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"label-sm\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"11px\",\"fontWeight\":\"400\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.05em\"},\"body-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"18px\"},\"display-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"headline-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"26px\",\"fontWeight\":\"600\",\"lineHeight\":\"34px\",\"letterSpacing\":\"-0.015em\"},\"headline-md\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"24px\",\"fontWeight\":\"600\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"headline-sm\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"},\"headline-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"36px\",\"fontWeight\":\"600\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"},\"body-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"display-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.02em\"}},\"spacing\":{\"space-xs\":\"0.25rem\",\"space-xl\":\"2.5rem\",\"space-lg\":\"1.5rem\",\"gutter\":\"1.5rem\",\"margin\":\"2rem\",\"space-md\":\"1rem\",\"space-sm\":\"0.5rem\"},\"headlineFontFamily\":\"Space Grotesk\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"JetBrains Mono\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"I've designed **OrbitGuard \u2014 Proof Center (`/proof`)** (`OrbitGuard \u2014 Proof Center`) using the **Orbital Telemetry** design system and shared navigation bar:\\n\\n1. **Top Navigation Bar**: Features **Proof Center** as the active route, the **STELLAR TESTNET \u00b7 SOROBAN** live pulse badge, and the **Verify Live RPC** refresh action.\\n2. **Cryptographic Verification Header Banner**: Displays the Contract ID (`CAR2ETEU6YEYTSHOC3YHBLK24EK75U5THOHU2X6RRWHVQYJHQYR7KKIR`), WASM SHA-256 (`96ac27f9644703a626eecec7dffa8919989d4f3787be8276f167414ecb4b6ffd`, 7,819 bytes), a live ledger badge, and direct links to **Stellar Lab** and **Stellar Expert**.\\n3. **Verified On-Chain Transaction Ledger**: A 6-row monospace ledger table covering `wasm_upload`, `contract_deploy`, `init_vault`, `fund_vault_200_xlm`, `set_agent_policy_15tx_25day`, and `live_agent_spend_15_xlm` with **CONFIRMED** emerald status pills and explorer links.\\n4. **Two-Column Verification Grid**:\\n   - **Verified On-Chain Attack Rejections**: Red-accented security cards for `HostError: Error(Contract, #9) \u2014 ExceedsDailyCap` and `HostError: Error(Contract, #6) \u2014 RecipientNotAllowed`, each with a **Re-Verify Live on Testnet** button.\\n   - **Honest Real-vs-Simulated Transparency Matrix**: A 4-row audit table distinguishing **LIVE ON-CHAIN WASM**, **LIVE RPC READ**, **LIVE SOROBAN SIMULATION**, and **WALLET / PREVIEW**.\"},{\"suggestion\":\"Design the Agent Simulator screen (/simulator)\"},{\"suggestion\":\"Refine the Proof Center layout or copy\"},{\"suggestion\":\"Add interactive RPC verification modal state\"}]}",
+          "type": "text"
+        }
+      ],
+      "structuredContent": {
+        "outputComponents": [
+          {
+            "design": {
+              "screens": [
+                {
+                  "designSystem": {
+                    "designSystem": {
+                      "displayName": "Orbital Telemetry",
+                      "styleGuidelines": "## Brand & Style\n\nThis design system is engineered for institutional crypto treasurers, protocol engineers, and autonomous AI agent operators managing delegated policy vaults on Stellar Testnet. The interface must evoke absolute operational trust, cryptographic precision, and real-time situational awareness\u2014eliminating visual noise so critical spending caps, agent permissions, and Soroban RPC receipts are immediately legible.\n\nThe aesthetic blends **Minimalism** with **Glassmorphism** and **High-Contrast Dark Mode**:\n- **Minimalism:** Generous whitespace, strict typographic hierarchy, and zero decorative clutter.\n- **Glassmorphism:** Elevated slate glass surfaces (`#0B1222`) layered over a deep space obsidian/navy canvas (`#050914`), separated by crisp 1px borders (`#1E293B`).\n- **High-Contrast Dark Mode:** Electric orbital cyan (`#00E5C3`) and warm amber (`#FFB800`) cut through the dark canvas to highlight live on-chain telemetry and financial thresholds without fatiguing the eye during extended monitoring.\n\n## Layout & Spacing\n\nThis design system uses a **12-column fluid grid** with generous breathing room to prevent dense financial and cryptographic data from feeling claustrophobic.\n\n- **Desktop (`>=1280px`):** 12-column grid with `2rem` outer margins and `1.5rem` gutters. Primary vault telemetry spans 8 columns, paired with a 4-column live RPC receipt feed.\n- **Tablet (`768px\u20131279px`):** 8-column grid with `1.5rem` margins and `1.25rem` gutters. Side-by-side policy panels stack into full-width rows.\n- **Mobile (`<768px`):** 4-column grid with `1rem` margins and `1rem` gutters. Multi-column metric cards collapse into a single vertical stack with `1rem` (`space-md`) vertical gaps.\n\n## Elevation & Depth\n\nVisual hierarchy is conveyed through **Glassmorphism** and **Low-Contrast Outlines** rather than heavy drop shadows:\n- **Base Canvas (`#050914`):** The deepest layer, representing the application background.\n- **Elevated Slate Glass (`#0B1222` at 85% opacity with `backdrop-filter: blur(12px)`):** Used for policy cards, agent drawers, and telemetry panels, bounded by a crisp 1px `#1E293B` border.\n- **Interactive / Active States:** Hovering or focusing an interactive surface brightens the 1px border to `#334155` or `#00E5C3` (for primary actions), accompanied by a subtle, diffused `0 0 20px rgba(0, 229, 195, 0.08)` ambient glow.\n\n## Components\n\n- **Buttons:** Primary actions use `#00E5C3` fill with `#050914` bold text (`Space Grotesk` or `Inter`, `0.5rem` radius). Secondary actions use transparent backgrounds with a 1px `#1E293B` border and `#F8FAFC` text. Destructive/Freeze Vault actions use `#EF4444` with a subtle crimson border.\n- **Chips & Status Badges:** Compact `0.25rem` radius pills using `JetBrains Mono` (`label-sm`). `ALLOWED` / `VERIFIED` states use `#10B981` text on a 10% emerald tint; `BLOCKED` / `FROZEN` states use `#EF4444` on a 10% crimson tint; `CAP WARNING` uses `#FFB800` on a 10% amber tint.\n- **Lists (RPC Receipts & Agent Policies):** Rows separated by 1px `#1E293B` dividers with generous `1rem` (`space-md`) vertical padding. Stellar addresses and transaction hashes are truncated cleanly with a one-click copy icon.\n- **Checkboxes & Radio Buttons:** 1px `#334155` borders on `#050914` backgrounds; checked states fill with `#00E5C3` and a `#050914` checkmark.\n- **Input Fields:** `#050914` recessed backgrounds with 1px `#1E293B` borders, `0.5rem` radius, and `JetBrains Mono` for XLM amounts and Stellar public keys. Focus rings use `#00E5C3`.\n- **Cards:** `#0B1222` slate glass with `0.75rem` radius, 1px `#1E293B` border, and `1.5rem` (`space-lg`) internal padding.\n- **Domain-Specific Components:**\n  - **Policy Cap Meter:** A sleek horizontal progress bar tracking spent vs. delegated XLM, transitioning from `#00E5C3` to `#FFB800` at 80% utilization and `#EF4444` at 100%.\n  - **Soroban RPC Receipt Drawer:** A slide-over glass panel displaying raw contract invocation parameters, ledger sequence, and fee breakdown in `JetBrains Mono`.",
+                      "theme": {
+                        "bodyFont": "INTER",
+                        "bodyFontFamily": "Inter",
+                        "colorMode": "DARK",
+                        "colorVariant": "FIDELITY",
+                        "customColor": "#00e5c3",
+                        "font": "SPACE_GROTESK",
+                        "headlineFont": "SPACE_GROTESK",
+                        "headlineFontFamily": "Space Grotesk",
+                        "labelFont": "JETBRAINS_MONO",
+                        "labelFontFamily": "JetBrains Mono",
+                        "namedColors": {
+                          "background": "#0e131f",
+                          "error": "#ffb4ab",
+                          "error_container": "#93000a",
+                          "inverse_on_surface": "#2c303d",
+                          "inverse_primary": "#006b5a",
+                          "inverse_surface": "#dee2f3",
+                          "on_background": "#dee2f3",
+                          "on_error": "#690005",
+                          "on_error_container": "#ffdad6",
+                          "on_primary": "#00382e",
+                          "on_primary_container": "#006152",
+                          "on_primary_fixed": "#00201a",
+                          "on_primary_fixed_variant": "#005143",
+                          "on_secondary": "#412d00",
+                          "on_secondary_container": "#6b4b00",
+                          "on_secondary_fixed": "#271900",
+                          "on_secondary_fixed_variant": "#5e4200",
+                          "on_surface": "#dee2f3",
+                          "on_surface_variant": "#b9cac4",
+                          "on_tertiary": "#003824",
+                          "on_tertiary_container": "#006343",
+                          "on_tertiary_fixed": "#002113",
+                          "on_tertiary_fixed_variant": "#005236",
+                          "outline": "#84948f",
+                          "outline_variant": "#3b4a45",
+                          "primary": "#70ffe0",
+                          "primary_container": "#00e5c3",
+                          "primary_fixed": "#42fdda",
+                          "primary_fixed_dim": "#00dfbe",
+                          "secondary": "#ffdb9d",
+                          "secondary_container": "#feb700",
+                          "secondary_fixed": "#ffdea8",
+                          "secondary_fixed_dim": "#ffba20",
+                          "surface": "#0e131f",
+                          "surface_bright": "#343946",
+                          "surface_container": "#1b1f2b",
+                          "surface_container_high": "#252a36",
+                          "surface_container_highest": "#303541",
+                          "surface_container_low": "#171b27",
+                          "surface_container_lowest": "#090e19",
+                          "surface_dim": "#0e131f",
+                          "surface_tint": "#00dfbe",
+                          "surface_variant": "#303541",
+                          "tertiary": "#85ffc6",
+                          "tertiary_container": "#55e4a8",
+                          "tertiary_fixed": "#6ffbbe",
+                          "tertiary_fixed_dim": "#4edea3"
+                        },
+                        "overrideNeutralColor": "#050914",
+                        "overridePrimaryColor": "#00e5c3",
+                        "overrideSecondaryColor": "#ffb800",
+                        "overrideTertiaryColor": "#10b981",
+                        "roundness": "ROUND_FOUR",
+                        "spacing": {
+                          "gutter": "1.5rem",
+                          "margin": "2rem",
+                          "space-lg": "1.5rem",
+                          "space-md": "1rem",
+                          "space-sm": "0.5rem",
+                          "space-xl": "2.5rem",
+                          "space-xs": "0.25rem"
+                        },
+                        "spacingScale": 2,
+                        "typography": {
+                          "body-lg": {
+                            "fontFamily": "Inter",
+                            "fontSize": "16px",
+                            "fontWeight": "400",
+                            "lineHeight": "24px"
+                          },
+                          "body-md": {
+                            "fontFamily": "Inter",
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "lineHeight": "22px"
+                          },
+                          "body-sm": {
+                            "fontFamily": "Inter",
+                            "fontSize": "12px",
+                            "fontWeight": "400",
+                            "lineHeight": "18px"
+                          },
+                          "display-lg": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "48px",
+                            "fontWeight": "700",
+                            "letterSpacing": "-0.02em",
+                            "lineHeight": "56px"
+                          },
+                          "display-lg-mobile": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "32px",
+                            "fontWeight": "700",
+                            "letterSpacing": "-0.02em",
+                            "lineHeight": "40px"
+                          },
+                          "headline-lg": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "36px",
+                            "fontWeight": "600",
+                            "letterSpacing": "-0.015em",
+                            "lineHeight": "44px"
+                          },
+                          "headline-lg-mobile": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "26px",
+                            "fontWeight": "600",
+                            "letterSpacing": "-0.015em",
+                            "lineHeight": "34px"
+                          },
+                          "headline-md": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "24px",
+                            "fontWeight": "600",
+                            "letterSpacing": "-0.01em",
+                            "lineHeight": "32px"
+                          },
+                          "headline-sm": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "18px",
+                            "fontWeight": "600",
+                            "lineHeight": "26px"
+                          },
+                          "label-lg": {
+                            "fontFamily": "JetBrains Mono",
+                            "fontSize": "14px",
+                            "fontWeight": "500",
+                            "letterSpacing": "0.02em",
+                            "lineHeight": "20px"
+                          },
+                          "label-md": {
+                            "fontFamily": "JetBrains Mono",
+                            "fontSize": "12px",
+                            "fontWeight": "500",
+                            "letterSpacing": "0.04em",
+                            "lineHeight": "16px"
+                          },
+                          "label-sm": {
+                            "fontFamily": "JetBrains Mono",
+                            "fontSize": "11px",
+                            "fontWeight": "400",
+                            "letterSpacing": "0.05em",
+                            "lineHeight": "14px"
+                          }
+                        }
+                      }
+                    },
+                    "name": "assets/60fc8507bca34d43956621dd4640fd61",
+                    "version": "1"
+                  },
+                  "deviceType": "DESKTOP",
+                  "generatedBy": "figaro_agent",
+                  "height": "2858",
+                  "htmlCode": {
+                    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8754641005394953817/files/ad7d3778b3a44cd5b25b23b65c580016:download",
+                    "mimeType": "text/html",
+                    "name": "projects/8754641005394953817/files/ad7d3778b3a44cd5b25b23b65c580016"
+                  },
+                  "id": "ce20b6e7278c4a4085b85eb67a0452e2",
+                  "name": "projects/8754641005394953817/screens/ce20b6e7278c4a4085b85eb67a0452e2",
+                  "prompt": "Design Screen 2 of \"OrbitGuard\" \u2014 the Public Cryptographic Proof Center (/proof) for our Stellar Soroban Delegated Policy Vault on Stellar Testnet.\n\nReuse the exact \"Orbital Telemetry\" dark-mode aesthetic (#050914 canvas, #0B1222 glass cards, #1E293B 1px borders, #00E5C3 electric cyan, #FFB800 amber, #10B981 emerald, #EF4444 crimson, Space Grotesk + JetBrains Mono).\n\nLayout (Desktop 1440px):\n1. Same Top Navigation Bar with \"Proof Center\" active (highlighted with electric cyan underline), \"STELLAR TESTNET \u00b7 SOROBAN\" live pulse badge, and \"Verify Live RPC\" refresh button.\n2. Cryptographic Verification Header Banner:\n   - Contract ID: CAR2ETEU6YEYTSHOC3YHBLK24EK75U5THOHU2X6RRWHVQYJHQYR7KKIR (with copy icon)\n   - WASM SHA-256: 96ac27f9644703a626eecec7dffa8919989d4f3787be8276f167414ecb4b6ffd (7,819 bytes)\n   - Live Ledger badge + Direct links to \"Stellar Lab \u2197\" & \"Stellar Expert \u2197\".\n3. Verified On-Chain Transaction Ledger Table (6 real Testnet transactions):\n   - Columns: Step, Description, Transaction Hash (monospace), Status (\"CONFIRMED\" emerald pill), Explorer Link (\"Stellar Expert \u2197\").\n   - Rows:\n     1) wasm_upload | Upload compiled Soroban policy vault WASM | 96ac...6ffd | CONFIRMED | Stellar Expert \u2197\n     2) contract_deploy | Deploy OrbitGuard vault contract instance | 4e8b...19a2 | CONFIRMED | Stellar Expert \u2197\n     3) init_vault | Initialize vault owner & SAC token (CDLZ...CYSC) | 7c12...8f30 | CONFIRMED | Stellar Expert \u2197\n     4) fund_vault_200_xlm | Fund vault with 200.00 XLM on Testnet | a39d...4b11 | CONFIRMED | Stellar Expert \u2197\n     5) set_agent_policy_15tx_25day | Set delegated agent policy (15 XLM/tx, 25 XLM/day) | f02e...9c44 | CONFIRMED | Stellar Expert \u2197\n     6) live_agent_spend_15_xlm | Execute verified 15.00 XLM agent payment | 8b51...2d07 | CONFIRMED | Stellar Expert \u2197\n4. Two-Column Verification Grid below:\n   - Left: \"Verified On-Chain Attack Rejections\" \u2014 Two crisp red-accented security cards proving real Soroban contract errors:\n     * HostError: Error(Contract, #9) \u2014 ExceedsDailyCap (12 XLM attempted when 10 XLM remained)\n     * HostError: Error(Contract, #6) \u2014 RecipientNotAllowed (unapproved rogue address GCSF4...LJDT)\n     Each card has a \"Re-Verify Live on Testnet\" button.\n   - Right: \"Honest Real-vs-Simulated Transparency Matrix\" \u2014 Clean 4-row audit table clearly distinguishing LIVE ON-CHAIN WASM, LIVE RPC READ, LIVE SOROBAN SIMULATION, and WALLET/PREVIEW so judges trust every single claim immediately.",
+                  "screenMetadata": {
+                    "agentType": "PRO_AGENT",
+                    "status": "COMPLETE"
+                  },
+                  "screenType": "DESIGN",
+                  "screenshot": {
+                    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8754641005394953817/files/24dfc52655424d0cba24820d9b5b26db:download",
+                    "name": "projects/8754641005394953817/files/24dfc52655424d0cba24820d9b5b26db"
+                  },
+                  "theme": {
+                    "bodyFont": "INTER",
+                    "bodyFontFamily": "Inter",
+                    "colorMode": "DARK",
+                    "colorVariant": "FIDELITY",
+                    "customColor": "#00e5c3",
+                    "font": "SPACE_GROTESK",
+                    "headlineFont": "SPACE_GROTESK",
+                    "headlineFontFamily": "Space Grotesk",
+                    "labelFont": "JETBRAINS_MONO",
+                    "labelFontFamily": "JetBrains Mono",
+                    "namedColors": {
+                      "background": "#0e131f",
+                      "error": "#ffb4ab",
+                      "error_container": "#93000a",
+                      "inverse_on_surface": "#2c303d",
+                      "inverse_primary": "#006b5a",
+                      "inverse_surface": "#dee2f3",
+                      "on_background": "#dee2f3",
+                      "on_error": "#690005",
+                      "on_error_container": "#ffdad6",
+                      "on_primary": "#00382e",
+                      "on_primary_container": "#006152",
+                      "on_primary_fixed": "#00201a",
+                      "on_primary_fixed_variant": "#005143",
+                      "on_secondary": "#412d00",
+                      "on_secondary_container": "#6b4b00",
+                      "on_secondary_fixed": "#271900",
+                      "on_secondary_fixed_variant": "#5e4200",
+                      "on_surface": "#dee2f3",
+                      "on_surface_variant": "#b9cac4",
+                      "on_tertiary": "#003824",
+                      "on_tertiary_container": "#006343",
+                      "on_tertiary_fixed": "#002113",
+                      "on_tertiary_fixed_variant": "#005236",
+                      "outline": "#84948f",
+                      "outline_variant": "#3b4a45",
+                      "primary": "#70ffe0",
+                      "primary_container": "#00e5c3",
+                      "primary_fixed": "#42fdda",
+                      "primary_fixed_dim": "#00dfbe",
+                      "secondary": "#ffdb9d",
+                      "secondary_container": "#feb700",
+                      "secondary_fixed": "#ffdea8",
+                      "secondary_fixed_dim": "#ffba20",
+                      "surface": "#0e131f",
+                      "surface_bright": "#343946",
+                      "surface_container": "#1b1f2b",
+                      "surface_container_high": "#252a36",
+                      "surface_container_highest": "#303541",
+                      "surface_container_low": "#171b27",
+                      "surface_container_lowest": "#090e19",
+                      "surface_dim": "#0e131f",
+                      "surface_tint": "#00dfbe",
+                      "surface_variant": "#303541",
+                      "tertiary": "#85ffc6",
+                      "tertiary_container": "#55e4a8",
+                      "tertiary_fixed": "#6ffbbe",
+                      "tertiary_fixed_dim": "#4edea3"
+                    },
+                    "overrideNeutralColor": "#050914",
+                    "overridePrimaryColor": "#00e5c3",
+                    "overrideSecondaryColor": "#ffb800",
+                    "overrideTertiaryColor": "#10b981",
+                    "roundness": "ROUND_FOUR",
+                    "spacing": {
+                      "gutter": "1.5rem",
+                      "margin": "2rem",
+                      "space-lg": "1.5rem",
+                      "space-md": "1rem",
+                      "space-sm": "0.5rem",
+                      "space-xl": "2.5rem",
+                      "space-xs": "0.25rem"
+                    },
+                    "spacingScale": 2,
+                    "typography": {
+                      "body-lg": {
+                        "fontFamily": "Inter",
+                        "fontSize": "16px",
+                        "fontWeight": "400",
+                        "lineHeight": "24px"
+                      },
+                      "body-md": {
+                        "fontFamily": "Inter",
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "lineHeight": "22px"
+                      },
+                      "body-sm": {
+                        "fontFamily": "Inter",
+                        "fontSize": "12px",
+                        "fontWeight": "400",
+                        "lineHeight": "18px"
+                      },
+                      "display-lg": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "48px",
+                        "fontWeight": "700",
+                        "letterSpacing": "-0.02em",
+                        "lineHeight": "56px"
+                      },
+                      "display-lg-mobile": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "32px",
+                        "fontWeight": "700",
+                        "letterSpacing": "-0.02em",
+                        "lineHeight": "40px"
+                      },
+                      "headline-lg": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "36px",
+                        "fontWeight": "600",
+                        "letterSpacing": "-0.015em",
+                        "lineHeight": "44px"
+                      },
+                      "headline-lg-mobile": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "26px",
+                        "fontWeight": "600",
+                        "letterSpacing": "-0.015em",
+                        "lineHeight": "34px"
+                      },
+                      "headline-md": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "24px",
+                        "fontWeight": "600",
+                        "letterSpacing": "-0.01em",
+                        "lineHeight": "32px"
+                      },
+                      "headline-sm": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "18px",
+                        "fontWeight": "600",
+                        "lineHeight": "26px"
+                      },
+                      "label-lg": {
+                        "fontFamily": "JetBrains Mono",
+                        "fontSize": "14px",
+                        "fontWeight": "500",
+                        "letterSpacing": "0.02em",
+                        "lineHeight": "20px"
+                      },
+                      "label-md": {
+                        "fontFamily": "JetBrains Mono",
+                        "fontSize": "12px",
+                        "fontWeight": "500",
+                        "letterSpacing": "0.04em",
+                        "lineHeight": "16px"
+                      },
+                      "label-sm": {
+                        "fontFamily": "JetBrains Mono",
+                        "fontSize": "11px",
+                        "fontWeight": "400",
+                        "letterSpacing": "0.05em",
+                        "lineHeight": "14px"
+                      }
+                    }
+                  },
+                  "title": "OrbitGuard \u2014 Proof Center",
+                  "width": "2560"
+                }
+              ],
+              "theme": {}
+            }
+          },
+          {
+            "text": "I've designed **OrbitGuard \u2014 Proof Center (`/proof`)** (`OrbitGuard \u2014 Proof Center`) using the **Orbital Telemetry** design system and shared navigation bar:\n\n1. **Top Navigation Bar**: Features **Proof Center** as the active route, the **STELLAR TESTNET \u00b7 SOROBAN** live pulse badge, and the **Verify Live RPC** refresh action.\n2. **Cryptographic Verification Header Banner**: Displays the Contract ID (`CAR2ETEU6YEYTSHOC3YHBLK24EK75U5THOHU2X6RRWHVQYJHQYR7KKIR`), WASM SHA-256 (`96ac27f9644703a626eecec7dffa8919989d4f3787be8276f167414ecb4b6ffd`, 7,819 bytes), a live ledger badge, and direct links to **Stellar Lab** and **Stellar Expert**.\n3. **Verified On-Chain Transaction Ledger**: A 6-row monospace ledger table covering `wasm_upload`, `contract_deploy`, `init_vault`, `fund_vault_200_xlm`, `set_agent_policy_15tx_25day`, and `live_agent_spend_15_xlm` with **CONFIRMED** emerald status pills and explorer links.\n4. **Two-Column Verification Grid**:\n   - **Verified On-Chain Attack Rejections**: Red-accented security cards for `HostError: Error(Contract, #9) \u2014 ExceedsDailyCap` and `HostError: Error(Contract, #6) \u2014 RecipientNotAllowed`, each with a **Re-Verify Live on Testnet** button.\n   - **Honest Real-vs-Simulated Transparency Matrix**: A 4-row audit table distinguishing **LIVE ON-CHAIN WASM**, **LIVE RPC READ**, **LIVE SOROBAN SIMULATION**, and **WALLET / PREVIEW**."
+          },
+          {
+            "suggestion": "Design the Agent Simulator screen (/simulator)"
+          },
+          {
+            "suggestion": "Refine the Proof Center layout or copy"
+          },
+          {
+            "suggestion": "Add interactive RPC verification modal state"
+          }
+        ],
+        "projectId": "8754641005394953817",
+        "sessionId": "3549412776323761225"
+      }
+    }
+  }
+}

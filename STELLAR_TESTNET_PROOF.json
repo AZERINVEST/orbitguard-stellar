@@ -1,0 +1,51 @@
+{
+  "capturedAt": "2026-12-12T15:20:46Z",
+  "network": "Stellar Testnet (Test SDF Network ; September 2015)",
+  "contractId": "CAR2ETEU6YEYTSHOC3YHBLK24EK75U5THOHU2X6RRWHVQYJHQYR7KKIR",
+  "stellarLabUrl": "https://lab.stellar.org/r/testnet/contract/CAR2ETEU6YEYTSHOC3YHBLK24EK75U5THOHU2X6RRWHVQYJHQYR7KKIR",
+  "wasmHash": "96ac27f9644703a626eecec7dffa8919989d4f3787be8276f167414ecb4b6ffd",
+  "wasmBytes": 7819,
+  "accounts": {
+    "owner": "GB3PZNBD6APTNDNQD64JD2VMCCRKF7DGGYTG3SE4MZX7HJ6V7ACIO2XP",
+    "agent": "GCJ7RJIBJLYJFYZRXW6HU2ANIA3YSTEU6I7LOHPENCI4QTNZZZSBCYB3",
+    "merchant": "GDLOSXCD7NLMQ2JJYTYYWXAZ5F22OELCTRGUXKUXNRLNYGEQJ4VAIL2G",
+    "rogue": "GCSF4VS4XTB576S4P5JBOE6MUBLQIT2FO5EHSV7QES57S7BD6YEFLJDT",
+    "xlmSacToken": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "verifiedTransactions": [
+    {
+      "step": "wasm_upload",
+      "txHash": "36e2ad4e5f42f5ed07e331532f2a65d0c6df2223a5c9d6fca2f74330f5ad370d",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/36e2ad4e5f42f5ed07e331532f2a65d0c6df2223a5c9d6fca2f74330f5ad370d"
+    },
+    {
+      "step": "contract_deploy",
+      "txHash": "555fcd360d05f0906c1c45ccc166a596b534a9fe77e3eb6d56235072a9febbd4",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/555fcd360d05f0906c1c45ccc166a596b534a9fe77e3eb6d56235072a9febbd4"
+    },
+    {
+      "step": "init_vault",
+      "txHash": "cee6c9c2b9d3ae030379b57b93ff547e39b06490c78d0083efae2fa8772ecf87",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/cee6c9c2b9d3ae030379b57b93ff547e39b06490c78d0083efae2fa8772ecf87"
+    },
+    {
+      "step": "fund_vault_200_xlm",
+      "txHash": "1656247123152544397ee2c16339b2f3eba865085b48e184a1ea836a8756887b",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1656247123152544397ee2c16339b2f3eba865085b48e184a1ea836a8756887b"
+    },
+    {
+      "step": "set_agent_policy_15tx_25day",
+      "txHash": "f0607d6c4339e65478d869aa16cff170dd72dd525b152c0c579e661a5a5e837d",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f0607d6c4339e65478d869aa16cff170dd72dd525b152c0c579e661a5a5e837d"
+    },
+    {
+      "step": "live_agent_spend_15_xlm",
+      "txHash": "8ab6c9bd0f9311cea0bb3e87c0f827aace7ebc45e53e4bb660750c1a20a506f6",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8ab6c9bd0f9311cea0bb3e87c0f827aace7ebc45e53e4bb660750c1a20a506f6"
+    }
+  ],
+  "verifiedOnChainRejections": [
+    { "case": "ExceedsDailyCap (12 XLM when 10 XLM left)", "error": "HostError: Error(Contract, #9)" },
+    { "case": "RecipientNotAllowed (unapproved rogue address)", "error": "HostError: Error(Contract, #6)" }
+  ]
+}

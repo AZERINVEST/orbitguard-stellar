@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #050914;
+    --bg-surface: rgba(11, 18, 34, 0.88);
+    --bg-recessed: #070c18;
+    --border-subtle: #1e293b;
+    --border-active: #334155;
+    --accent-cyan: #00e5c3;
+    --accent-amber: #ffb800;
+    --accent-emerald: #10b981;
+    --accent-crimson: #ef4444;
+    --accent-violet: #a855f7;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(0, 229, 195, 0.07), transparent 65%),
+      radial-gradient(ellipse 50% 35% at 90% 10%, rgba(168, 85, 247, 0.045), transparent 60%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.glass-card {
+  background: rgba(11, 18, 34, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-card:hover {
+  border-color: #2c3b54;
+}
+
+.recessed-panel {
+  background: #060b16;
+  border: 1px solid #1e293b;
+  border-radius: 0.625rem;
+}
+
+.glow-cyan {
+  box-shadow: 0 0 22px rgba(0, 229, 195, 0.16);
+}
+
+.glow-cyan:hover {
+  box-shadow: 0 0 28px rgba(0, 229, 195, 0.28);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}

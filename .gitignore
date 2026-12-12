@@ -1,0 +1,19 @@
+# Rust / Soroban
+/target
+**/target
+**/*.rs.bk
+
+# Node / Web
+node_modules/
+web/dist/
+web/.vite/
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

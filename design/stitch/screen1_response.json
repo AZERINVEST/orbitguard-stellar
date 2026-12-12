@@ -1,0 +1,565 @@
+{
+  "projectId": "8754641005394953817",
+  "response": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://stitch.googleapis.com/project-viewer",
+          "visibility": [
+            "model"
+          ]
+        }
+      },
+      "content": [
+        {
+          "text": "{\"projectId\":\"8754641005394953817\",\"sessionId\":\"6690292181264214836\",\"outputComponents\":[{\"designSystem\":{\"name\":\"assets/60fc8507bca34d43956621dd4640fd61\",\"designSystem\":{\"displayName\":\"Orbital Telemetry\",\"styleGuidelines\":\"## Brand & Style\\n\\nThis design system is engineered for institutional crypto treasurers, protocol engineers, and autonomous AI agent operators managing delegated policy vaults on Stellar Testnet. The interface must evoke absolute operational trust, cryptographic precision, and real-time situational awareness\u2014eliminating visual noise so critical spending caps, agent permissions, and Soroban RPC receipts are immediately legible.\\n\\nThe aesthetic blends **Minimalism** with **Glassmorphism** and **High-Contrast Dark Mode**:\\n- **Minimalism:** Generous whitespace, strict typographic hierarchy, and zero decorative clutter.\\n- **Glassmorphism:** Elevated slate glass surfaces (`#0B1222`) layered over a deep space obsidian/navy canvas (`#050914`), separated by crisp 1px borders (`#1E293B`).\\n- **High-Contrast Dark Mode:** Electric orbital cyan (`#00E5C3`) and warm amber (`#FFB800`) cut through the dark canvas to highlight live on-chain telemetry and financial thresholds without fatiguing the eye during extended monitoring.\\n\\n## Layout & Spacing\\n\\nThis design system uses a **12-column fluid grid** with generous breathing room to prevent dense financial and cryptographic data from feeling claustrophobic.\\n\\n- **Desktop (`\\u003e=1280px`):** 12-column grid with `2rem` outer margins and `1.5rem` gutters. Primary vault telemetry spans 8 columns, paired with a 4-column live RPC receipt feed.\\n- **Tablet (`768px\u20131279px`):** 8-column grid with `1.5rem` margins and `1.25rem` gutters. Side-by-side policy panels stack into full-width rows.\\n- **Mobile (`\\u003c768px`):** 4-column grid with `1rem` margins and `1rem` gutters. Multi-column metric cards collapse into a single vertical stack with `1rem` (`space-md`) vertical gaps.\\n\\n## Elevation & Depth\\n\\nVisual hierarchy is conveyed through **Glassmorphism** and **Low-Contrast Outlines** rather than heavy drop shadows:\\n- **Base Canvas (`#050914`):** The deepest layer, representing the application background.\\n- **Elevated Slate Glass (`#0B1222` at 85% opacity with `backdrop-filter: blur(12px)`):** Used for policy cards, agent drawers, and telemetry panels, bounded by a crisp 1px `#1E293B` border.\\n- **Interactive / Active States:** Hovering or focusing an interactive surface brightens the 1px border to `#334155` or `#00E5C3` (for primary actions), accompanied by a subtle, diffused `0 0 20px rgba(0, 229, 195, 0.08)` ambient glow.\\n\\n## Components\\n\\n- **Buttons:** Primary actions use `#00E5C3` fill with `#050914` bold text (`Space Grotesk` or `Inter`, `0.5rem` radius). Secondary actions use transparent backgrounds with a 1px `#1E293B` border and `#F8FAFC` text. Destructive/Freeze Vault actions use `#EF4444` with a subtle crimson border.\\n- **Chips & Status Badges:** Compact `0.25rem` radius pills using `JetBrains Mono` (`label-sm`). `ALLOWED` / `VERIFIED` states use `#10B981` text on a 10% emerald tint; `BLOCKED` / `FROZEN` states use `#EF4444` on a 10% crimson tint; `CAP WARNING` uses `#FFB800` on a 10% amber tint.\\n- **Lists (RPC Receipts & Agent Policies):** Rows separated by 1px `#1E293B` dividers with generous `1rem` (`space-md`) vertical padding. Stellar addresses and transaction hashes are truncated cleanly with a one-click copy icon.\\n- **Checkboxes & Radio Buttons:** 1px `#334155` borders on `#050914` backgrounds; checked states fill with `#00E5C3` and a `#050914` checkmark.\\n- **Input Fields:** `#050914` recessed backgrounds with 1px `#1E293B` borders, `0.5rem` radius, and `JetBrains Mono` for XLM amounts and Stellar public keys. Focus rings use `#00E5C3`.\\n- **Cards:** `#0B1222` slate glass with `0.75rem` radius, 1px `#1E293B` border, and `1.5rem` (`space-lg`) internal padding.\\n- **Domain-Specific Components:**\\n  - **Policy Cap Meter:** A sleek horizontal progress bar tracking spent vs. delegated XLM, transitioning from `#00E5C3` to `#FFB800` at 80% utilization and `#EF4444` at 100%.\\n  - **Soroban RPC Receipt Drawer:** A slide-over glass panel displaying raw contract invocation parameters, ledger sequence, and fee breakdown in `JetBrains Mono`.\",\"theme\":{\"colorMode\":\"DARK\",\"font\":\"SPACE_GROTESK\",\"roundness\":\"ROUND_FOUR\",\"customColor\":\"#00e5c3\",\"headlineFont\":\"SPACE_GROTESK\",\"bodyFont\":\"INTER\",\"labelFont\":\"JETBRAINS_MONO\",\"namedColors\":{\"secondary_container\":\"#feb700\",\"on_error_container\":\"#ffdad6\",\"on_tertiary\":\"#003824\",\"on_secondary\":\"#412d00\",\"tertiary_container\":\"#55e4a8\",\"on_secondary_fixed\":\"#271900\",\"on_primary_container\":\"#006152\",\"surface_container_highest\":\"#303541\",\"inverse_primary\":\"#006b5a\",\"primary_fixed\":\"#42fdda\",\"on_tertiary_container\":\"#006343\",\"tertiary_fixed\":\"#6ffbbe\",\"on_secondary_fixed_variant\":\"#5e4200\",\"surface_bright\":\"#343946\",\"surface_container_high\":\"#252a36\",\"surface_tint\":\"#00dfbe\",\"inverse_surface\":\"#dee2f3\",\"outline\":\"#84948f\",\"surface_dim\":\"#0e131f\",\"error_container\":\"#93000a\",\"primary_fixed_dim\":\"#00dfbe\",\"on_surface\":\"#dee2f3\",\"surface\":\"#0e131f\",\"surface_container_low\":\"#171b27\",\"surface_variant\":\"#303541\",\"on_primary_fixed\":\"#00201a\",\"error\":\"#ffb4ab\",\"on_surface_variant\":\"#b9cac4\",\"on_secondary_container\":\"#6b4b00\",\"on_primary\":\"#00382e\",\"surface_container_lowest\":\"#090e19\",\"tertiary\":\"#85ffc6\",\"background\":\"#0e131f\",\"on_tertiary_fixed_variant\":\"#005236\",\"on_tertiary_fixed\":\"#002113\",\"surface_container\":\"#1b1f2b\",\"secondary_fixed_dim\":\"#ffba20\",\"outline_variant\":\"#3b4a45\",\"on_primary_fixed_variant\":\"#005143\",\"secondary\":\"#ffdb9d\",\"primary_container\":\"#00e5c3\",\"primary\":\"#70ffe0\",\"tertiary_fixed_dim\":\"#4edea3\",\"secondary_fixed\":\"#ffdea8\",\"inverse_on_surface\":\"#2c303d\",\"on_error\":\"#690005\",\"on_background\":\"#dee2f3\"},\"designMd\":\"---\\nname: Orbital Telemetry\\ncolors:\\n  surface: '#0e131f'\\n  surface-dim: '#0e131f'\\n  surface-bright: '#343946'\\n  surface-container-lowest: '#090e19'\\n  surface-container-low: '#171b27'\\n  surface-container: '#1b1f2b'\\n  surface-container-high: '#252a36'\\n  surface-container-highest: '#303541'\\n  on-surface: '#dee2f3'\\n  on-surface-variant: '#b9cac4'\\n  inverse-surface: '#dee2f3'\\n  inverse-on-surface: '#2c303d'\\n  outline: '#84948f'\\n  outline-variant: '#3b4a45'\\n  surface-tint: '#00dfbe'\\n  primary: '#70ffe0'\\n  on-primary: '#00382e'\\n  primary-container: '#00e5c3'\\n  on-primary-container: '#006152'\\n  inverse-primary: '#006b5a'\\n  secondary: '#ffdb9d'\\n  on-secondary: '#412d00'\\n  secondary-container: '#feb700'\\n  on-secondary-container: '#6b4b00'\\n  tertiary: '#85ffc6'\\n  on-tertiary: '#003824'\\n  tertiary-container: '#55e4a8'\\n  on-tertiary-container: '#006343'\\n  error: '#ffb4ab'\\n  on-error: '#690005'\\n  error-container: '#93000a'\\n  on-error-container: '#ffdad6'\\n  primary-fixed: '#42fdda'\\n  primary-fixed-dim: '#00dfbe'\\n  on-primary-fixed: '#00201a'\\n  on-primary-fixed-variant: '#005143'\\n  secondary-fixed: '#ffdea8'\\n  secondary-fixed-dim: '#ffba20'\\n  on-secondary-fixed: '#271900'\\n  on-secondary-fixed-variant: '#5e4200'\\n  tertiary-fixed: '#6ffbbe'\\n  tertiary-fixed-dim: '#4edea3'\\n  on-tertiary-fixed: '#002113'\\n  on-tertiary-fixed-variant: '#005236'\\n  background: '#0e131f'\\n  on-background: '#dee2f3'\\n  surface-variant: '#303541'\\ntypography:\\n  display-lg:\\n    fontFamily: Space Grotesk\\n    fontSize: 48px\\n    fontWeight: '700'\\n    lineHeight: 56px\\n    letterSpacing: -0.02em\\n  display-lg-mobile:\\n    fontFamily: Space Grotesk\\n    fontSize: 32px\\n    fontWeight: '700'\\n    lineHeight: 40px\\n    letterSpacing: -0.02em\\n  headline-lg:\\n    fontFamily: Space Grotesk\\n    fontSize: 36px\\n    fontWeight: '600'\\n    lineHeight: 44px\\n    letterSpacing: -0.015em\\n  headline-lg-mobile:\\n    fontFamily: Space Grotesk\\n    fontSize: 26px\\n    fontWeight: '600'\\n    lineHeight: 34px\\n    letterSpacing: -0.015em\\n  headline-md:\\n    fontFamily: Space Grotesk\\n    fontSize: 24px\\n    fontWeight: '600'\\n    lineHeight: 32px\\n    letterSpacing: -0.01em\\n  headline-sm:\\n    fontFamily: Space Grotesk\\n    fontSize: 18px\\n    fontWeight: '600'\\n    lineHeight: 26px\\n  body-lg:\\n    fontFamily: Inter\\n    fontSize: 16px\\n    fontWeight: '400'\\n    lineHeight: 24px\\n  body-md:\\n    fontFamily: Inter\\n    fontSize: 14px\\n    fontWeight: '400'\\n    lineHeight: 22px\\n  body-sm:\\n    fontFamily: Inter\\n    fontSize: 12px\\n    fontWeight: '400'\\n    lineHeight: 18px\\n  label-lg:\\n    fontFamily: JetBrains Mono\\n    fontSize: 14px\\n    fontWeight: '500'\\n    lineHeight: 20px\\n    letterSpacing: 0.02em\\n  label-md:\\n    fontFamily: JetBrains Mono\\n    fontSize: 12px\\n    fontWeight: '500'\\n    lineHeight: 16px\\n    letterSpacing: 0.04em\\n  label-sm:\\n    fontFamily: JetBrains Mono\\n    fontSize: 11px\\n    fontWeight: '400'\\n    lineHeight: 14px\\n    letterSpacing: 0.05em\\nrounded:\\n  sm: 0.125rem\\n  DEFAULT: 0.25rem\\n  md: 0.375rem\\n  lg: 0.5rem\\n  xl: 0.75rem\\n  full: 9999px\\nspacing:\\n  gutter: 1.5rem\\n  margin: 2rem\\n  space-xs: 0.25rem\\n  space-sm: 0.5rem\\n  space-md: 1rem\\n  space-lg: 1.5rem\\n  space-xl: 2.5rem\\n---\\n\\n## Brand & Style\\n\\nThis design system is engineered for institutional crypto treasurers, protocol engineers, and autonomous AI agent operators managing delegated policy vaults on Stellar Testnet. The interface must evoke absolute operational trust, cryptographic precision, and real-time situational awareness\u2014eliminating visual noise so critical spending caps, agent permissions, and Soroban RPC receipts are immediately legible.\\n\\nThe aesthetic blends **Minimalism** with **Glassmorphism** and **High-Contrast Dark Mode**:\\n- **Minimalism:** Generous whitespace, strict typographic hierarchy, and zero decorative clutter.\\n- **Glassmorphism:** Elevated slate glass surfaces (`#0B1222`) layered over a deep space obsidian/navy canvas (`#050914`), separated by crisp 1px borders (`#1E293B`).\\n- **High-Contrast Dark Mode:** Electric orbital cyan (`#00E5C3`) and warm amber (`#FFB800`) cut through the dark canvas to highlight live on-chain telemetry and financial thresholds without fatiguing the eye during extended monitoring.\\n\\n## Colors\\n\\nThe palette is anchored in a deep space obsidian/navy canvas (`#050914`) with elevated slate glass surfaces (`#0B1222`) and subtle 1px structural borders (`#1E293B`).\\n\\n- **Primary (`#00E5C3` \u2014 Electric Orbital Cyan):** Reserved for live on-chain telemetry, active agent connections, primary CTAs, and approved execution states.\\n- **Secondary (`#FFB800` \u2014 Warm Amber):** Dedicated to financial figures, XLM/asset cap thresholds, and approaching-limit warnings.\\n- **Tertiary (`#10B981` \u2014 Crisp Emerald):** Indicates verified signatures, allowed policy rules, and settled Soroban transactions.\\n- **Destructive / Frozen (`#EF4444` \u2014 Crimson):** Strictly reserved for blocked transactions, revoked agent keys, and frozen vault states.\\n- **Text Hierarchy:** Pure white (`#F8FAFC`) for primary headings and figures, cool slate (`#94A3B8`) for secondary labels, and muted slate (`#64748B`) for timestamps and inactive metadata.\\n\\n## Typography\\n\\nThe typographic system pairs geometric authority with tabular precision:\\n- **Headlines (`Space Grotesk`):** Used for vault titles, section headers, and hero telemetry metrics. Tight negative tracking (`-0.015em` to `-0.02em`) reinforces an engineered, institutional feel.\\n- **Body (`Inter`):** Used for policy descriptions, governance rules, and operational guidance.\\n- **Technical Labels (`JetBrains Mono`):** Mandatory for Stellar public keys (`G...`), Soroban contract IDs (`C...`), XLM amounts, cap thresholds, and RPC transaction hashes. Always enable `tabular-nums` on numeric readouts to prevent layout jitter during live telemetry updates.\\n\\n## Layout & Spacing\\n\\nThis design system uses a **12-column fluid grid** with generous breathing room to prevent dense financial and cryptographic data from feeling claustrophobic.\\n\\n- **Desktop (`\\u003e=1280px`):** 12-column grid with `2rem` outer margins and `1.5rem` gutters. Primary vault telemetry spans 8 columns, paired with a 4-column live RPC receipt feed.\\n- **Tablet (`768px\u20131279px`):** 8-column grid with `1.5rem` margins and `1.25rem` gutters. Side-by-side policy panels stack into full-width rows.\\n- **Mobile (`\\u003c768px`):** 4-column grid with `1rem` margins and `1rem` gutters. Multi-column metric cards collapse into a single vertical stack with `1rem` (`space-md`) vertical gaps.\\n\\n## Elevation & Depth\\n\\nVisual hierarchy is conveyed through **Glassmorphism** and **Low-Contrast Outlines** rather than heavy drop shadows:\\n- **Base Canvas (`#050914`):** The deepest layer, representing the application background.\\n- **Elevated Slate Glass (`#0B1222` at 85% opacity with `backdrop-filter: blur(12px)`):** Used for policy cards, agent drawers, and telemetry panels, bounded by a crisp 1px `#1E293B` border.\\n- **Interactive / Active States:** Hovering or focusing an interactive surface brightens the 1px border to `#334155` or `#00E5C3` (for primary actions), accompanied by a subtle, diffused `0 0 20px rgba(0, 229, 195, 0.08)` ambient glow.\\n\\n## Shapes\\n\\nA **Soft (`roundedness: 1`)** shape language balances institutional rigor with modern Web3 ergonomics:\\n- **Base Radius (`0.25rem` / `4px`):** Used for compact status chips, inline code/address badges, and checkboxes.\\n- **Medium Radius (`0.5rem` / `8px`):** Used for buttons, input fields, and dropdowns.\\n- **Large Radius (`0.75rem` / `12px`):** Used for elevated slate glass cards, policy vault containers, and modal drawers.\\n\\n## Components\\n\\n- **Buttons:** Primary actions use `#00E5C3` fill with `#050914` bold text (`Space Grotesk` or `Inter`, `0.5rem` radius). Secondary actions use transparent backgrounds with a 1px `#1E293B` border and `#F8FAFC` text. Destructive/Freeze Vault actions use `#EF4444` with a subtle crimson border.\\n- **Chips & Status Badges:** Compact `0.25rem` radius pills using `JetBrains Mono` (`label-sm`). `ALLOWED` / `VERIFIED` states use `#10B981` text on a 10% emerald tint; `BLOCKED` / `FROZEN` states use `#EF4444` on a 10% crimson tint; `CAP WARNING` uses `#FFB800` on a 10% amber tint.\\n- **Lists (RPC Receipts & Agent Policies):** Rows separated by 1px `#1E293B` dividers with generous `1rem` (`space-md`) vertical padding. Stellar addresses and transaction hashes are truncated cleanly with a one-click copy icon.\\n- **Checkboxes & Radio Buttons:** 1px `#334155` borders on `#050914` backgrounds; checked states fill with `#00E5C3` and a `#050914` checkmark.\\n- **Input Fields:** `#050914` recessed backgrounds with 1px `#1E293B` borders, `0.5rem` radius, and `JetBrains Mono` for XLM amounts and Stellar public keys. Focus rings use `#00E5C3`.\\n- **Cards:** `#0B1222` slate glass with `0.75rem` radius, 1px `#1E293B` border, and `1.5rem` (`space-lg`) internal padding.\\n- **Domain-Specific Components:**\\n  - **Policy Cap Meter:** A sleek horizontal progress bar tracking spent vs. delegated XLM, transitioning from `#00E5C3` to `#FFB800` at 80% utilization and `#EF4444` at 100%.\\n  - **Soroban RPC Receipt Drawer:** A slide-over glass panel displaying raw contract invocation parameters, ledger sequence, and fee breakdown in `JetBrains Mono`.\",\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#00e5c3\",\"overrideSecondaryColor\":\"#ffb800\",\"overrideTertiaryColor\":\"#10b981\",\"overrideNeutralColor\":\"#050914\",\"spacingScale\":2,\"typography\":{\"body-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"headline-sm\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"},\"headline-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"36px\",\"fontWeight\":\"600\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"},\"label-lg\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.02em\"},\"body-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"display-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.02em\"},\"display-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"label-md\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.04em\"},\"headline-md\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"24px\",\"fontWeight\":\"600\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"label-sm\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"11px\",\"fontWeight\":\"400\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.05em\"},\"headline-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"26px\",\"fontWeight\":\"600\",\"lineHeight\":\"34px\",\"letterSpacing\":\"-0.015em\"},\"body-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"18px\"}},\"spacing\":{\"space-xl\":\"2.5rem\",\"space-xs\":\"0.25rem\",\"space-lg\":\"1.5rem\",\"space-md\":\"1rem\",\"space-sm\":\"0.5rem\",\"gutter\":\"1.5rem\",\"margin\":\"2rem\"},\"headlineFontFamily\":\"Space Grotesk\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"JetBrains Mono\"}},\"version\":\"1\"}},{\"design\":{\"screens\":[{\"screenshot\":{\"name\":\"projects/8754641005394953817/files/8d98e2de1c2c43cc8fa7529ce59e7eef\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/8754641005394953817/files/8d98e2de1c2c43cc8fa7529ce59e7eef:download\"},\"htmlCode\":{\"name\":\"projects/8754641005394953817/files/5f51dc191ffa41378d1bcb251d9c46f7\",\"downloadUrl\":\"https://stitch.googleapis.com/v1/projects/8754641005394953817/files/5f51dc191ffa41378d1bcb251d9c46f7:download\",\"mimeType\":\"text/html\"},\"id\":\"05035d742ec24476aed7f70f26b8a7fb\",\"generatedBy\":\"figaro_agent\",\"width\":\"2560\",\"height\":\"2142\",\"title\":\"OrbitGuard \u2014 Vault Command\",\"prompt\":\"Design a sleek, institutional-grade dark-mode Web3 fintech web application called \\\"OrbitGuard\\\" \u2014 a Soroban Delegated Policy Vault for Autonomous AI Agents on Stellar Testnet (Desktop 1440px).\\n\\nAesthetic & Visual Direction:\\n- Deep space obsidian/navy canvas (#050914) with elevated slate glass surfaces (#0B1222, subtle 1px borders #1E293B), electric orbital cyan (#00E5C3) for live on-chain telemetry and approved actions, warm amber (#FFB800) for financial figures and cap thresholds, crisp emerald (#10B981) for verified/allowed states, and crimson (#EF4444) for blocked/frozen states.\\n- Clean geometric sans-serif headings (Space Grotesk / Inter) paired with JetBrains Mono for Stellar addresses, XLM amounts, and Soroban RPC receipts.\\n- Generous spacing, razor-sharp hierarchy, zero clutter.\\n\\nLayout (Desktop 1440px):\\n1. Top Navigation Bar:\\n   - Left: Minimalist orbital shield logo + \\\"OrbitGuard\\\" title + \\\"STELLAR TESTNET \u00b7 SOROBAN\\\" live green pulse badge.\\n   - Center tabs: \\\"Vault Command\\\" (active), \\\"Agent Simulator (#DEMO)\\\", \\\"Proof Center (/proof)\\\".\\n   - Right: Contract ID chip \\\"CAR2E...KKIR\\\" (copyable with copy icon), \\\"1-Click #DEMO\\\" glowing cyan pill button, and \\\"Connect Freighter\\\" wallet button.\\n\\n2. Hero Telemetry Strip (4 crisp KPI cards in a row):\\n   - Vault Balance: \\\"185.00 XLM\\\" (subtext: \\\"SAC Token CDLZ...CYSC \u00b7 Funded 200 XLM\\\")\\n   - Delegated Agent Daily Allowance: \\\"10.00 / 25.00 XLM remaining\\\" with sleek segmented progress bar (\\\"15 XLM spent today \u00b7 24h rolling window\\\")\\n   - Per-Transaction Guardrail: \\\"15.00 XLM max\\\" + \\\"1 Whitelisted Merchant\\\"\\n   - Vault Security Status: \\\"ACTIVE \u00b7 UNLOCKED\\\" (emerald badge) with an inline red-outlined \\\"Emergency Freeze\\\" kill-switch toggle.\\n\\n3. Main Two-Column Operational Grid (max-w-7xl, 60% / 40% split):\\n   - Left Column (60%): \\\"Interactive Agent Spend Guardrail Simulator\\\"\\n     * Real-world scenario banner: \\\"Autonomous Cloud-Billing AI Agent paying verified Stellar merchant without holding the Owner's master key.\\\"\\n     * 4 quick-scenario preset pills:\\n       1. \\\"Valid 8 XLM Payment\\\" (green)\\n       2. \\\"Exceeds Per-Tx Cap (18 XLM)\\\" (amber)\\n       3. \\\"Exceeds Daily Cap (12 XLM \u2014 Error #9)\\\" (red)\\n       4. \\\"Rogue Recipient Attack (Error #6)\\\" (red)\\n     * Clean form showing Agent Address (GCJ7...CYB3), Recipient Address selector (Verified Merchant GDLOS...IL2G vs Rogue Address GCSF4...LJDT), Amount in XLM, and SHA-256 Memo Hash, plus primary CTA \\\"Simulate & Verify On-Chain\\\".\\n     * Immediate high-contrast Verdict Banner showing \\\"BLOCKED BY SOROBAN \u2014 HostError: Error(Contract, #9) ExceedsDailyCap\\\" (and a toggleable/clear visual state for \\\"APPROVED \u2014 Within Soroban Policy\\\").\\n\\n   - Right Column (40%): \\\"Live Soroban RPC Telemetry & Policy Inspector\\\"\\n     * Syntax-highlighted JSON / structured contract state card reading get_config() and get_policy() directly from Stellar Testnet RPC (soroban-testnet.stellar.org).\\n     * Active Agent Policy breakdown: Per-Tx Cap (15 XLM), Daily Cap (25 XLM), Spent Today (15 XLM), Expiry Countdown, Allowed Recipient (GDLOS...IL2G), Tx Count (1).\\n     * Recent On-Chain Audit Events list with clickable Stellar Expert tx links.\",\"name\":\"projects/8754641005394953817/screens/05035d742ec24476aed7f70f26b8a7fb\",\"theme\":{\"colorMode\":\"DARK\",\"font\":\"SPACE_GROTESK\",\"roundness\":\"ROUND_FOUR\",\"customColor\":\"#00e5c3\",\"headlineFont\":\"SPACE_GROTESK\",\"bodyFont\":\"INTER\",\"labelFont\":\"JETBRAINS_MONO\",\"namedColors\":{\"on_error\":\"#690005\",\"surface_container\":\"#1b1f2b\",\"on_tertiary_fixed\":\"#002113\",\"surface_container_low\":\"#171b27\",\"on_surface_variant\":\"#b9cac4\",\"secondary_container\":\"#feb700\",\"tertiary_fixed\":\"#6ffbbe\",\"background\":\"#0e131f\",\"secondary\":\"#ffdb9d\",\"surface_variant\":\"#303541\",\"on_primary\":\"#00382e\",\"surface_bright\":\"#343946\",\"primary_container\":\"#00e5c3\",\"surface_container_high\":\"#252a36\",\"tertiary\":\"#85ffc6\",\"surface\":\"#0e131f\",\"surface_container_highest\":\"#303541\",\"secondary_fixed\":\"#ffdea8\",\"on_secondary_fixed_variant\":\"#5e4200\",\"tertiary_fixed_dim\":\"#4edea3\",\"outline_variant\":\"#3b4a45\",\"error\":\"#ffb4ab\",\"inverse_on_surface\":\"#2c303d\",\"outline\":\"#84948f\",\"primary_fixed\":\"#42fdda\",\"on_error_container\":\"#ffdad6\",\"on_secondary_fixed\":\"#271900\",\"tertiary_container\":\"#55e4a8\",\"on_tertiary\":\"#003824\",\"on_primary_fixed\":\"#00201a\",\"on_background\":\"#dee2f3\",\"on_primary_fixed_variant\":\"#005143\",\"on_secondary\":\"#412d00\",\"inverse_primary\":\"#006b5a\",\"primary_fixed_dim\":\"#00dfbe\",\"on_tertiary_container\":\"#006343\",\"surface_container_lowest\":\"#090e19\",\"primary\":\"#70ffe0\",\"error_container\":\"#93000a\",\"on_secondary_container\":\"#6b4b00\",\"on_tertiary_fixed_variant\":\"#005236\",\"surface_tint\":\"#00dfbe\",\"on_surface\":\"#dee2f3\",\"surface_dim\":\"#0e131f\",\"inverse_surface\":\"#dee2f3\",\"secondary_fixed_dim\":\"#ffba20\",\"on_primary_container\":\"#006152\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#00e5c3\",\"overrideSecondaryColor\":\"#ffb800\",\"overrideTertiaryColor\":\"#10b981\",\"overrideNeutralColor\":\"#050914\",\"spacingScale\":2,\"typography\":{\"body-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"body-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"headline-md\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"24px\",\"fontWeight\":\"600\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"label-md\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.04em\"},\"display-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"label-sm\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"11px\",\"fontWeight\":\"400\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.05em\"},\"body-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"18px\"},\"label-lg\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.02em\"},\"display-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.02em\"},\"headline-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"26px\",\"fontWeight\":\"600\",\"lineHeight\":\"34px\",\"letterSpacing\":\"-0.015em\"},\"headline-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"36px\",\"fontWeight\":\"600\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"},\"headline-sm\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"}},\"spacing\":{\"space-lg\":\"1.5rem\",\"space-xs\":\"0.25rem\",\"margin\":\"2rem\",\"space-xl\":\"2.5rem\",\"gutter\":\"1.5rem\",\"space-sm\":\"0.5rem\",\"space-md\":\"1rem\"},\"headlineFontFamily\":\"Space Grotesk\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"JetBrains Mono\"},\"deviceType\":\"DESKTOP\",\"screenType\":\"DESIGN\",\"screenMetadata\":{\"agentType\":\"PRO_AGENT\",\"status\":\"COMPLETE\"},\"designSystem\":{\"name\":\"assets/60fc8507bca34d43956621dd4640fd61\",\"designSystem\":{\"displayName\":\"Orbital Telemetry\",\"styleGuidelines\":\"## Brand & Style\\n\\nThis design system is engineered for institutional crypto treasurers, protocol engineers, and autonomous AI agent operators managing delegated policy vaults on Stellar Testnet. The interface must evoke absolute operational trust, cryptographic precision, and real-time situational awareness\u2014eliminating visual noise so critical spending caps, agent permissions, and Soroban RPC receipts are immediately legible.\\n\\nThe aesthetic blends **Minimalism** with **Glassmorphism** and **High-Contrast Dark Mode**:\\n- **Minimalism:** Generous whitespace, strict typographic hierarchy, and zero decorative clutter.\\n- **Glassmorphism:** Elevated slate glass surfaces (`#0B1222`) layered over a deep space obsidian/navy canvas (`#050914`), separated by crisp 1px borders (`#1E293B`).\\n- **High-Contrast Dark Mode:** Electric orbital cyan (`#00E5C3`) and warm amber (`#FFB800`) cut through the dark canvas to highlight live on-chain telemetry and financial thresholds without fatiguing the eye during extended monitoring.\\n\\n## Layout & Spacing\\n\\nThis design system uses a **12-column fluid grid** with generous breathing room to prevent dense financial and cryptographic data from feeling claustrophobic.\\n\\n- **Desktop (`\\u003e=1280px`):** 12-column grid with `2rem` outer margins and `1.5rem` gutters. Primary vault telemetry spans 8 columns, paired with a 4-column live RPC receipt feed.\\n- **Tablet (`768px\u20131279px`):** 8-column grid with `1.5rem` margins and `1.25rem` gutters. Side-by-side policy panels stack into full-width rows.\\n- **Mobile (`\\u003c768px`):** 4-column grid with `1rem` margins and `1rem` gutters. Multi-column metric cards collapse into a single vertical stack with `1rem` (`space-md`) vertical gaps.\\n\\n## Elevation & Depth\\n\\nVisual hierarchy is conveyed through **Glassmorphism** and **Low-Contrast Outlines** rather than heavy drop shadows:\\n- **Base Canvas (`#050914`):** The deepest layer, representing the application background.\\n- **Elevated Slate Glass (`#0B1222` at 85% opacity with `backdrop-filter: blur(12px)`):** Used for policy cards, agent drawers, and telemetry panels, bounded by a crisp 1px `#1E293B` border.\\n- **Interactive / Active States:** Hovering or focusing an interactive surface brightens the 1px border to `#334155` or `#00E5C3` (for primary actions), accompanied by a subtle, diffused `0 0 20px rgba(0, 229, 195, 0.08)` ambient glow.\\n\\n## Components\\n\\n- **Buttons:** Primary actions use `#00E5C3` fill with `#050914` bold text (`Space Grotesk` or `Inter`, `0.5rem` radius). Secondary actions use transparent backgrounds with a 1px `#1E293B` border and `#F8FAFC` text. Destructive/Freeze Vault actions use `#EF4444` with a subtle crimson border.\\n- **Chips & Status Badges:** Compact `0.25rem` radius pills using `JetBrains Mono` (`label-sm`). `ALLOWED` / `VERIFIED` states use `#10B981` text on a 10% emerald tint; `BLOCKED` / `FROZEN` states use `#EF4444` on a 10% crimson tint; `CAP WARNING` uses `#FFB800` on a 10% amber tint.\\n- **Lists (RPC Receipts & Agent Policies):** Rows separated by 1px `#1E293B` dividers with generous `1rem` (`space-md`) vertical padding. Stellar addresses and transaction hashes are truncated cleanly with a one-click copy icon.\\n- **Checkboxes & Radio Buttons:** 1px `#334155` borders on `#050914` backgrounds; checked states fill with `#00E5C3` and a `#050914` checkmark.\\n- **Input Fields:** `#050914` recessed backgrounds with 1px `#1E293B` borders, `0.5rem` radius, and `JetBrains Mono` for XLM amounts and Stellar public keys. Focus rings use `#00E5C3`.\\n- **Cards:** `#0B1222` slate glass with `0.75rem` radius, 1px `#1E293B` border, and `1.5rem` (`space-lg`) internal padding.\\n- **Domain-Specific Components:**\\n  - **Policy Cap Meter:** A sleek horizontal progress bar tracking spent vs. delegated XLM, transitioning from `#00E5C3` to `#FFB800` at 80% utilization and `#EF4444` at 100%.\\n  - **Soroban RPC Receipt Drawer:** A slide-over glass panel displaying raw contract invocation parameters, ledger sequence, and fee breakdown in `JetBrains Mono`.\",\"theme\":{\"colorMode\":\"DARK\",\"font\":\"SPACE_GROTESK\",\"roundness\":\"ROUND_FOUR\",\"customColor\":\"#00e5c3\",\"headlineFont\":\"SPACE_GROTESK\",\"bodyFont\":\"INTER\",\"labelFont\":\"JETBRAINS_MONO\",\"namedColors\":{\"error\":\"#ffb4ab\",\"on_primary_fixed\":\"#00201a\",\"secondary_fixed\":\"#ffdea8\",\"secondary_container\":\"#feb700\",\"on_secondary_fixed\":\"#271900\",\"tertiary_container\":\"#55e4a8\",\"on_error_container\":\"#ffdad6\",\"tertiary\":\"#85ffc6\",\"outline_variant\":\"#3b4a45\",\"primary_fixed_dim\":\"#00dfbe\",\"surface_tint\":\"#00dfbe\",\"on_tertiary_fixed_variant\":\"#005236\",\"on_background\":\"#dee2f3\",\"tertiary_fixed\":\"#6ffbbe\",\"background\":\"#0e131f\",\"on_primary\":\"#00382e\",\"on_secondary_fixed_variant\":\"#5e4200\",\"surface_container_high\":\"#252a36\",\"surface_bright\":\"#343946\",\"surface\":\"#0e131f\",\"on_tertiary_container\":\"#006343\",\"on_error\":\"#690005\",\"outline\":\"#84948f\",\"surface_variant\":\"#303541\",\"on_secondary\":\"#412d00\",\"on_surface_variant\":\"#b9cac4\",\"on_tertiary_fixed\":\"#002113\",\"on_surface\":\"#dee2f3\",\"on_primary_container\":\"#006152\",\"surface_container_lowest\":\"#090e19\",\"error_container\":\"#93000a\",\"surface_container\":\"#1b1f2b\",\"secondary\":\"#ffdb9d\",\"on_tertiary\":\"#003824\",\"primary_container\":\"#00e5c3\",\"primary_fixed\":\"#42fdda\",\"inverse_surface\":\"#dee2f3\",\"on_secondary_container\":\"#6b4b00\",\"surface_container_low\":\"#171b27\",\"primary\":\"#70ffe0\",\"secondary_fixed_dim\":\"#ffba20\",\"inverse_on_surface\":\"#2c303d\",\"on_primary_fixed_variant\":\"#005143\",\"surface_container_highest\":\"#303541\",\"tertiary_fixed_dim\":\"#4edea3\",\"inverse_primary\":\"#006b5a\",\"surface_dim\":\"#0e131f\"},\"colorVariant\":\"FIDELITY\",\"overridePrimaryColor\":\"#00e5c3\",\"overrideSecondaryColor\":\"#ffb800\",\"overrideTertiaryColor\":\"#10b981\",\"overrideNeutralColor\":\"#050914\",\"spacingScale\":2,\"typography\":{\"body-lg\":{\"fontFamily\":\"Inter\",\"fontSize\":\"16px\",\"fontWeight\":\"400\",\"lineHeight\":\"24px\"},\"headline-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"26px\",\"fontWeight\":\"600\",\"lineHeight\":\"34px\",\"letterSpacing\":\"-0.015em\"},\"headline-md\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"24px\",\"fontWeight\":\"600\",\"lineHeight\":\"32px\",\"letterSpacing\":\"-0.01em\"},\"body-md\":{\"fontFamily\":\"Inter\",\"fontSize\":\"14px\",\"fontWeight\":\"400\",\"lineHeight\":\"22px\"},\"label-lg\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"20px\",\"letterSpacing\":\"0.02em\"},\"label-sm\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"11px\",\"fontWeight\":\"400\",\"lineHeight\":\"14px\",\"letterSpacing\":\"0.05em\"},\"display-lg-mobile\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"32px\",\"fontWeight\":\"700\",\"lineHeight\":\"40px\",\"letterSpacing\":\"-0.02em\"},\"label-md\":{\"fontFamily\":\"JetBrains Mono\",\"fontSize\":\"12px\",\"fontWeight\":\"500\",\"lineHeight\":\"16px\",\"letterSpacing\":\"0.04em\"},\"body-sm\":{\"fontFamily\":\"Inter\",\"fontSize\":\"12px\",\"fontWeight\":\"400\",\"lineHeight\":\"18px\"},\"display-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"48px\",\"fontWeight\":\"700\",\"lineHeight\":\"56px\",\"letterSpacing\":\"-0.02em\"},\"headline-lg\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"36px\",\"fontWeight\":\"600\",\"lineHeight\":\"44px\",\"letterSpacing\":\"-0.015em\"},\"headline-sm\":{\"fontFamily\":\"Space Grotesk\",\"fontSize\":\"18px\",\"fontWeight\":\"600\",\"lineHeight\":\"26px\"}},\"spacing\":{\"space-xs\":\"0.25rem\",\"space-lg\":\"1.5rem\",\"space-xl\":\"2.5rem\",\"margin\":\"2rem\",\"gutter\":\"1.5rem\",\"space-sm\":\"0.5rem\",\"space-md\":\"1rem\"},\"headlineFontFamily\":\"Space Grotesk\",\"bodyFontFamily\":\"Inter\",\"labelFontFamily\":\"JetBrains Mono\"}},\"version\":\"1\"}}],\"theme\":{}}},{\"text\":\"I've designed the **OrbitGuard \u2014 Vault Command** desktop interface (`1440px`) as an institutional-grade dark-mode Web3 fintech application for Stellar Testnet & Soroban.\\n\\n### What Was Built\\n- **Top Navigation Bar**: Features the minimalist orbital shield logo, **OrbitGuard** title, live **STELLAR TESTNET \u00b7 SOROBAN** pulse badge, centered navigation tabs (**Vault Command**, **Agent Simulator**, **Proof Center**), copyable Contract ID chip (`CAR2E...KKIR`), **1-Click Demo** button, and **Connect Freighter** CTA.\\n- **Hero Telemetry Strip**: 4 KPI cards displaying **Vault Balance** (`185.00 XLM` / `SAC Token CDLZ...CYSC`), **Daily Allowance** (`10.00 / 25.00 XLM remaining` with a segmented progress bar), **Per-Tx Guardrail** (`15.00 XLM max` + `1 Whitelisted Merchant`), and **Vault Security** (`ACTIVE \u00b7 UNLOCKED` with an inline **Emergency Freeze** kill-switch).\\n- **Interactive Agent Spend Guardrail Simulator (Left Column)**: Includes the Cloud-Billing AI Agent scenario banner, 4 quick-scenario preset pills, delegation & payment form (`GCJ7...CYB3`, Verified Merchant `GDLOS...IL2G`, Amount, SHA-256 Memo Hash), **Simulate & Verify On-Chain** CTA, and a high-contrast **BLOCKED BY SOROBAN \u2014 HostError: Error(Contract, #9) ExceedsDailyCap** verdict banner.\\n- **Live Soroban RPC Telemetry & Policy Inspector (Right Column)**: Displays syntax-highlighted `get_config()` and `get_policy()` JSON from `soroban-testnet.stellar.org`, structured policy metrics (Per-Tx Cap, Daily Cap, Expiry Countdown, Tx Count), and **Recent On-Chain Audit Events** with Stellar Expert links.\"},{\"suggestion\":\"Design the Proof Center (/proof) screen\"},{\"suggestion\":\"Show the Approved state in the Simulator\"},{\"suggestion\":\"Create the Agent Simulator (#DEMO) view\"}]}",
+          "type": "text"
+        }
+      ],
+      "structuredContent": {
+        "outputComponents": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Orbital Telemetry",
+                "styleGuidelines": "## Brand & Style\n\nThis design system is engineered for institutional crypto treasurers, protocol engineers, and autonomous AI agent operators managing delegated policy vaults on Stellar Testnet. The interface must evoke absolute operational trust, cryptographic precision, and real-time situational awareness\u2014eliminating visual noise so critical spending caps, agent permissions, and Soroban RPC receipts are immediately legible.\n\nThe aesthetic blends **Minimalism** with **Glassmorphism** and **High-Contrast Dark Mode**:\n- **Minimalism:** Generous whitespace, strict typographic hierarchy, and zero decorative clutter.\n- **Glassmorphism:** Elevated slate glass surfaces (`#0B1222`) layered over a deep space obsidian/navy canvas (`#050914`), separated by crisp 1px borders (`#1E293B`).\n- **High-Contrast Dark Mode:** Electric orbital cyan (`#00E5C3`) and warm amber (`#FFB800`) cut through the dark canvas to highlight live on-chain telemetry and financial thresholds without fatiguing the eye during extended monitoring.\n\n## Layout & Spacing\n\nThis design system uses a **12-column fluid grid** with generous breathing room to prevent dense financial and cryptographic data from feeling claustrophobic.\n\n- **Desktop (`>=1280px`):** 12-column grid with `2rem` outer margins and `1.5rem` gutters. Primary vault telemetry spans 8 columns, paired with a 4-column live RPC receipt feed.\n- **Tablet (`768px\u20131279px`):** 8-column grid with `1.5rem` margins and `1.25rem` gutters. Side-by-side policy panels stack into full-width rows.\n- **Mobile (`<768px`):** 4-column grid with `1rem` margins and `1rem` gutters. Multi-column metric cards collapse into a single vertical stack with `1rem` (`space-md`) vertical gaps.\n\n## Elevation & Depth\n\nVisual hierarchy is conveyed through **Glassmorphism** and **Low-Contrast Outlines** rather than heavy drop shadows:\n- **Base Canvas (`#050914`):** The deepest layer, representing the application background.\n- **Elevated Slate Glass (`#0B1222` at 85% opacity with `backdrop-filter: blur(12px)`):** Used for policy cards, agent drawers, and telemetry panels, bounded by a crisp 1px `#1E293B` border.\n- **Interactive / Active States:** Hovering or focusing an interactive surface brightens the 1px border to `#334155` or `#00E5C3` (for primary actions), accompanied by a subtle, diffused `0 0 20px rgba(0, 229, 195, 0.08)` ambient glow.\n\n## Components\n\n- **Buttons:** Primary actions use `#00E5C3` fill with `#050914` bold text (`Space Grotesk` or `Inter`, `0.5rem` radius). Secondary actions use transparent backgrounds with a 1px `#1E293B` border and `#F8FAFC` text. Destructive/Freeze Vault actions use `#EF4444` with a subtle crimson border.\n- **Chips & Status Badges:** Compact `0.25rem` radius pills using `JetBrains Mono` (`label-sm`). `ALLOWED` / `VERIFIED` states use `#10B981` text on a 10% emerald tint; `BLOCKED` / `FROZEN` states use `#EF4444` on a 10% crimson tint; `CAP WARNING` uses `#FFB800` on a 10% amber tint.\n- **Lists (RPC Receipts & Agent Policies):** Rows separated by 1px `#1E293B` dividers with generous `1rem` (`space-md`) vertical padding. Stellar addresses and transaction hashes are truncated cleanly with a one-click copy icon.\n- **Checkboxes & Radio Buttons:** 1px `#334155` borders on `#050914` backgrounds; checked states fill with `#00E5C3` and a `#050914` checkmark.\n- **Input Fields:** `#050914` recessed backgrounds with 1px `#1E293B` borders, `0.5rem` radius, and `JetBrains Mono` for XLM amounts and Stellar public keys. Focus rings use `#00E5C3`.\n- **Cards:** `#0B1222` slate glass with `0.75rem` radius, 1px `#1E293B` border, and `1.5rem` (`space-lg`) internal padding.\n- **Domain-Specific Components:**\n  - **Policy Cap Meter:** A sleek horizontal progress bar tracking spent vs. delegated XLM, transitioning from `#00E5C3` to `#FFB800` at 80% utilization and `#EF4444` at 100%.\n  - **Soroban RPC Receipt Drawer:** A slide-over glass panel displaying raw contract invocation parameters, ledger sequence, and fee breakdown in `JetBrains Mono`.",
+                "theme": {
+                  "bodyFont": "INTER",
+                  "bodyFontFamily": "Inter",
+                  "colorMode": "DARK",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#00e5c3",
+                  "designMd": "---\nname: Orbital Telemetry\ncolors:\n  surface: '#0e131f'\n  surface-dim: '#0e131f'\n  surface-bright: '#343946'\n  surface-container-lowest: '#090e19'\n  surface-container-low: '#171b27'\n  surface-container: '#1b1f2b'\n  surface-container-high: '#252a36'\n  surface-container-highest: '#303541'\n  on-surface: '#dee2f3'\n  on-surface-variant: '#b9cac4'\n  inverse-surface: '#dee2f3'\n  inverse-on-surface: '#2c303d'\n  outline: '#84948f'\n  outline-variant: '#3b4a45'\n  surface-tint: '#00dfbe'\n  primary: '#70ffe0'\n  on-primary: '#00382e'\n  primary-container: '#00e5c3'\n  on-primary-container: '#006152'\n  inverse-primary: '#006b5a'\n  secondary: '#ffdb9d'\n  on-secondary: '#412d00'\n  secondary-container: '#feb700'\n  on-secondary-container: '#6b4b00'\n  tertiary: '#85ffc6'\n  on-tertiary: '#003824'\n  tertiary-container: '#55e4a8'\n  on-tertiary-container: '#006343'\n  error: '#ffb4ab'\n  on-error: '#690005'\n  error-container: '#93000a'\n  on-error-container: '#ffdad6'\n  primary-fixed: '#42fdda'\n  primary-fixed-dim: '#00dfbe'\n  on-primary-fixed: '#00201a'\n  on-primary-fixed-variant: '#005143'\n  secondary-fixed: '#ffdea8'\n  secondary-fixed-dim: '#ffba20'\n  on-secondary-fixed: '#271900'\n  on-secondary-fixed-variant: '#5e4200'\n  tertiary-fixed: '#6ffbbe'\n  tertiary-fixed-dim: '#4edea3'\n  on-tertiary-fixed: '#002113'\n  on-tertiary-fixed-variant: '#005236'\n  background: '#0e131f'\n  on-background: '#dee2f3'\n  surface-variant: '#303541'\ntypography:\n  display-lg:\n    fontFamily: Space Grotesk\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  display-lg-mobile:\n    fontFamily: Space Grotesk\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.02em\n  headline-lg:\n    fontFamily: Space Grotesk\n    fontSize: 36px\n    fontWeight: '600'\n    lineHeight: 44px\n    letterSpacing: -0.015em\n  headline-lg-mobile:\n    fontFamily: Space Grotesk\n    fontSize: 26px\n    fontWeight: '600'\n    lineHeight: 34px\n    letterSpacing: -0.015em\n  headline-md:\n    fontFamily: Space Grotesk\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n    letterSpacing: -0.01em\n  headline-sm:\n    fontFamily: Space Grotesk\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 26px\n  body-lg:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 22px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '400'\n    lineHeight: 18px\n  label-lg:\n    fontFamily: JetBrains Mono\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 20px\n    letterSpacing: 0.02em\n  label-md:\n    fontFamily: JetBrains Mono\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\n    letterSpacing: 0.04em\n  label-sm:\n    fontFamily: JetBrains Mono\n    fontSize: 11px\n    fontWeight: '400'\n    lineHeight: 14px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.125rem\n  DEFAULT: 0.25rem\n  md: 0.375rem\n  lg: 0.5rem\n  xl: 0.75rem\n  full: 9999px\nspacing:\n  gutter: 1.5rem\n  margin: 2rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2.5rem\n---\n\n## Brand & Style\n\nThis design system is engineered for institutional crypto treasurers, protocol engineers, and autonomous AI agent operators managing delegated policy vaults on Stellar Testnet. The interface must evoke absolute operational trust, cryptographic precision, and real-time situational awareness\u2014eliminating visual noise so critical spending caps, agent permissions, and Soroban RPC receipts are immediately legible.\n\nThe aesthetic blends **Minimalism** with **Glassmorphism** and **High-Contrast Dark Mode**:\n- **Minimalism:** Generous whitespace, strict typographic hierarchy, and zero decorative clutter.\n- **Glassmorphism:** Elevated slate glass surfaces (`#0B1222`) layered over a deep space obsidian/navy canvas (`#050914`), separated by crisp 1px borders (`#1E293B`).\n- **High-Contrast Dark Mode:** Electric orbital cyan (`#00E5C3`) and warm amber (`#FFB800`) cut through the dark canvas to highlight live on-chain telemetry and financial thresholds without fatiguing the eye during extended monitoring.\n\n## Colors\n\nThe palette is anchored in a deep space obsidian/navy canvas (`#050914`) with elevated slate glass surfaces (`#0B1222`) and subtle 1px structural borders (`#1E293B`).\n\n- **Primary (`#00E5C3` \u2014 Electric Orbital Cyan):** Reserved for live on-chain telemetry, active agent connections, primary CTAs, and approved execution states.\n- **Secondary (`#FFB800` \u2014 Warm Amber):** Dedicated to financial figures, XLM/asset cap thresholds, and approaching-limit warnings.\n- **Tertiary (`#10B981` \u2014 Crisp Emerald):** Indicates verified signatures, allowed policy rules, and settled Soroban transactions.\n- **Destructive / Frozen (`#EF4444` \u2014 Crimson):** Strictly reserved for blocked transactions, revoked agent keys, and frozen vault states.\n- **Text Hierarchy:** Pure white (`#F8FAFC`) for primary headings and figures, cool slate (`#94A3B8`) for secondary labels, and muted slate (`#64748B`) for timestamps and inactive metadata.\n\n## Typography\n\nThe typographic system pairs geometric authority with tabular precision:\n- **Headlines (`Space Grotesk`):** Used for vault titles, section headers, and hero telemetry metrics. Tight negative tracking (`-0.015em` to `-0.02em`) reinforces an engineered, institutional feel.\n- **Body (`Inter`):** Used for policy descriptions, governance rules, and operational guidance.\n- **Technical Labels (`JetBrains Mono`):** Mandatory for Stellar public keys (`G...`), Soroban contract IDs (`C...`), XLM amounts, cap thresholds, and RPC transaction hashes. Always enable `tabular-nums` on numeric readouts to prevent layout jitter during live telemetry updates.\n\n## Layout & Spacing\n\nThis design system uses a **12-column fluid grid** with generous breathing room to prevent dense financial and cryptographic data from feeling claustrophobic.\n\n- **Desktop (`>=1280px`):** 12-column grid with `2rem` outer margins and `1.5rem` gutters. Primary vault telemetry spans 8 columns, paired with a 4-column live RPC receipt feed.\n- **Tablet (`768px\u20131279px`):** 8-column grid with `1.5rem` margins and `1.25rem` gutters. Side-by-side policy panels stack into full-width rows.\n- **Mobile (`<768px`):** 4-column grid with `1rem` margins and `1rem` gutters. Multi-column metric cards collapse into a single vertical stack with `1rem` (`space-md`) vertical gaps.\n\n## Elevation & Depth\n\nVisual hierarchy is conveyed through **Glassmorphism** and **Low-Contrast Outlines** rather than heavy drop shadows:\n- **Base Canvas (`#050914`):** The deepest layer, representing the application background.\n- **Elevated Slate Glass (`#0B1222` at 85% opacity with `backdrop-filter: blur(12px)`):** Used for policy cards, agent drawers, and telemetry panels, bounded by a crisp 1px `#1E293B` border.\n- **Interactive / Active States:** Hovering or focusing an interactive surface brightens the 1px border to `#334155` or `#00E5C3` (for primary actions), accompanied by a subtle, diffused `0 0 20px rgba(0, 229, 195, 0.08)` ambient glow.\n\n## Shapes\n\nA **Soft (`roundedness: 1`)** shape language balances institutional rigor with modern Web3 ergonomics:\n- **Base Radius (`0.25rem` / `4px`):** Used for compact status chips, inline code/address badges, and checkboxes.\n- **Medium Radius (`0.5rem` / `8px`):** Used for buttons, input fields, and dropdowns.\n- **Large Radius (`0.75rem` / `12px`):** Used for elevated slate glass cards, policy vault containers, and modal drawers.\n\n## Components\n\n- **Buttons:** Primary actions use `#00E5C3` fill with `#050914` bold text (`Space Grotesk` or `Inter`, `0.5rem` radius). Secondary actions use transparent backgrounds with a 1px `#1E293B` border and `#F8FAFC` text. Destructive/Freeze Vault actions use `#EF4444` with a subtle crimson border.\n- **Chips & Status Badges:** Compact `0.25rem` radius pills using `JetBrains Mono` (`label-sm`). `ALLOWED` / `VERIFIED` states use `#10B981` text on a 10% emerald tint; `BLOCKED` / `FROZEN` states use `#EF4444` on a 10% crimson tint; `CAP WARNING` uses `#FFB800` on a 10% amber tint.\n- **Lists (RPC Receipts & Agent Policies):** Rows separated by 1px `#1E293B` dividers with generous `1rem` (`space-md`) vertical padding. Stellar addresses and transaction hashes are truncated cleanly with a one-click copy icon.\n- **Checkboxes & Radio Buttons:** 1px `#334155` borders on `#050914` backgrounds; checked states fill with `#00E5C3` and a `#050914` checkmark.\n- **Input Fields:** `#050914` recessed backgrounds with 1px `#1E293B` borders, `0.5rem` radius, and `JetBrains Mono` for XLM amounts and Stellar public keys. Focus rings use `#00E5C3`.\n- **Cards:** `#0B1222` slate glass with `0.75rem` radius, 1px `#1E293B` border, and `1.5rem` (`space-lg`) internal padding.\n- **Domain-Specific Components:**\n  - **Policy Cap Meter:** A sleek horizontal progress bar tracking spent vs. delegated XLM, transitioning from `#00E5C3` to `#FFB800` at 80% utilization and `#EF4444` at 100%.\n  - **Soroban RPC Receipt Drawer:** A slide-over glass panel displaying raw contract invocation parameters, ledger sequence, and fee breakdown in `JetBrains Mono`.",
+                  "font": "SPACE_GROTESK",
+                  "headlineFont": "SPACE_GROTESK",
+                  "headlineFontFamily": "Space Grotesk",
+                  "labelFont": "JETBRAINS_MONO",
+                  "labelFontFamily": "JetBrains Mono",
+                  "namedColors": {
+                    "background": "#0e131f",
+                    "error": "#ffb4ab",
+                    "error_container": "#93000a",
+                    "inverse_on_surface": "#2c303d",
+                    "inverse_primary": "#006b5a",
+                    "inverse_surface": "#dee2f3",
+                    "on_background": "#dee2f3",
+                    "on_error": "#690005",
+                    "on_error_container": "#ffdad6",
+                    "on_primary": "#00382e",
+                    "on_primary_container": "#006152",
+                    "on_primary_fixed": "#00201a",
+                    "on_primary_fixed_variant": "#005143",
+                    "on_secondary": "#412d00",
+                    "on_secondary_container": "#6b4b00",
+                    "on_secondary_fixed": "#271900",
+                    "on_secondary_fixed_variant": "#5e4200",
+                    "on_surface": "#dee2f3",
+                    "on_surface_variant": "#b9cac4",
+                    "on_tertiary": "#003824",
+                    "on_tertiary_container": "#006343",
+                    "on_tertiary_fixed": "#002113",
+                    "on_tertiary_fixed_variant": "#005236",
+                    "outline": "#84948f",
+                    "outline_variant": "#3b4a45",
+                    "primary": "#70ffe0",
+                    "primary_container": "#00e5c3",
+                    "primary_fixed": "#42fdda",
+                    "primary_fixed_dim": "#00dfbe",
+                    "secondary": "#ffdb9d",
+                    "secondary_container": "#feb700",
+                    "secondary_fixed": "#ffdea8",
+                    "secondary_fixed_dim": "#ffba20",
+                    "surface": "#0e131f",
+                    "surface_bright": "#343946",
+                    "surface_container": "#1b1f2b",
+                    "surface_container_high": "#252a36",
+                    "surface_container_highest": "#303541",
+                    "surface_container_low": "#171b27",
+                    "surface_container_lowest": "#090e19",
+                    "surface_dim": "#0e131f",
+                    "surface_tint": "#00dfbe",
+                    "surface_variant": "#303541",
+                    "tertiary": "#85ffc6",
+                    "tertiary_container": "#55e4a8",
+                    "tertiary_fixed": "#6ffbbe",
+                    "tertiary_fixed_dim": "#4edea3"
+                  },
+                  "overrideNeutralColor": "#050914",
+                  "overridePrimaryColor": "#00e5c3",
+                  "overrideSecondaryColor": "#ffb800",
+                  "overrideTertiaryColor": "#10b981",
+                  "roundness": "ROUND_FOUR",
+                  "spacing": {
+                    "gutter": "1.5rem",
+                    "margin": "2rem",
+                    "space-lg": "1.5rem",
+                    "space-md": "1rem",
+                    "space-sm": "0.5rem",
+                    "space-xl": "2.5rem",
+                    "space-xs": "0.25rem"
+                  },
+                  "spacingScale": 2,
+                  "typography": {
+                    "body-lg": {
+                      "fontFamily": "Inter",
+                      "fontSize": "16px",
+                      "fontWeight": "400",
+                      "lineHeight": "24px"
+                    },
+                    "body-md": {
+                      "fontFamily": "Inter",
+                      "fontSize": "14px",
+                      "fontWeight": "400",
+                      "lineHeight": "22px"
+                    },
+                    "body-sm": {
+                      "fontFamily": "Inter",
+                      "fontSize": "12px",
+                      "fontWeight": "400",
+                      "lineHeight": "18px"
+                    },
+                    "display-lg": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "48px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "56px"
+                    },
+                    "display-lg-mobile": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "32px",
+                      "fontWeight": "700",
+                      "letterSpacing": "-0.02em",
+                      "lineHeight": "40px"
+                    },
+                    "headline-lg": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "36px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "44px"
+                    },
+                    "headline-lg-mobile": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "26px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.015em",
+                      "lineHeight": "34px"
+                    },
+                    "headline-md": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "24px",
+                      "fontWeight": "600",
+                      "letterSpacing": "-0.01em",
+                      "lineHeight": "32px"
+                    },
+                    "headline-sm": {
+                      "fontFamily": "Space Grotesk",
+                      "fontSize": "18px",
+                      "fontWeight": "600",
+                      "lineHeight": "26px"
+                    },
+                    "label-lg": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "14px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.02em",
+                      "lineHeight": "20px"
+                    },
+                    "label-md": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "12px",
+                      "fontWeight": "500",
+                      "letterSpacing": "0.04em",
+                      "lineHeight": "16px"
+                    },
+                    "label-sm": {
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": "11px",
+                      "fontWeight": "400",
+                      "letterSpacing": "0.05em",
+                      "lineHeight": "14px"
+                    }
+                  }
+                }
+              },
+              "name": "assets/60fc8507bca34d43956621dd4640fd61",
+              "version": "1"
+            }
+          },
+          {
+            "design": {
+              "screens": [
+                {
+                  "designSystem": {
+                    "designSystem": {
+                      "displayName": "Orbital Telemetry",
+                      "styleGuidelines": "## Brand & Style\n\nThis design system is engineered for institutional crypto treasurers, protocol engineers, and autonomous AI agent operators managing delegated policy vaults on Stellar Testnet. The interface must evoke absolute operational trust, cryptographic precision, and real-time situational awareness\u2014eliminating visual noise so critical spending caps, agent permissions, and Soroban RPC receipts are immediately legible.\n\nThe aesthetic blends **Minimalism** with **Glassmorphism** and **High-Contrast Dark Mode**:\n- **Minimalism:** Generous whitespace, strict typographic hierarchy, and zero decorative clutter.\n- **Glassmorphism:** Elevated slate glass surfaces (`#0B1222`) layered over a deep space obsidian/navy canvas (`#050914`), separated by crisp 1px borders (`#1E293B`).\n- **High-Contrast Dark Mode:** Electric orbital cyan (`#00E5C3`) and warm amber (`#FFB800`) cut through the dark canvas to highlight live on-chain telemetry and financial thresholds without fatiguing the eye during extended monitoring.\n\n## Layout & Spacing\n\nThis design system uses a **12-column fluid grid** with generous breathing room to prevent dense financial and cryptographic data from feeling claustrophobic.\n\n- **Desktop (`>=1280px`):** 12-column grid with `2rem` outer margins and `1.5rem` gutters. Primary vault telemetry spans 8 columns, paired with a 4-column live RPC receipt feed.\n- **Tablet (`768px\u20131279px`):** 8-column grid with `1.5rem` margins and `1.25rem` gutters. Side-by-side policy panels stack into full-width rows.\n- **Mobile (`<768px`):** 4-column grid with `1rem` margins and `1rem` gutters. Multi-column metric cards collapse into a single vertical stack with `1rem` (`space-md`) vertical gaps.\n\n## Elevation & Depth\n\nVisual hierarchy is conveyed through **Glassmorphism** and **Low-Contrast Outlines** rather than heavy drop shadows:\n- **Base Canvas (`#050914`):** The deepest layer, representing the application background.\n- **Elevated Slate Glass (`#0B1222` at 85% opacity with `backdrop-filter: blur(12px)`):** Used for policy cards, agent drawers, and telemetry panels, bounded by a crisp 1px `#1E293B` border.\n- **Interactive / Active States:** Hovering or focusing an interactive surface brightens the 1px border to `#334155` or `#00E5C3` (for primary actions), accompanied by a subtle, diffused `0 0 20px rgba(0, 229, 195, 0.08)` ambient glow.\n\n## Components\n\n- **Buttons:** Primary actions use `#00E5C3` fill with `#050914` bold text (`Space Grotesk` or `Inter`, `0.5rem` radius). Secondary actions use transparent backgrounds with a 1px `#1E293B` border and `#F8FAFC` text. Destructive/Freeze Vault actions use `#EF4444` with a subtle crimson border.\n- **Chips & Status Badges:** Compact `0.25rem` radius pills using `JetBrains Mono` (`label-sm`). `ALLOWED` / `VERIFIED` states use `#10B981` text on a 10% emerald tint; `BLOCKED` / `FROZEN` states use `#EF4444` on a 10% crimson tint; `CAP WARNING` uses `#FFB800` on a 10% amber tint.\n- **Lists (RPC Receipts & Agent Policies):** Rows separated by 1px `#1E293B` dividers with generous `1rem` (`space-md`) vertical padding. Stellar addresses and transaction hashes are truncated cleanly with a one-click copy icon.\n- **Checkboxes & Radio Buttons:** 1px `#334155` borders on `#050914` backgrounds; checked states fill with `#00E5C3` and a `#050914` checkmark.\n- **Input Fields:** `#050914` recessed backgrounds with 1px `#1E293B` borders, `0.5rem` radius, and `JetBrains Mono` for XLM amounts and Stellar public keys. Focus rings use `#00E5C3`.\n- **Cards:** `#0B1222` slate glass with `0.75rem` radius, 1px `#1E293B` border, and `1.5rem` (`space-lg`) internal padding.\n- **Domain-Specific Components:**\n  - **Policy Cap Meter:** A sleek horizontal progress bar tracking spent vs. delegated XLM, transitioning from `#00E5C3` to `#FFB800` at 80% utilization and `#EF4444` at 100%.\n  - **Soroban RPC Receipt Drawer:** A slide-over glass panel displaying raw contract invocation parameters, ledger sequence, and fee breakdown in `JetBrains Mono`.",
+                      "theme": {
+                        "bodyFont": "INTER",
+                        "bodyFontFamily": "Inter",
+                        "colorMode": "DARK",
+                        "colorVariant": "FIDELITY",
+                        "customColor": "#00e5c3",
+                        "font": "SPACE_GROTESK",
+                        "headlineFont": "SPACE_GROTESK",
+                        "headlineFontFamily": "Space Grotesk",
+                        "labelFont": "JETBRAINS_MONO",
+                        "labelFontFamily": "JetBrains Mono",
+                        "namedColors": {
+                          "background": "#0e131f",
+                          "error": "#ffb4ab",
+                          "error_container": "#93000a",
+                          "inverse_on_surface": "#2c303d",
+                          "inverse_primary": "#006b5a",
+                          "inverse_surface": "#dee2f3",
+                          "on_background": "#dee2f3",
+                          "on_error": "#690005",
+                          "on_error_container": "#ffdad6",
+                          "on_primary": "#00382e",
+                          "on_primary_container": "#006152",
+                          "on_primary_fixed": "#00201a",
+                          "on_primary_fixed_variant": "#005143",
+                          "on_secondary": "#412d00",
+                          "on_secondary_container": "#6b4b00",
+                          "on_secondary_fixed": "#271900",
+                          "on_secondary_fixed_variant": "#5e4200",
+                          "on_surface": "#dee2f3",
+                          "on_surface_variant": "#b9cac4",
+                          "on_tertiary": "#003824",
+                          "on_tertiary_container": "#006343",
+                          "on_tertiary_fixed": "#002113",
+                          "on_tertiary_fixed_variant": "#005236",
+                          "outline": "#84948f",
+                          "outline_variant": "#3b4a45",
+                          "primary": "#70ffe0",
+                          "primary_container": "#00e5c3",
+                          "primary_fixed": "#42fdda",
+                          "primary_fixed_dim": "#00dfbe",
+                          "secondary": "#ffdb9d",
+                          "secondary_container": "#feb700",
+                          "secondary_fixed": "#ffdea8",
+                          "secondary_fixed_dim": "#ffba20",
+                          "surface": "#0e131f",
+                          "surface_bright": "#343946",
+                          "surface_container": "#1b1f2b",
+                          "surface_container_high": "#252a36",
+                          "surface_container_highest": "#303541",
+                          "surface_container_low": "#171b27",
+                          "surface_container_lowest": "#090e19",
+                          "surface_dim": "#0e131f",
+                          "surface_tint": "#00dfbe",
+                          "surface_variant": "#303541",
+                          "tertiary": "#85ffc6",
+                          "tertiary_container": "#55e4a8",
+                          "tertiary_fixed": "#6ffbbe",
+                          "tertiary_fixed_dim": "#4edea3"
+                        },
+                        "overrideNeutralColor": "#050914",
+                        "overridePrimaryColor": "#00e5c3",
+                        "overrideSecondaryColor": "#ffb800",
+                        "overrideTertiaryColor": "#10b981",
+                        "roundness": "ROUND_FOUR",
+                        "spacing": {
+                          "gutter": "1.5rem",
+                          "margin": "2rem",
+                          "space-lg": "1.5rem",
+                          "space-md": "1rem",
+                          "space-sm": "0.5rem",
+                          "space-xl": "2.5rem",
+                          "space-xs": "0.25rem"
+                        },
+                        "spacingScale": 2,
+                        "typography": {
+                          "body-lg": {
+                            "fontFamily": "Inter",
+                            "fontSize": "16px",
+                            "fontWeight": "400",
+                            "lineHeight": "24px"
+                          },
+                          "body-md": {
+                            "fontFamily": "Inter",
+                            "fontSize": "14px",
+                            "fontWeight": "400",
+                            "lineHeight": "22px"
+                          },
+                          "body-sm": {
+                            "fontFamily": "Inter",
+                            "fontSize": "12px",
+                            "fontWeight": "400",
+                            "lineHeight": "18px"
+                          },
+                          "display-lg": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "48px",
+                            "fontWeight": "700",
+                            "letterSpacing": "-0.02em",
+                            "lineHeight": "56px"
+                          },
+                          "display-lg-mobile": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "32px",
+                            "fontWeight": "700",
+                            "letterSpacing": "-0.02em",
+                            "lineHeight": "40px"
+                          },
+                          "headline-lg": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "36px",
+                            "fontWeight": "600",
+                            "letterSpacing": "-0.015em",
+                            "lineHeight": "44px"
+                          },
+                          "headline-lg-mobile": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "26px",
+                            "fontWeight": "600",
+                            "letterSpacing": "-0.015em",
+                            "lineHeight": "34px"
+                          },
+                          "headline-md": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "24px",
+                            "fontWeight": "600",
+                            "letterSpacing": "-0.01em",
+                            "lineHeight": "32px"
+                          },
+                          "headline-sm": {
+                            "fontFamily": "Space Grotesk",
+                            "fontSize": "18px",
+                            "fontWeight": "600",
+                            "lineHeight": "26px"
+                          },
+                          "label-lg": {
+                            "fontFamily": "JetBrains Mono",
+                            "fontSize": "14px",
+                            "fontWeight": "500",
+                            "letterSpacing": "0.02em",
+                            "lineHeight": "20px"
+                          },
+                          "label-md": {
+                            "fontFamily": "JetBrains Mono",
+                            "fontSize": "12px",
+                            "fontWeight": "500",
+                            "letterSpacing": "0.04em",
+                            "lineHeight": "16px"
+                          },
+                          "label-sm": {
+                            "fontFamily": "JetBrains Mono",
+                            "fontSize": "11px",
+                            "fontWeight": "400",
+                            "letterSpacing": "0.05em",
+                            "lineHeight": "14px"
+                          }
+                        }
+                      }
+                    },
+                    "name": "assets/60fc8507bca34d43956621dd4640fd61",
+                    "version": "1"
+                  },
+                  "deviceType": "DESKTOP",
+                  "generatedBy": "figaro_agent",
+                  "height": "2142",
+                  "htmlCode": {
+                    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8754641005394953817/files/5f51dc191ffa41378d1bcb251d9c46f7:download",
+                    "mimeType": "text/html",
+                    "name": "projects/8754641005394953817/files/5f51dc191ffa41378d1bcb251d9c46f7"
+                  },
+                  "id": "05035d742ec24476aed7f70f26b8a7fb",
+                  "name": "projects/8754641005394953817/screens/05035d742ec24476aed7f70f26b8a7fb",
+                  "prompt": "Design a sleek, institutional-grade dark-mode Web3 fintech web application called \"OrbitGuard\" \u2014 a Soroban Delegated Policy Vault for Autonomous AI Agents on Stellar Testnet (Desktop 1440px).\n\nAesthetic & Visual Direction:\n- Deep space obsidian/navy canvas (#050914) with elevated slate glass surfaces (#0B1222, subtle 1px borders #1E293B), electric orbital cyan (#00E5C3) for live on-chain telemetry and approved actions, warm amber (#FFB800) for financial figures and cap thresholds, crisp emerald (#10B981) for verified/allowed states, and crimson (#EF4444) for blocked/frozen states.\n- Clean geometric sans-serif headings (Space Grotesk / Inter) paired with JetBrains Mono for Stellar addresses, XLM amounts, and Soroban RPC receipts.\n- Generous spacing, razor-sharp hierarchy, zero clutter.\n\nLayout (Desktop 1440px):\n1. Top Navigation Bar:\n   - Left: Minimalist orbital shield logo + \"OrbitGuard\" title + \"STELLAR TESTNET \u00b7 SOROBAN\" live green pulse badge.\n   - Center tabs: \"Vault Command\" (active), \"Agent Simulator (#DEMO)\", \"Proof Center (/proof)\".\n   - Right: Contract ID chip \"CAR2E...KKIR\" (copyable with copy icon), \"1-Click #DEMO\" glowing cyan pill button, and \"Connect Freighter\" wallet button.\n\n2. Hero Telemetry Strip (4 crisp KPI cards in a row):\n   - Vault Balance: \"185.00 XLM\" (subtext: \"SAC Token CDLZ...CYSC \u00b7 Funded 200 XLM\")\n   - Delegated Agent Daily Allowance: \"10.00 / 25.00 XLM remaining\" with sleek segmented progress bar (\"15 XLM spent today \u00b7 24h rolling window\")\n   - Per-Transaction Guardrail: \"15.00 XLM max\" + \"1 Whitelisted Merchant\"\n   - Vault Security Status: \"ACTIVE \u00b7 UNLOCKED\" (emerald badge) with an inline red-outlined \"Emergency Freeze\" kill-switch toggle.\n\n3. Main Two-Column Operational Grid (max-w-7xl, 60% / 40% split):\n   - Left Column (60%): \"Interactive Agent Spend Guardrail Simulator\"\n     * Real-world scenario banner: \"Autonomous Cloud-Billing AI Agent paying verified Stellar merchant without holding the Owner's master key.\"\n     * 4 quick-scenario preset pills:\n       1. \"Valid 8 XLM Payment\" (green)\n       2. \"Exceeds Per-Tx Cap (18 XLM)\" (amber)\n       3. \"Exceeds Daily Cap (12 XLM \u2014 Error #9)\" (red)\n       4. \"Rogue Recipient Attack (Error #6)\" (red)\n     * Clean form showing Agent Address (GCJ7...CYB3), Recipient Address selector (Verified Merchant GDLOS...IL2G vs Rogue Address GCSF4...LJDT), Amount in XLM, and SHA-256 Memo Hash, plus primary CTA \"Simulate & Verify On-Chain\".\n     * Immediate high-contrast Verdict Banner showing \"BLOCKED BY SOROBAN \u2014 HostError: Error(Contract, #9) ExceedsDailyCap\" (and a toggleable/clear visual state for \"APPROVED \u2014 Within Soroban Policy\").\n\n   - Right Column (40%): \"Live Soroban RPC Telemetry & Policy Inspector\"\n     * Syntax-highlighted JSON / structured contract state card reading get_config() and get_policy() directly from Stellar Testnet RPC (soroban-testnet.stellar.org).\n     * Active Agent Policy breakdown: Per-Tx Cap (15 XLM), Daily Cap (25 XLM), Spent Today (15 XLM), Expiry Countdown, Allowed Recipient (GDLOS...IL2G), Tx Count (1).\n     * Recent On-Chain Audit Events list with clickable Stellar Expert tx links.",
+                  "screenMetadata": {
+                    "agentType": "PRO_AGENT",
+                    "status": "COMPLETE"
+                  },
+                  "screenType": "DESIGN",
+                  "screenshot": {
+                    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8754641005394953817/files/8d98e2de1c2c43cc8fa7529ce59e7eef:download",
+                    "name": "projects/8754641005394953817/files/8d98e2de1c2c43cc8fa7529ce59e7eef"
+                  },
+                  "theme": {
+                    "bodyFont": "INTER",
+                    "bodyFontFamily": "Inter",
+                    "colorMode": "DARK",
+                    "colorVariant": "FIDELITY",
+                    "customColor": "#00e5c3",
+                    "font": "SPACE_GROTESK",
+                    "headlineFont": "SPACE_GROTESK",
+                    "headlineFontFamily": "Space Grotesk",
+                    "labelFont": "JETBRAINS_MONO",
+                    "labelFontFamily": "JetBrains Mono",
+                    "namedColors": {
+                      "background": "#0e131f",
+                      "error": "#ffb4ab",
+                      "error_container": "#93000a",
+                      "inverse_on_surface": "#2c303d",
+                      "inverse_primary": "#006b5a",
+                      "inverse_surface": "#dee2f3",
+                      "on_background": "#dee2f3",
+                      "on_error": "#690005",
+                      "on_error_container": "#ffdad6",
+                      "on_primary": "#00382e",
+                      "on_primary_container": "#006152",
+                      "on_primary_fixed": "#00201a",
+                      "on_primary_fixed_variant": "#005143",
+                      "on_secondary": "#412d00",
+                      "on_secondary_container": "#6b4b00",
+                      "on_secondary_fixed": "#271900",
+                      "on_secondary_fixed_variant": "#5e4200",
+                      "on_surface": "#dee2f3",
+                      "on_surface_variant": "#b9cac4",
+                      "on_tertiary": "#003824",
+                      "on_tertiary_container": "#006343",
+                      "on_tertiary_fixed": "#002113",
+                      "on_tertiary_fixed_variant": "#005236",
+                      "outline": "#84948f",
+                      "outline_variant": "#3b4a45",
+                      "primary": "#70ffe0",
+                      "primary_container": "#00e5c3",
+                      "primary_fixed": "#42fdda",
+                      "primary_fixed_dim": "#00dfbe",
+                      "secondary": "#ffdb9d",
+                      "secondary_container": "#feb700",
+                      "secondary_fixed": "#ffdea8",
+                      "secondary_fixed_dim": "#ffba20",
+                      "surface": "#0e131f",
+                      "surface_bright": "#343946",
+                      "surface_container": "#1b1f2b",
+                      "surface_container_high": "#252a36",
+                      "surface_container_highest": "#303541",
+                      "surface_container_low": "#171b27",
+                      "surface_container_lowest": "#090e19",
+                      "surface_dim": "#0e131f",
+                      "surface_tint": "#00dfbe",
+                      "surface_variant": "#303541",
+                      "tertiary": "#85ffc6",
+                      "tertiary_container": "#55e4a8",
+                      "tertiary_fixed": "#6ffbbe",
+                      "tertiary_fixed_dim": "#4edea3"
+                    },
+                    "overrideNeutralColor": "#050914",
+                    "overridePrimaryColor": "#00e5c3",
+                    "overrideSecondaryColor": "#ffb800",
+                    "overrideTertiaryColor": "#10b981",
+                    "roundness": "ROUND_FOUR",
+                    "spacing": {
+                      "gutter": "1.5rem",
+                      "margin": "2rem",
+                      "space-lg": "1.5rem",
+                      "space-md": "1rem",
+                      "space-sm": "0.5rem",
+                      "space-xl": "2.5rem",
+                      "space-xs": "0.25rem"
+                    },
+                    "spacingScale": 2,
+                    "typography": {
+                      "body-lg": {
+                        "fontFamily": "Inter",
+                        "fontSize": "16px",
+                        "fontWeight": "400",
+                        "lineHeight": "24px"
+                      },
+                      "body-md": {
+                        "fontFamily": "Inter",
+                        "fontSize": "14px",
+                        "fontWeight": "400",
+                        "lineHeight": "22px"
+                      },
+                      "body-sm": {
+                        "fontFamily": "Inter",
+                        "fontSize": "12px",
+                        "fontWeight": "400",
+                        "lineHeight": "18px"
+                      },
+                      "display-lg": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "48px",
+                        "fontWeight": "700",
+                        "letterSpacing": "-0.02em",
+                        "lineHeight": "56px"
+                      },
+                      "display-lg-mobile": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "32px",
+                        "fontWeight": "700",
+                        "letterSpacing": "-0.02em",
+                        "lineHeight": "40px"
+                      },
+                      "headline-lg": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "36px",
+                        "fontWeight": "600",
+                        "letterSpacing": "-0.015em",
+                        "lineHeight": "44px"
+                      },
+                      "headline-lg-mobile": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "26px",
+                        "fontWeight": "600",
+                        "letterSpacing": "-0.015em",
+                        "lineHeight": "34px"
+                      },
+                      "headline-md": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "24px",
+                        "fontWeight": "600",
+                        "letterSpacing": "-0.01em",
+                        "lineHeight": "32px"
+                      },
+                      "headline-sm": {
+                        "fontFamily": "Space Grotesk",
+                        "fontSize": "18px",
+                        "fontWeight": "600",
+                        "lineHeight": "26px"
+                      },
+                      "label-lg": {
+                        "fontFamily": "JetBrains Mono",
+                        "fontSize": "14px",
+                        "fontWeight": "500",
+                        "letterSpacing": "0.02em",
+                        "lineHeight": "20px"
+                      },
+                      "label-md": {
+                        "fontFamily": "JetBrains Mono",
+                        "fontSize": "12px",
+                        "fontWeight": "500",
+                        "letterSpacing": "0.04em",
+                        "lineHeight": "16px"
+                      },
+                      "label-sm": {
+                        "fontFamily": "JetBrains Mono",
+                        "fontSize": "11px",
+                        "fontWeight": "400",
+                        "letterSpacing": "0.05em",
+                        "lineHeight": "14px"
+                      }
+                    }
+                  },
+                  "title": "OrbitGuard \u2014 Vault Command",
+                  "width": "2560"
+                }
+              ],
+              "theme": {}
+            }
+          },
+          {
+            "text": "I've designed the **OrbitGuard \u2014 Vault Command** desktop interface (`1440px`) as an institutional-grade dark-mode Web3 fintech application for Stellar Testnet & Soroban.\n\n### What Was Built\n- **Top Navigation Bar**: Features the minimalist orbital shield logo, **OrbitGuard** title, live **STELLAR TESTNET \u00b7 SOROBAN** pulse badge, centered navigation tabs (**Vault Command**, **Agent Simulator**, **Proof Center**), copyable Contract ID chip (`CAR2E...KKIR`), **1-Click Demo** button, and **Connect Freighter** CTA.\n- **Hero Telemetry Strip**: 4 KPI cards displaying **Vault Balance** (`185.00 XLM` / `SAC Token CDLZ...CYSC`), **Daily Allowance** (`10.00 / 25.00 XLM remaining` with a segmented progress bar), **Per-Tx Guardrail** (`15.00 XLM max` + `1 Whitelisted Merchant`), and **Vault Security** (`ACTIVE \u00b7 UNLOCKED` with an inline **Emergency Freeze** kill-switch).\n- **Interactive Agent Spend Guardrail Simulator (Left Column)**: Includes the Cloud-Billing AI Agent scenario banner, 4 quick-scenario preset pills, delegation & payment form (`GCJ7...CYB3`, Verified Merchant `GDLOS...IL2G`, Amount, SHA-256 Memo Hash), **Simulate & Verify On-Chain** CTA, and a high-contrast **BLOCKED BY SOROBAN \u2014 HostError: Error(Contract, #9) ExceedsDailyCap** verdict banner.\n- **Live Soroban RPC Telemetry & Policy Inspector (Right Column)**: Displays syntax-highlighted `get_config()` and `get_policy()` JSON from `soroban-testnet.stellar.org`, structured policy metrics (Per-Tx Cap, Daily Cap, Expiry Countdown, Tx Count), and **Recent On-Chain Audit Events** with Stellar Expert links."
+          },
+          {
+            "suggestion": "Design the Proof Center (/proof) screen"
+          },
+          {
+            "suggestion": "Show the Approved state in the Simulator"
+          },
+          {
+            "suggestion": "Create the Agent Simulator (#DEMO) view"
+          }
+        ],
+        "projectId": "8754641005394953817",
+        "sessionId": "6690292181264214836"
+      }
+    }
+  }
+}
