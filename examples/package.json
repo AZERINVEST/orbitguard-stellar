@@ -1,0 +1,14 @@
+{
+  "name": "orbitguard-agent-example",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "description": "Autonomous billing agent example for OrbitGuard v3 on Stellar Soroban (supports zero-key RPC simulation, real signed Testnet TXs, and optional LLM tool-calling).",
+  "scripts": {
+    "demo": "node billing-agent.mjs",
+    "demo:sign": "node billing-agent.mjs --sign"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^14.0.0"
+  }
+}

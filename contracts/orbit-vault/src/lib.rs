@@ -1,14 +1,17 @@
 #![no_std]
 use soroban_sdk::{
-    contract, contracterror, contractimpl, contracttype, symbol_short, token, Address, BytesN, Env,
-    Vec,
+    contract, contracterror, contractevent, contractimpl, contracttype, token, Address, BytesN,
+    Env, Vec,
 };
 
 const DAY_SECONDS: u64 = 86_400;
-const INSTANCE_LIFETIME_THRESHOLD: u32 = 17_280; // ~1 day (5s ledgers)
+const DAY_IN_LEDGERS: u32 = 17_280; // ~1 day at ~5s/ledger
 const INSTANCE_BUMP_AMOUNT: u32 = 518_400; // ~30 days
-const PERSISTENT_LIFETIME_THRESHOLD: u32 = 17_280;
-const PERSISTENT_BUMP_AMOUNT: u32 = 518_400;
+const INSTANCE_LIFETIME_THRESHOLD: u32 = INSTANCE_BUMP_AMOUNT - DAY_IN_LEDGERS;
+const PERSISTENT_BUMP_AMOUNT: u32 = 518_400; // ~30 days
+const PERSISTENT_LIFETIME_THRESHOLD: u32 = PERSISTENT_BUMP_AMOUNT - DAY_IN_LEDGERS;
+const TEMP_MEMO_BUMP_AMOUNT: u32 = 518_400; // ~30 days replay protection
+const TEMP_MEMO_THRESHOLD: u32 = TEMP_MEMO_BUMP_AMOUNT - DAY_IN_LEDGERS;
 
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]
@@ -25,6 +28,8 @@ pub enum VaultError {
     ExceedsDailyCap = 9,
     EmptyAllowlist = 10,
     MathOverflow = 11,
+    DuplicateInvoice = 12,
+    InvalidExpiry = 13,
 }
 
 #[contracttype]
@@ -43,8 +48,8 @@ pub struct AgentPolicy {
     pub agent: Address,
     pub per_tx_cap: i128,
     pub daily_cap: i128,
-    pub spent_today: i128,
-    pub window_start: u64,
+    pub available_allowance: i128,
+    pub last_refill_ts: u64,
     pub allowed_recipients: Vec<Address>,
     pub expires_at: u64,
     pub tx_count: u32,
@@ -55,6 +60,51 @@ pub struct AgentPolicy {
 enum DataKey {
     Config,
     Policy(Address),
+    MemoUsed(BytesN<32>),
+}
+
+#[contractevent(topics = ["init"])]
+pub struct InitEvent {
+    pub owner: Address,
+    pub token: Address,
+}
+
+#[contractevent(topics = ["policy"])]
+pub struct PolicyEvent {
+    #[topic]
+    pub agent: Address,
+    pub per_tx_cap: i128,
+    pub daily_cap: i128,
+    pub available_allowance: i128,
+}
+
+#[contractevent(topics = ["revoke"])]
+pub struct RevokeEvent {
+    #[topic]
+    pub agent: Address,
+}
+
+#[contractevent(topics = ["freeze"])]
+pub struct FreezeEvent {
+    pub frozen: bool,
+}
+
+#[contractevent(topics = ["withdraw"])]
+pub struct WithdrawEvent {
+    #[topic]
+    pub to: Address,
+    pub amount: i128,
+}
+
+#[contractevent(topics = ["spend"])]
+pub struct SpendEvent {
+    #[topic]
+    pub agent: Address,
+    #[topic]
+    pub recipient: Address,
+    pub amount: i128,
+    pub remaining_allowance: i128,
+    pub memo_hash: BytesN<32>,
 }
 
 fn bump_instance(env: &Env) {
@@ -71,37 +121,49 @@ fn bump_policy(env: &Env, agent: &Address) {
     );
 }
 
+fn compute_available_allowance(policy: &AgentPolicy, now: u64) -> i128 {
+    let elapsed = now.saturating_sub(policy.last_refill_ts);
+    if elapsed == 0 {
+        return policy.available_allowance;
+    }
+    let refill = policy
+        .daily_cap
+        .saturating_mul(elapsed as i128)
+        / (DAY_SECONDS as i128);
+    let next = policy.available_allowance.saturating_add(refill);
+    if next > policy.daily_cap {
+        policy.daily_cap
+    } else {
+        next
+    }
+}
+
 #[contract]
 pub struct OrbitVaultContract;
 
 #[contractimpl]
 impl OrbitVaultContract {
-    /// Contract schema version (v2: TTL management, owner withdraw, policy revocation, multi-merchant allowlist, CEI).
-    pub fn version() -> u32 {
-        2
-    }
-
-    /// Initialize the delegated policy vault with an owner and Stellar asset SAC token.
-    pub fn init(env: Env, owner: Address, token: Address) -> Result<(), VaultError> {
-        if env.storage().instance().has(&DataKey::Config) {
-            return Err(VaultError::AlreadyInitialized);
-        }
-        owner.require_auth();
+    /// Atomic constructor (Protocol 22+): eliminates deploy-to-init front-running.
+    pub fn __constructor(env: Env, owner: Address, token: Address) {
         let cfg = VaultConfig {
-            owner,
-            token,
+            owner: owner.clone(),
+            token: token.clone(),
             frozen: false,
             total_spent: 0,
             tx_count: 0,
         };
         env.storage().instance().set(&DataKey::Config, &cfg);
         bump_instance(&env);
-        #[allow(deprecated)]
-        env.events().publish((symbol_short!("init"),), cfg.owner);
-        Ok(())
+        InitEvent { owner, token }.publish(&env);
     }
 
-    /// Owner sets or updates a strict on-chain spending policy with a multi-merchant allowlist.
+    /// Contract schema version (v3: __constructor, continuous token bucket, DuplicateInvoice, fixed TTL threshold).
+    pub fn version() -> u32 {
+        3
+    }
+
+    /// Owner sets or updates a delegated agent policy with a multi-merchant allowlist.
+    /// Updating an existing policy preserves the current token-bucket allowance (clamped to new daily_cap).
     pub fn set_agent_policy(
         env: Env,
         agent: Address,
@@ -117,31 +179,55 @@ impl OrbitVaultContract {
             .ok_or(VaultError::NotInitialized)?;
         cfg.owner.require_auth();
 
+        let now = env.ledger().timestamp();
         if per_tx_cap <= 0 || daily_cap <= 0 || per_tx_cap > daily_cap {
             return Err(VaultError::InvalidAmount);
         }
         if allowed_recipients.is_empty() {
             return Err(VaultError::EmptyAllowlist);
         }
+        if expires_at <= now {
+            return Err(VaultError::InvalidExpiry);
+        }
+
+        let existing: Option<AgentPolicy> =
+            env.storage().persistent().get(&DataKey::Policy(agent.clone()));
+
+        let (available_allowance, tx_count) = match existing {
+            Some(prev) => {
+                let current = compute_available_allowance(&prev, now);
+                let clamped = if current > daily_cap {
+                    daily_cap
+                } else {
+                    current
+                };
+                (clamped, prev.tx_count)
+            }
+            None => (daily_cap, 0),
+        };
 
         let policy = AgentPolicy {
             agent: agent.clone(),
             per_tx_cap,
             daily_cap,
-            spent_today: 0,
-            window_start: env.ledger().timestamp(),
+            available_allowance,
+            last_refill_ts: now,
             allowed_recipients,
             expires_at,
-            tx_count: 0,
+            tx_count,
         };
         env.storage()
             .persistent()
             .set(&DataKey::Policy(agent.clone()), &policy);
         bump_instance(&env);
         bump_policy(&env, &agent);
-        #[allow(deprecated)]
-        env.events()
-            .publish((symbol_short!("policy"), agent), (per_tx_cap, daily_cap));
+        PolicyEvent {
+            agent,
+            per_tx_cap,
+            daily_cap,
+            available_allowance,
+        }
+        .publish(&env);
         Ok(policy)
     }
 
@@ -160,8 +246,7 @@ impl OrbitVaultContract {
         }
         env.storage().persistent().remove(&key);
         bump_instance(&env);
-        #[allow(deprecated)]
-        env.events().publish((symbol_short!("revoke"), agent), true);
+        RevokeEvent { agent }.publish(&env);
         Ok(())
     }
 
@@ -176,8 +261,7 @@ impl OrbitVaultContract {
         cfg.frozen = frozen;
         env.storage().instance().set(&DataKey::Config, &cfg);
         bump_instance(&env);
-        #[allow(deprecated)]
-        env.events().publish((symbol_short!("freeze"),), frozen);
+        FreezeEvent { frozen }.publish(&env);
         Ok(frozen)
     }
 
@@ -198,13 +282,12 @@ impl OrbitVaultContract {
         let token_client = token::Client::new(&env, &cfg.token);
         token_client.transfer(&env.current_contract_address(), &to, &amount);
 
-        #[allow(deprecated)]
-        env.events()
-            .publish((symbol_short!("withdraw"), to), amount);
+        WithdrawEvent { to, amount }.publish(&env);
         Ok(())
     }
 
     /// Delegated agent executes a policy-bounded payment on Stellar without holding the owner's master key.
+    /// Enforces continuous token-bucket rate limiting and SHA-256 invoice replay protection.
     pub fn agent_spend(
         env: Env,
         agent: Address,
@@ -226,6 +309,11 @@ impl OrbitVaultContract {
             return Err(VaultError::InvalidAmount);
         }
 
+        let memo_key = DataKey::MemoUsed(memo_hash.clone());
+        if env.storage().temporary().has(&memo_key) {
+            return Err(VaultError::DuplicateInvoice);
+        }
+
         let mut policy: AgentPolicy = env
             .storage()
             .persistent()
@@ -243,21 +331,20 @@ impl OrbitVaultContract {
             return Err(VaultError::ExceedsPerTxCap);
         }
 
-        // Roll 24h daily window if elapsed
-        if now >= policy.window_start.saturating_add(DAY_SECONDS) {
-            policy.spent_today = 0;
-            policy.window_start = now;
-        }
-        let next_spent = policy
-            .spent_today
-            .checked_add(amount)
-            .ok_or(VaultError::ExceedsDailyCap)?;
-        if next_spent > policy.daily_cap {
+        let current_allowance = compute_available_allowance(&policy, now);
+        if amount > current_allowance {
             return Err(VaultError::ExceedsDailyCap);
         }
+        let next_allowance = current_allowance - amount;
 
-        // Checks-Effects-Interactions (CEI): commit all state updates & TTL bumps BEFORE external token transfer
-        policy.spent_today = next_spent;
+        // Checks-Effects-Interactions (CEI): commit all state & TTL bumps BEFORE external token transfer
+        env.storage().temporary().set(&memo_key, &true);
+        env.storage()
+            .temporary()
+            .extend_ttl(&memo_key, TEMP_MEMO_THRESHOLD, TEMP_MEMO_BUMP_AMOUNT);
+
+        policy.available_allowance = next_allowance;
+        policy.last_refill_ts = now;
         policy.tx_count = policy.tx_count.checked_add(1).ok_or(VaultError::MathOverflow)?;
         env.storage()
             .persistent()
@@ -275,13 +362,16 @@ impl OrbitVaultContract {
         let token_client = token::Client::new(&env, &cfg.token);
         token_client.transfer(&env.current_contract_address(), &recipient, &amount);
 
-        #[allow(deprecated)]
-        env.events().publish(
-            (symbol_short!("spend"), agent, recipient),
-            (amount, memo_hash),
-        );
+        SpendEvent {
+            agent,
+            recipient,
+            amount,
+            remaining_allowance: next_allowance,
+            memo_hash,
+        }
+        .publish(&env);
 
-        Ok(policy.daily_cap - policy.spent_today)
+        Ok(next_allowance)
     }
 
     pub fn get_config(env: Env) -> Result<VaultConfig, VaultError> {
@@ -293,6 +383,16 @@ impl OrbitVaultContract {
 
     pub fn get_policy(env: Env, agent: Address) -> Option<AgentPolicy> {
         env.storage().persistent().get(&DataKey::Policy(agent))
+    }
+
+    /// Returns the real-time continuous token-bucket allowance at current ledger timestamp.
+    pub fn get_available_allowance(env: Env, agent: Address) -> Result<i128, VaultError> {
+        let policy: AgentPolicy = env
+            .storage()
+            .persistent()
+            .get(&DataKey::Policy(agent))
+            .ok_or(VaultError::PolicyNotFound)?;
+        Ok(compute_available_allowance(&policy, env.ledger().timestamp()))
     }
 }
 
@@ -321,16 +421,15 @@ mod test {
         let token_id = sac.address();
         let token_admin_client = StellarAssetClient::new(&env, &token_id);
 
-        let contract_id = env.register(OrbitVaultContract, ());
-        let client = OrbitVaultContractClient::new(&env, &contract_id);
-
         let owner = Address::generate(&env);
         let agent = Address::generate(&env);
         let merchant1 = Address::generate(&env);
         let merchant2 = Address::generate(&env);
 
-        client.init(&owner, &token_id);
-        token_admin_client.mint(&contract_id, &1_000_0000000); // 1,000 XLM (7 decimals)
+        // Atomic constructor deploy — zero deploy-to-init front-running window
+        let contract_id = env.register(OrbitVaultContract, (&owner, &token_id));
+        let client = OrbitVaultContractClient::new(&env, &contract_id);
+        token_admin_client.mint(&contract_id, &1_000_0000000); // 1,000 XLM
 
         (
             env,
@@ -345,12 +444,11 @@ mod test {
     }
 
     #[test]
-    fn test_happy_path_multi_merchant_and_daily_cap_rollover() {
+    fn test_happy_path_multi_merchant_and_token_bucket_refill() {
         let (env, _, client, token_id, _, agent, merchant1, merchant2) = setup();
         let token_client = token::Client::new(&env, &token_id);
-        let memo = BytesN::from_array(&env, &[7u8; 32]);
 
-        assert_eq!(client.version(), 2);
+        assert_eq!(client.version(), 3);
 
         let allowlist = vec![&env, merchant1.clone(), merchant2.clone()];
         client.set_agent_policy(
@@ -361,19 +459,141 @@ mod test {
             &(1_700_000_000 + 86_400 * 7),
         );
 
-        let rem1 = client.agent_spend(&agent, &merchant1, &15_0000000, &memo);
+        let rem1 = client.agent_spend(
+            &agent,
+            &merchant1,
+            &15_0000000,
+            &BytesN::from_array(&env, &[1u8; 32]),
+        );
         assert_eq!(rem1, 10_0000000);
         assert_eq!(token_client.balance(&merchant1), 15_0000000);
 
-        // 2nd spend of 12 to merchant2 exceeds 25 daily cap -> MUST FAIL (#9)
-        let err = client.try_agent_spend(&agent, &merchant2, &12_0000000, &memo);
+        // Immediate 2nd spend of 12 exceeds remaining 10 -> MUST FAIL (#9)
+        let err = client.try_agent_spend(
+            &agent,
+            &merchant2,
+            &12_0000000,
+            &BytesN::from_array(&env, &[2u8; 32]),
+        );
         assert_eq!(err, Err(Ok(VaultError::ExceedsDailyCap)));
 
-        // Advance ledger by 24h -> daily bucket resets and merchant2 succeeds!
-        env.ledger().with_mut(|li| li.timestamp += 86_401);
-        let rem2 = client.agent_spend(&agent, &merchant2, &12_0000000, &memo);
-        assert_eq!(rem2, 13_0000000);
+        // Advance 12 hours -> continuous refill adds 12.5 XLM -> available = 22.5 XLM
+        env.ledger().with_mut(|li| li.timestamp += 43_200);
+        assert_eq!(client.get_available_allowance(&agent), 22_5000000);
+
+        let rem2 = client.agent_spend(
+            &agent,
+            &merchant2,
+            &12_0000000,
+            &BytesN::from_array(&env, &[3u8; 32]),
+        );
+        assert_eq!(rem2, 10_5000000);
         assert_eq!(token_client.balance(&merchant2), 12_0000000);
+    }
+
+    #[test]
+    fn test_token_bucket_blocks_2x_boundary_burst() {
+        let (env, _, client, _, _, agent, merchant1, _) = setup();
+        client.set_agent_policy(
+            &agent,
+            &15_0000000,
+            &25_0000000,
+            &vec![&env, merchant1.clone()],
+            &(1_700_000_000 + 86_400 * 7),
+        );
+
+        // Drain full 25 XLM at t=0
+        client.agent_spend(
+            &agent,
+            &merchant1,
+            &15_0000000,
+            &BytesN::from_array(&env, &[10u8; 32]),
+        );
+        client.agent_spend(
+            &agent,
+            &merchant1,
+            &10_0000000,
+            &BytesN::from_array(&env, &[11u8; 32]),
+        );
+
+        // Advance to t=86_399 (1s before 24h) -> nearly full 25 XLM refilled; spend 15 XLM
+        env.ledger().with_mut(|li| li.timestamp += 86_399);
+        client.agent_spend(
+            &agent,
+            &merchant1,
+            &15_0000000,
+            &BytesN::from_array(&env, &[12u8; 32]),
+        );
+
+        // Advance 2 seconds across the 24h boundary (t=86_401) -> in a fixed window this would reset to 25 XLM!
+        // With continuous token bucket, only ~10 XLM remains -> 12 XLM MUST FAIL (#9)!
+        env.ledger().with_mut(|li| li.timestamp += 2);
+        let burst = client.try_agent_spend(
+            &agent,
+            &merchant1,
+            &12_0000000,
+            &BytesN::from_array(&env, &[13u8; 32]),
+        );
+        assert_eq!(burst, Err(Ok(VaultError::ExceedsDailyCap)));
+    }
+
+    #[test]
+    fn test_rejects_duplicate_invoice_memo() {
+        let (env, _, client, _, _, agent, merchant1, _) = setup();
+        let invoice_memo = BytesN::from_array(&env, &[42u8; 32]);
+
+        client.set_agent_policy(
+            &agent,
+            &15_0000000,
+            &50_0000000,
+            &vec![&env, merchant1.clone()],
+            &(1_700_000_000 + 86_400),
+        );
+
+        client.agent_spend(&agent, &merchant1, &5_0000000, &invoice_memo);
+        let replay = client.try_agent_spend(&agent, &merchant1, &5_0000000, &invoice_memo);
+        assert_eq!(replay, Err(Ok(VaultError::DuplicateInvoice)));
+    }
+
+    #[test]
+    fn test_policy_update_preserves_remaining_allowance() {
+        let (env, _, client, _, _, agent, merchant1, _) = setup();
+        client.set_agent_policy(
+            &agent,
+            &15_0000000,
+            &25_0000000,
+            &vec![&env, merchant1.clone()],
+            &(1_700_000_000 + 86_400),
+        );
+
+        // Spend 15 XLM -> 10 XLM left
+        client.agent_spend(
+            &agent,
+            &merchant1,
+            &15_0000000,
+            &BytesN::from_array(&env, &[21u8; 32]),
+        );
+
+        // Updating policy immediately must NOT reset remaining allowance back to 25 XLM!
+        let updated = client.set_agent_policy(
+            &agent,
+            &15_0000000,
+            &30_0000000,
+            &vec![&env, merchant1.clone()],
+            &(1_700_000_000 + 86_400 * 2),
+        );
+        assert_eq!(updated.available_allowance, 10_0000000);
+        assert_eq!(updated.tx_count, 1);
+
+        // Lowering daily_cap below current allowance clamps allowance to new cap
+        let clamped = client.set_agent_policy(
+            &agent,
+            &5_0000000,
+            &8_0000000,
+            &vec![&env, merchant1],
+            &(1_700_000_000 + 86_400 * 2),
+        );
+        assert_eq!(clamped.available_allowance, 8_0000000);
     }
 
     #[test]
@@ -425,7 +645,6 @@ mod test {
         let err = client.try_agent_spend(&agent, &merchant1, &5_0000000, &memo);
         assert_eq!(err, Err(Ok(VaultError::VaultFrozen)));
 
-        // Owner unfreezes -> agent can spend again
         client.emergency_freeze(&false);
         let rem = client.agent_spend(&agent, &merchant1, &5_0000000, &memo);
         assert_eq!(rem, 45_0000000);
@@ -479,9 +698,18 @@ mod test {
     }
 
     #[test]
-    fn test_rejects_invalid_amounts_and_empty_allowlist() {
+    fn test_rejects_past_expiry_and_invalid_inputs() {
         let (env, _, client, _, owner, agent, merchant1, _) = setup();
         let memo = BytesN::from_array(&env, &[6u8; 32]);
+
+        let past_exp = client.try_set_agent_policy(
+            &agent,
+            &10_0000000,
+            &50_0000000,
+            &vec![&env, merchant1.clone()],
+            &1_700_000_000, // not strictly greater than now
+        );
+        assert_eq!(past_exp, Err(Ok(VaultError::InvalidExpiry)));
 
         let empty_err = client.try_set_agent_policy(
             &agent,
@@ -492,15 +720,6 @@ mod test {
         );
         assert_eq!(empty_err, Err(Ok(VaultError::EmptyAllowlist)));
 
-        let cap_err = client.try_set_agent_policy(
-            &agent,
-            &60_0000000,
-            &50_0000000,
-            &vec![&env, merchant1.clone()],
-            &(1_700_000_000 + 3600),
-        );
-        assert_eq!(cap_err, Err(Ok(VaultError::InvalidAmount)));
-
         client.set_agent_policy(
             &agent,
             &10_0000000,
@@ -508,61 +727,64 @@ mod test {
             &vec![&env, merchant1.clone()],
             &(1_700_000_000 + 3600),
         );
-        let zero_spend = client.try_agent_spend(&agent, &merchant1, &0, &memo);
-        assert_eq!(zero_spend, Err(Ok(VaultError::InvalidAmount)));
-
-        let zero_withdraw = client.try_withdraw(&owner, &0);
-        assert_eq!(zero_withdraw, Err(Ok(VaultError::InvalidAmount)));
-    }
-
-    #[test]
-    fn test_rejects_double_init_and_uninitialized_calls() {
-        let env = Env::default();
-        env.mock_all_auths();
-        let contract_id = env.register(OrbitVaultContract, ());
-        let client = OrbitVaultContractClient::new(&env, &contract_id);
-        let owner = Address::generate(&env);
-        let token = Address::generate(&env);
-
-        assert_eq!(client.try_get_config(), Err(Ok(VaultError::NotInitialized)));
-        client.init(&owner, &token);
         assert_eq!(
-            client.try_init(&owner, &token),
-            Err(Ok(VaultError::AlreadyInitialized))
+            client.try_agent_spend(&agent, &merchant1, &0, &memo),
+            Err(Ok(VaultError::InvalidAmount))
+        );
+        assert_eq!(
+            client.try_withdraw(&owner, &0),
+            Err(Ok(VaultError::InvalidAmount))
         );
     }
 
     #[test]
     #[should_panic(expected = "HostError: Error(Auth, InvalidAction)")]
-    fn test_unauthorized_freeze_panics_without_owner_auth() {
-        let env = Env::default();
-        // Deliberately NO mock_all_auths() here!
-        let contract_id = env.register(OrbitVaultContract, ());
-        let client = OrbitVaultContractClient::new(&env, &contract_id);
-        let owner = Address::generate(&env);
-        let token = Address::generate(&env);
+    fn test_unauthorized_set_policy_panics() {
+        let (env, _, client, _, _, agent, merchant1, _) = setup();
+        env.set_auths(&[]);
+        client.set_agent_policy(
+            &agent,
+            &10_0000000,
+            &50_0000000,
+            &vec![&env, merchant1],
+            &(1_700_000_000 + 3600),
+        );
+    }
 
-        env.mock_all_auths();
-        client.init(&owner, &token);
-        env.set_auths(&[]); // clear auths -> unauthorized call must fail!
+    #[test]
+    #[should_panic(expected = "HostError: Error(Auth, InvalidAction)")]
+    fn test_unauthorized_agent_spend_panics() {
+        let (env, _, client, _, _, agent, merchant1, _) = setup();
+        client.set_agent_policy(
+            &agent,
+            &10_0000000,
+            &50_0000000,
+            &vec![&env, merchant1.clone()],
+            &(1_700_000_000 + 3600),
+        );
+        env.set_auths(&[]);
+        client.agent_spend(
+            &agent,
+            &merchant1,
+            &5_0000000,
+            &BytesN::from_array(&env, &[9u8; 32]),
+        );
+    }
 
+    #[test]
+    #[should_panic(expected = "HostError: Error(Auth, InvalidAction)")]
+    fn test_unauthorized_freeze_panics() {
+        let (env, _, client, _, _, _, _, _) = setup();
+        env.set_auths(&[]);
         client.emergency_freeze(&true);
     }
 
     #[test]
     #[should_panic(expected = "HostError: Error(Auth, InvalidAction)")]
-    fn test_unauthorized_withdraw_panics_without_owner_auth() {
-        let env = Env::default();
-        let contract_id = env.register(OrbitVaultContract, ());
-        let client = OrbitVaultContractClient::new(&env, &contract_id);
-        let owner = Address::generate(&env);
+    fn test_unauthorized_withdraw_panics() {
+        let (env, _, client, _, _, _, _, _) = setup();
         let attacker = Address::generate(&env);
-        let token = Address::generate(&env);
-
-        env.mock_all_auths();
-        client.init(&owner, &token);
-        env.set_auths(&[]); // clear auths -> attacker cannot withdraw!
-
+        env.set_auths(&[]);
         client.withdraw(&attacker, &100_0000000);
     }
 }

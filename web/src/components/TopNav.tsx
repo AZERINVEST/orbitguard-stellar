@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Shield, Copy, Check, Zap, Wallet, RefreshCw } from 'lucide-react';
+import { Shield, Copy, Check, Zap, Wallet, RefreshCw, Code2 } from 'lucide-react';
 import { STELLAR_CONFIG } from '../data/proof';
 import { shortAddr } from '../lib/stellar';
 
@@ -52,7 +52,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
           <div className="hidden items-center gap-2 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-[#34D399] xl:flex">
             <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse-dot" />
-            TESTNET · SOROBAN v2
+            TESTNET · SOROBAN v3
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           {(
             [
               { id: 'vault', label: 'Vault & Simulator' },
-              { id: 'proof', label: 'Proof Center (/proof)' },
+              { id: 'proof', label: 'Proof (#proof)' },
             ] as const
           ).map((item) => {
             const isActive = activeTab === item.id;
@@ -83,7 +83,7 @@ export const TopNav: React.FC<TopNavProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handleCopyContract}
-            title={`Copy Contract ID: ${STELLAR_CONFIG.contractId}`}
+            title={`Copy v3 Contract ID: ${STELLAR_CONFIG.contractId}`}
             className="hidden items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#0B1222] px-2.5 py-1.5 font-mono text-xs text-slate-300 transition hover:border-[#334155] hover:text-white xl:flex"
           >
             <span>{shortAddr(STELLAR_CONFIG.contractId, 5, 4)}</span>
@@ -93,6 +93,16 @@ export const TopNav: React.FC<TopNavProps> = ({
               <Copy className="h-3.5 w-3.5 text-slate-400" />
             )}
           </button>
+
+          <a
+            href={STELLAR_CONFIG.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            title="View OrbitGuard source on GitHub"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#1E293B] bg-[#0B1222] text-slate-300 transition hover:border-[#00E5C3]/50 hover:text-[#00E5C3]"
+          >
+            <Code2 className="h-4 w-4" />
+          </a>
 
           <button
             onClick={onRefreshRpc}
@@ -108,7 +118,7 @@ export const TopNav: React.FC<TopNavProps> = ({
             className="flex items-center gap-1.5 rounded-lg border border-[#00E5C3]/50 bg-[#00E5C3]/10 px-3 py-1.5 text-xs font-semibold text-[#00E5C3] transition hover:bg-[#00E5C3]/20"
           >
             <Zap className="h-3.5 w-3.5" />
-            1-Click #DEMO
+            Run #DEMO
           </button>
 
           <button

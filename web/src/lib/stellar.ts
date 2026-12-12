@@ -10,8 +10,6 @@ import {
 } from '@stellar/stellar-sdk';
 import { STELLAR_CONFIG, VAULT_ERROR_MAP } from '../data/proof';
 
-export const DAY_SECONDS = 86_400;
-
 export interface VaultConfigState {
   owner: string;
   token: string;
@@ -25,8 +23,8 @@ export interface AgentPolicyState {
   allowedRecipients: string[];
   perTxCapStroops: bigint;
   dailyCapStroops: bigint;
-  spentTodayStroops: bigint;
-  windowStart: number;
+  availableAllowanceStroops: bigint;
+  lastRefillTs: number;
   expiresAt: number;
   txCount: number;
 }
@@ -38,6 +36,7 @@ export interface OnChainContractEvent {
   txHash: string;
   topic: string;
   summary: string;
+  source: 'soroban_rpc' | 'horizon';
   explorerUrl: string;
 }
 
@@ -50,8 +49,7 @@ export interface LiveVaultSnapshot {
   merchantBalanceStroops: bigint;
   config: VaultConfigState;
   policy: AgentPolicyState;
-  isWindowRolledOver: boolean;
-  effectiveSpentTodayStroops: bigint;
+  liveAvailableAllowanceStroops: bigint;
   events: OnChainContractEvent[];
   fetchedAt: string;
   latencyMs: number;
@@ -59,7 +57,7 @@ export interface LiveVaultSnapshot {
 
 export interface SpendSimulationResult {
   approved: boolean;
-  isLocalPreview?: boolean;
+  contractId: string;
   contractErrorCode?: number;
   contractErrorName?: string;
   verdictTitle: string;
@@ -69,6 +67,14 @@ export interface SpendSimulationResult {
   latestLedger: number;
   latencyMs: number;
   rawRpcPayload: Record<string, unknown>;
+}
+
+export interface HorizonTxCheck {
+  txHash: string;
+  successful: boolean;
+  ledger: number;
+  createdAt: string;
+  error?: string;
 }
 
 const server = new rpc.Server(STELLAR_CONFIG.rpcUrl);
@@ -114,15 +120,16 @@ async function simulateRead(
 }
 
 async function fetchLiveContractEvents(latestLedger: number): Promise<OnChainContractEvent[]> {
+  // 1. Try Soroban RPC getEvents (recent ledgers)
   try {
-    const startLedger = Math.max(1, latestLedger - 10_000);
+    const startLedger = Math.max(1, latestLedger - 17_280);
     const res = await server.getEvents({
       startLedger,
       filters: [{ type: 'contract', contractIds: [STELLAR_CONFIG.contractId] }],
       limit: 20,
     });
 
-    return (res.events ?? [])
+    const parsed: OnChainContractEvent[] = (res.events ?? [])
       .map((ev) => {
         const topics = (ev.topic ?? []).map((t) => {
           try {
@@ -140,24 +147,28 @@ async function fetchLiveContractEvents(latestLedger: number): Promise<OnChainCon
         const kind = String(topics[0] ?? 'event');
         let summary = kind;
 
-        if (kind === 'spend' && Array.isArray(val)) {
-          const amtXlm = stroopsToXlm(BigInt(val[0] ?? 0));
+        if (kind === 'spend' && val && typeof val === 'object') {
+          const v = val as { amount?: bigint; remaining_allowance?: bigint };
+          const amtXlm = stroopsToXlm(BigInt(v.amount ?? 0));
           const rec = typeof topics[2] === 'string' ? shortAddr(topics[2], 5, 4) : 'merchant';
           summary = `${amtXlm.toFixed(2)} XLM → ${rec}`;
-        } else if (kind === 'withdraw') {
-          const amtXlm = stroopsToXlm(BigInt((val as bigint | number) ?? 0));
+        } else if (kind === 'withdraw' && val && typeof val === 'object') {
+          const v = val as { amount?: bigint };
+          const amtXlm = stroopsToXlm(BigInt(v.amount ?? 0));
           const to = typeof topics[1] === 'string' ? shortAddr(topics[1], 5, 4) : 'owner';
-          summary = `Owner swept ${amtXlm.toFixed(2)} XLM → ${to}`;
-        } else if (kind === 'policy' && Array.isArray(val)) {
-          const perTx = stroopsToXlm(BigInt(val[0] ?? 0));
-          const daily = stroopsToXlm(BigInt(val[1] ?? 0));
-          summary = `Set caps ${perTx.toFixed(0)} XLM/tx · ${daily.toFixed(0)} XLM/24h`;
-        } else if (kind === 'freeze') {
-          summary = `Vault frozen = ${String(val)}`;
+          summary = `Owner withdrew ${amtXlm.toFixed(2)} XLM → ${to}`;
+        } else if (kind === 'policy' && val && typeof val === 'object') {
+          const v = val as { per_tx_cap?: bigint; daily_cap?: bigint };
+          const perTx = stroopsToXlm(BigInt(v.per_tx_cap ?? 0));
+          const daily = stroopsToXlm(BigInt(v.daily_cap ?? 0));
+          summary = `Caps ${perTx.toFixed(0)} XLM/tx · ${daily.toFixed(0)} XLM/24h`;
+        } else if (kind === 'freeze' && val && typeof val === 'object') {
+          const v = val as { frozen?: boolean };
+          summary = `Vault frozen = ${String(v.frozen)}`;
         } else if (kind === 'revoke') {
           summary = `Revoked agent ${typeof topics[1] === 'string' ? shortAddr(topics[1], 5, 4) : ''}`;
         } else if (kind === 'init') {
-          summary = `Initialized vault owner ${typeof val === 'string' ? shortAddr(val, 5, 4) : ''}`;
+          summary = `Constructor bound owner & SAC token`;
         }
 
         return {
@@ -167,12 +178,74 @@ async function fetchLiveContractEvents(latestLedger: number): Promise<OnChainCon
           txHash: ev.txHash,
           topic: kind,
           summary,
+          source: 'soroban_rpc' as const,
           explorerUrl: `https://stellar.expert/explorer/testnet/tx/${ev.txHash}`,
         };
       })
       .reverse();
+
+    if (parsed.length > 0) return parsed;
+  } catch {
+    // Fall through to Horizon permanent history
+  }
+
+  // 2. Permanent fallback via Horizon API (never expires after 14h!)
+  try {
+    const resp = await fetch(
+      `${STELLAR_CONFIG.horizonUrl}/accounts/${STELLAR_CONFIG.accounts.agent}/transactions?order=desc&limit=6`
+    );
+    if (!resp.ok) return [];
+    const data = (await resp.json()) as {
+      _embedded?: {
+        records?: Array<{
+          id: string;
+          hash: string;
+          ledger: number;
+          created_at: string;
+          successful: boolean;
+        }>;
+      };
+    };
+    return (data._embedded?.records ?? []).map((tx) => ({
+      id: tx.id,
+      ledger: tx.ledger,
+      ledgerClosedAt: tx.created_at,
+      txHash: tx.hash,
+      topic: tx.successful ? 'agent_tx' : 'failed_tx',
+      summary: tx.successful ? 'Confirmed Soroban agent transaction' : 'Reverted agent transaction',
+      source: 'horizon' as const,
+      explorerUrl: `https://stellar.expert/explorer/testnet/tx/${tx.hash}`,
+    }));
   } catch {
     return [];
+  }
+}
+
+export async function verifyTransactionOnHorizon(txHash: string): Promise<HorizonTxCheck> {
+  try {
+    const resp = await fetch(`${STELLAR_CONFIG.horizonUrl}/transactions/${txHash}`);
+    if (!resp.ok) {
+      return { txHash, successful: false, ledger: 0, createdAt: '', error: `HTTP ${resp.status}` };
+    }
+    const data = (await resp.json()) as {
+      successful: boolean;
+      ledger: number;
+      created_at: string;
+    };
+    return {
+      txHash,
+      successful: Boolean(data.successful),
+      ledger: data.ledger,
+      createdAt: data.created_at,
+    };
+  } catch (err) {
+    return {
+      txHash,
+      successful: false,
+      ledger: 0,
+      createdAt: '',
+      error: err instanceof Error ? err.message : 'Network error',
+    };
   }
 }
 
@@ -182,20 +255,24 @@ export async function fetchLiveVaultSnapshot(): Promise<LiveVaultSnapshot> {
   const healthExtra = health as { latestLedgerCloseTime?: string | number };
   const ledgerCloseTime = Number(healthExtra.latestLedgerCloseTime ?? Math.floor(Date.now() / 1000));
 
-  const [rawVersion, rawConfig, rawPolicy, rawVaultBal, rawMerchantBal, events] = await Promise.all([
-    simulateRead(STELLAR_CONFIG.contractId, 'version'),
-    simulateRead(STELLAR_CONFIG.contractId, 'get_config'),
-    simulateRead(STELLAR_CONFIG.contractId, 'get_policy', [
-      new Address(STELLAR_CONFIG.accounts.agent).toScVal(),
-    ]),
-    simulateRead(STELLAR_CONFIG.accounts.xlmSacToken, 'balance', [
-      new Address(STELLAR_CONFIG.contractId).toScVal(),
-    ]),
-    simulateRead(STELLAR_CONFIG.accounts.xlmSacToken, 'balance', [
-      new Address(STELLAR_CONFIG.accounts.merchant).toScVal(),
-    ]),
-    fetchLiveContractEvents(health.latestLedger),
-  ]);
+  const [rawVersion, rawConfig, rawPolicy, rawAvailable, rawVaultBal, rawMerchantBal, events] =
+    await Promise.all([
+      simulateRead(STELLAR_CONFIG.contractId, 'version'),
+      simulateRead(STELLAR_CONFIG.contractId, 'get_config'),
+      simulateRead(STELLAR_CONFIG.contractId, 'get_policy', [
+        new Address(STELLAR_CONFIG.accounts.agent).toScVal(),
+      ]),
+      simulateRead(STELLAR_CONFIG.contractId, 'get_available_allowance', [
+        new Address(STELLAR_CONFIG.accounts.agent).toScVal(),
+      ]),
+      simulateRead(STELLAR_CONFIG.accounts.xlmSacToken, 'balance', [
+        new Address(STELLAR_CONFIG.contractId).toScVal(),
+      ]),
+      simulateRead(STELLAR_CONFIG.accounts.xlmSacToken, 'balance', [
+        new Address(STELLAR_CONFIG.accounts.merchant).toScVal(),
+      ]),
+      fetchLiveContractEvents(health.latestLedger),
+    ]);
 
   const cfg = rawConfig as {
     owner: string;
@@ -206,29 +283,17 @@ export async function fetchLiveVaultSnapshot(): Promise<LiveVaultSnapshot> {
   };
   const pol = rawPolicy as {
     agent: string;
-    allowed_recipients?: string[];
-    allowed_recipient?: string;
+    allowed_recipients: string[];
     per_tx_cap: bigint;
     daily_cap: bigint;
-    spent_today: bigint;
-    window_start: bigint | number;
+    available_allowance: bigint;
+    last_refill_ts: bigint | number;
     expires_at: bigint | number;
     tx_count: number;
   };
 
-  const allowedRecipients = Array.isArray(pol.allowed_recipients)
-    ? pol.allowed_recipients
-    : pol.allowed_recipient
-      ? [pol.allowed_recipient]
-      : [];
-
-  const windowStart = Number(pol.window_start);
-  const isWindowRolledOver = ledgerCloseTime >= windowStart + DAY_SECONDS;
-  const spentTodayStroops = BigInt(pol.spent_today);
-  const effectiveSpentTodayStroops = isWindowRolledOver ? 0n : spentTodayStroops;
-
   return {
-    contractVersion: Number(rawVersion ?? 2),
+    contractVersion: Number(rawVersion ?? 3),
     latestLedger: health.latestLedger,
     ledgerCloseTime,
     rpcHealthy: health.status === 'healthy',
@@ -243,16 +308,15 @@ export async function fetchLiveVaultSnapshot(): Promise<LiveVaultSnapshot> {
     },
     policy: {
       agent: pol.agent,
-      allowedRecipients,
+      allowedRecipients: pol.allowed_recipients ?? [],
       perTxCapStroops: BigInt(pol.per_tx_cap),
       dailyCapStroops: BigInt(pol.daily_cap),
-      spentTodayStroops,
-      windowStart,
+      availableAllowanceStroops: BigInt(pol.available_allowance),
+      lastRefillTs: Number(pol.last_refill_ts),
       expiresAt: Number(pol.expires_at),
       txCount: Number(pol.tx_count),
     },
-    isWindowRolledOver,
-    effectiveSpentTodayStroops,
+    liveAvailableAllowanceStroops: BigInt(rawAvailable as bigint),
     events,
     fetchedAt: new Date().toISOString(),
     latencyMs: Math.round(performance.now() - t0),
@@ -276,40 +340,15 @@ export async function simulateAgentSpend(params: {
   recipient: string;
   amountXlm: number;
   memoText: string;
-  localFreezePreview?: boolean;
+  targetContractId?: string;
 }): Promise<SpendSimulationResult> {
   const t0 = performance.now();
+  const targetContractId = params.targetContractId ?? STELLAR_CONFIG.contractId;
   const memoBytes = await sha256Bytes(params.memoText || 'orbitguard-invoice');
   const memoHex = bytesToHex(memoBytes);
   const amountStroops = xlmToStroops(params.amountXlm);
 
-  if (params.localFreezePreview) {
-    return {
-      approved: false,
-      isLocalPreview: true,
-      contractErrorCode: 3,
-      contractErrorName: 'VaultError::VaultFrozen',
-      verdictTitle: '[LOCAL SIMULATION PREVIEW] Kill-Switch — Error(Contract, #3)',
-      verdictDetail:
-        'Client-side preview of emergency_freeze(true): when the owner activates the on-chain kill-switch, Soroban immediately blocks every agent_spend() call with VaultError::VaultFrozen (#3) while owner withdraw() remains available.',
-      latestLedger: 0,
-      latencyMs: Math.round(performance.now() - t0),
-      rawRpcPayload: {
-        mode: 'LOCAL_KILLSWITCH_PREVIEW_NOT_ONCHAIN',
-        contractId: STELLAR_CONFIG.contractId,
-        method: 'agent_spend',
-        args: {
-          agent: params.agent,
-          recipient: params.recipient,
-          amount_stroops: amountStroops.toString(),
-          memo_hash: `0x${memoHex}`,
-        },
-        simulatedOutcome: 'HostError: Error(Contract, #3) — VaultError::VaultFrozen',
-      },
-    };
-  }
-
-  const contract = new Contract(STELLAR_CONFIG.contractId);
+  const contract = new Contract(targetContractId);
   const sourceAccount = new Account(params.agent, '0');
   const tx = new TransactionBuilder(sourceAccount, {
     fee: '100',
@@ -337,6 +376,7 @@ export async function simulateAgentSpend(params: {
 
     return {
       approved: false,
+      contractId: targetContractId,
       contractErrorCode: code,
       contractErrorName: mapped ? `VaultError::${mapped.name}` : 'SorobanHostError',
       verdictTitle: code
@@ -348,7 +388,7 @@ export async function simulateAgentSpend(params: {
       rawRpcPayload: {
         rpc: STELLAR_CONFIG.rpcUrl,
         mode: 'LIVE_SOROBAN_SIMULATE_TX',
-        contractId: STELLAR_CONFIG.contractId,
+        contractId: targetContractId,
         method: 'agent_spend',
         latestLedger: sim.latestLedger,
         args: {
@@ -369,8 +409,9 @@ export async function simulateAgentSpend(params: {
 
   return {
     approved: true,
+    contractId: targetContractId,
     verdictTitle: `APPROVED BY SOROBAN — ${params.amountXlm.toFixed(2)} XLM Within Policy`,
-    verdictDetail: `Live Testnet simulation succeeded! Vault would transfer ${params.amountXlm.toFixed(2)} XLM to whitelisted merchant and leave ${remainingXlm.toFixed(2)} XLM in today's 24h bucket.`,
+    verdictDetail: `Live Testnet simulation succeeded. Transferring ${params.amountXlm.toFixed(2)} XLM leaves ${remainingXlm.toFixed(2)} XLM in the continuous token bucket.`,
     remainingDailyXlm: remainingXlm,
     minResourceFeeStroops: sim.minResourceFee,
     latestLedger: sim.latestLedger,
@@ -378,7 +419,7 @@ export async function simulateAgentSpend(params: {
     rawRpcPayload: {
       rpc: STELLAR_CONFIG.rpcUrl,
       mode: 'LIVE_SOROBAN_SIMULATE_TX',
-      contractId: STELLAR_CONFIG.contractId,
+      contractId: targetContractId,
       method: 'agent_spend',
       latestLedger: sim.latestLedger,
       status: 'OK',
@@ -391,8 +432,8 @@ export async function simulateAgentSpend(params: {
         memo_hash: `0x${memoHex}`,
       },
       returnValue: {
-        remaining_daily_stroops: remainingStroops.toString(),
-        remaining_daily_xlm: remainingXlm,
+        remaining_allowance_stroops: remainingStroops.toString(),
+        remaining_allowance_xlm: remainingXlm,
       },
       eventsEmitted: sim.events?.length ?? 0,
     },

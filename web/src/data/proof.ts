@@ -11,24 +11,30 @@ export interface VerifiedRejection {
   code: number;
   variant: string;
   error: string;
-  timeInvariant: boolean;
+  target: 'primary' | 'frozen';
   explanation: string;
 }
 
 export const STELLAR_CONFIG = {
-  version: 2,
+  version: 3,
   networkName: 'Stellar Testnet',
   networkPassphrase: 'Test SDF Network ; September 2015',
   rpcUrl: 'https://soroban-testnet.stellar.org',
   horizonUrl: 'https://horizon-testnet.stellar.org',
-  contractId: 'CDNBSP2SAVIV62RADXAPBAKTI7UYMBRNCLC2FG54ODHJNQ3EIZELYPOH',
+  githubUrl: 'https://github.com/AZERINVEST/orbitguard-stellar',
+  contractId: 'CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU',
+  frozenSentinelContractId: 'CCUSCLBWT36MFQ4CR33IAERNLNYPWH7DA44SYXTIOD7S4PXP3JUE5I7J',
   stellarLabUrl:
-    'https://lab.stellar.org/r/testnet/contract/CDNBSP2SAVIV62RADXAPBAKTI7UYMBRNCLC2FG54ODHJNQ3EIZELYPOH',
+    'https://lab.stellar.org/r/testnet/contract/CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU',
+  frozenSentinelLabUrl:
+    'https://lab.stellar.org/r/testnet/contract/CCUSCLBWT36MFQ4CR33IAERNLNYPWH7DA44SYXTIOD7S4PXP3JUE5I7J',
   stellarExpertContractUrl:
-    'https://stellar.expert/explorer/testnet/contract/CDNBSP2SAVIV62RADXAPBAKTI7UYMBRNCLC2FG54ODHJNQ3EIZELYPOH',
-  wasmHash: '990f93609d270420d543532f566d98aeb8d034b920ef7557c18607e37c7bde8e',
-  wasmBytes: 8901,
-  capturedAt: '2026-12-12T16:59:29Z',
+    'https://stellar.expert/explorer/testnet/contract/CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU',
+  wasmHash: 'afd086b060f6adf7aea132114f0a38bd2b77bae69bc74065e3a423a0b3d1ae53',
+  wasmBytes: 11988,
+  paidInvoiceMemo: 'orbitguard-v3:cloud-gpu-invoice-001',
+  paidInvoiceMemoHash: '8492e85437c6670a6bc9985a820ef4160e374833540a5256b65e0d41a24336bc',
+  capturedAt: '2026-12-12T17:21:08Z',
   accounts: {
     owner: 'GB3PZNBD6APTNDNQD64JD2VMCCRKF7DGGYTG3SE4MZX7HJ6V7ACIO2XP',
     agent: 'GCJ7RJIBJLYJFYZRXW6HU2ANIA3YSTEU6I7LOHPENCI4QTNZZZSBCYB3',
@@ -40,130 +46,149 @@ export const STELLAR_CONFIG = {
 
 export const VERIFIED_TRANSACTIONS: VerifiedTx[] = [
   {
-    step: 'wasm_upload',
-    label: 'Soroban v2 WASM Upload',
-    detail: 'Uploaded 8,901-byte v2 WASM (TTL, withdraw, revoke, allowlist, CEI)',
-    txHash: '0e0fd069aed35cfbe8117f9372f225f6c8b6ecb646024cd814c3688dcf5912f1',
+    step: 'wasm_upload_v3',
+    label: 'WASM v3 Upload',
+    detail: 'Uploaded 11,988-byte v3 WASM (__constructor, token bucket, DuplicateInvoice, TTL)',
+    txHash: '4797f284d8bd49ce3ceba1fbe5b1317e61f8c823bc7f5fe9af3622dd29e0855f',
     explorerUrl:
-      'https://stellar.expert/explorer/testnet/tx/0e0fd069aed35cfbe8117f9372f225f6c8b6ecb646024cd814c3688dcf5912f1',
+      'https://stellar.expert/explorer/testnet/tx/4797f284d8bd49ce3ceba1fbe5b1317e61f8c823bc7f5fe9af3622dd29e0855f',
   },
   {
-    step: 'contract_deploy',
-    label: 'Contract v2 Deployment',
-    detail: 'Deployed OrbitVaultContract v2 at CDNBS...YPOH',
-    txHash: '5ad1c4fa1400f437e624e07dd6c364664cf1c3dd6ca5ac3a797321c23762a78d',
+    step: 'deploy_primary_vault_constructor',
+    label: 'Primary Vault Deploy',
+    detail: 'Atomic __constructor deploy at CC3G7...DYJU (30d TTL)',
+    txHash: '0a288b552b7f9c572df1974af38ee447d72f12292a788040ace1663849cf9937',
     explorerUrl:
-      'https://stellar.expert/explorer/testnet/tx/5ad1c4fa1400f437e624e07dd6c364664cf1c3dd6ca5ac3a797321c23762a78d',
+      'https://stellar.expert/explorer/testnet/tx/0a288b552b7f9c572df1974af38ee447d72f12292a788040ace1663849cf9937',
   },
   {
-    step: 'init_vault',
-    label: 'Vault Initialization',
-    detail: 'Bound Owner GB3PZ...IO2XP & Native XLM SAC CDLZ...CYSC + 30d TTL bump',
-    txHash: '2af7f9b409624717b38b8c30885d839f3a0f7e647bf89556d8b516d6626c1a5f',
+    step: 'deploy_frozen_sentinel_vault',
+    label: 'Sentinel Vault Deploy',
+    detail: 'Deployed second vault CCUSC...5I7J for live #3 kill-switch checks',
+    txHash: '02ac1f66fbf1662dd2a40864bdb26c4c264bec6e3f05dad7b957f1846c8ba4ee',
     explorerUrl:
-      'https://stellar.expert/explorer/testnet/tx/2af7f9b409624717b38b8c30885d839f3a0f7e647bf89556d8b516d6626c1a5f',
+      'https://stellar.expert/explorer/testnet/tx/02ac1f66fbf1662dd2a40864bdb26c4c264bec6e3f05dad7b957f1846c8ba4ee',
+  },
+  {
+    step: 'freeze_sentinel_vault',
+    label: 'Sentinel Freeze',
+    detail: 'Called emergency_freeze(true) on CCUSC...5I7J',
+    txHash: 'd64588771a92afdc8e70083fa568e02ffcaf22aa41b9f08c1dd5db48deba0139',
+    explorerUrl:
+      'https://stellar.expert/explorer/testnet/tx/d64588771a92afdc8e70083fa568e02ffcaf22aa41b9f08c1dd5db48deba0139',
   },
   {
     step: 'fund_vault_200_xlm',
-    label: 'Treasury Funding (200 XLM)',
-    detail: 'Transferred 200.00 XLM into OrbitVaultContract v2 SAC custody',
-    txHash: '04f55d746acf7e54acdf95555d035f9d489a2259c1cdd335866c453df4061518',
+    label: 'Fund Vault (200 XLM)',
+    detail: 'Transferred 200.00 XLM SAC into Primary Vault CC3G7...DYJU',
+    txHash: '7decbb35937b56689a427baf6a5f6e0de212fb812b2881c4a2ae1382d87b41f6',
     explorerUrl:
-      'https://stellar.expert/explorer/testnet/tx/04f55d746acf7e54acdf95555d035f9d489a2259c1cdd335866c453df4061518',
+      'https://stellar.expert/explorer/testnet/tx/7decbb35937b56689a427baf6a5f6e0de212fb812b2881c4a2ae1382d87b41f6',
   },
   {
     step: 'set_agent_policy_15tx_25day',
-    label: 'Delegated Policy Configured',
-    detail: 'Agent GCJ7...CYB3 → 15 XLM/tx, 25 XLM/24h, Allowlist [GDLOS...IL2G], 90d expiry',
-    txHash: 'f6218acf720c267c9ca031d6155a7b2f94cc03a5ea598c18037ffa2c3927a5cd',
+    label: 'Set Agent Policy',
+    detail: 'Agent GCJ7...CYB3: 15 XLM/tx, 25 XLM/24h token bucket, allowlist [GDLOS...IL2G]',
+    txHash: '7a3b658b3793b990f32aa64d8aaf3b6f1c77e7121eb200d682036de7599a6e48',
     explorerUrl:
-      'https://stellar.expert/explorer/testnet/tx/f6218acf720c267c9ca031d6155a7b2f94cc03a5ea598c18037ffa2c3927a5cd',
+      'https://stellar.expert/explorer/testnet/tx/7a3b658b3793b990f32aa64d8aaf3b6f1c77e7121eb200d682036de7599a6e48',
   },
   {
     step: 'live_agent_spend_15_xlm',
-    label: 'Live Agent Spend (15 XLM)',
-    detail: 'Autonomous agent paid whitelisted merchant 15 XLM with SHA-256 memo hash',
-    txHash: '8bd1c3b3c054ad6f7605f973c5bf05f6888f49a1883c9661d801ba54ec46a8ad',
+    label: 'Agent Spend (15 XLM)',
+    detail: 'Signed agent_spend() paid 15 XLM to merchant + recorded invoice hash',
+    txHash: '08a55af19996fc0a6286b7404abecdbe2a61cb49ad004b5672d2989caf5e546f',
     explorerUrl:
-      'https://stellar.expert/explorer/testnet/tx/8bd1c3b3c054ad6f7605f973c5bf05f6888f49a1883c9661d801ba54ec46a8ad',
+      'https://stellar.expert/explorer/testnet/tx/08a55af19996fc0a6286b7404abecdbe2a61cb49ad004b5672d2989caf5e546f',
   },
   {
     step: 'owner_withdraw_5_xlm',
-    label: 'Owner Treasury Withdraw (5 XLM)',
-    detail: 'Verified non-custodial owner recovery via withdraw() — vault funds never locked',
-    txHash: '016ef0c89a5cbe2763203c0a77ae7700af7118245410f43b0096f861d9e307cc',
+    label: 'Owner Withdraw (5 XLM)',
+    detail: 'Verified owner recovery via withdraw() — vault balance now 180 XLM',
+    txHash: 'cbe1e711ecdd2bdf4dc912aa788a2c8bb1adfe8aad2c13be941e8da79a74b796',
     explorerUrl:
-      'https://stellar.expert/explorer/testnet/tx/016ef0c89a5cbe2763203c0a77ae7700af7118245410f43b0096f861d9e307cc',
+      'https://stellar.expert/explorer/testnet/tx/cbe1e711ecdd2bdf4dc912aa788a2c8bb1adfe8aad2c13be941e8da79a74b796',
   },
 ];
 
 export const VERIFIED_REJECTIONS: VerifiedRejection[] = [
   {
-    case: 'RecipientNotAllowed (unapproved rogue address)',
+    case: 'VaultFrozen (Frozen Sentinel Vault CCUSC...5I7J)',
+    code: 3,
+    variant: 'VaultError::VaultFrozen',
+    error: 'HostError: Error(Contract, #3)',
+    target: 'frozen',
+    explanation:
+      'Simulated directly against the permanently frozen Sentinel Vault on Testnet. Confirms emergency_freeze(true) halts agent_spend() on-chain.',
+  },
+  {
+    case: 'RecipientNotAllowed (rogue address GCSF4...LJDT)',
     code: 6,
     variant: 'VaultError::RecipientNotAllowed',
     error: 'HostError: Error(Contract, #6)',
-    timeInvariant: true,
+    target: 'primary',
     explanation:
-      'Prompt-injected agent attempted to route 5 XLM to rogue address GCSF4...LJDT outside the on-chain allowlist — deterministically blocked before SAC transfer.',
+      'Prompt-injected transfer to an unapproved address is rejected inside Soroban WASM before any SAC token transfer executes.',
   },
   {
-    case: 'ExceedsPerTxCap (18 XLM > 15 XLM per-tx cap)',
+    case: 'ExceedsPerTxCap (18 XLM > 15 XLM cap)',
     code: 8,
     variant: 'VaultError::ExceedsPerTxCap',
     error: 'HostError: Error(Contract, #8)',
-    timeInvariant: true,
+    target: 'primary',
     explanation:
-      'Agent requested 18 XLM to a valid merchant, violating the 15 XLM per-transaction guardrail — deterministically rejected regardless of daily window rollover.',
+      'Single transaction above the 15 XLM per-tx ceiling is rejected regardless of available daily token-bucket allowance.',
   },
   {
-    case: 'ExceedsDailyCap (12 XLM when 10 XLM left in 24h window)',
-    code: 9,
-    variant: 'VaultError::ExceedsDailyCap',
-    error: 'HostError: Error(Contract, #9)',
-    timeInvariant: false,
+    case: 'DuplicateInvoice (replaying paid invoice SHA-256 memo)',
+    code: 12,
+    variant: 'VaultError::DuplicateInvoice',
+    error: 'HostError: Error(Contract, #12)',
+    target: 'primary',
     explanation:
-      'Within the 24h rolling window after a 15 XLM spend, requesting 12 XLM exceeds the 25 XLM daily cap. Once 86,400s elapse, Soroban automatically rolls the bucket back to 0.',
+      'Re-submitting invoice memo "orbitguard-v3:cloud-gpu-invoice-001" is blocked by temporary storage replay protection.',
   },
 ];
 
 export const VAULT_ERROR_MAP: Record<number, { name: string; message: string }> = {
   1: { name: 'AlreadyInitialized', message: 'Vault configuration is already initialized.' },
   2: { name: 'NotInitialized', message: 'Vault has not been initialized yet.' },
-  3: { name: 'VaultFrozen', message: 'Emergency kill-switch active: all delegated agent spends are frozen.' },
+  3: { name: 'VaultFrozen', message: 'Emergency kill-switch active: all delegated agent spends are halted.' },
   4: { name: 'PolicyNotFound', message: 'No active spending policy exists for this agent address.' },
   5: { name: 'PolicyExpired', message: 'Delegated agent policy timestamp has expired.' },
   6: { name: 'RecipientNotAllowed', message: 'Recipient is not in the on-chain merchant allowlist.' },
   7: { name: 'InvalidAmount', message: 'Spend amount must be strictly greater than zero.' },
   8: { name: 'ExceedsPerTxCap', message: 'Amount exceeds the per-transaction cap enforced by Soroban.' },
-  9: { name: 'ExceedsDailyCap', message: 'Amount exceeds the remaining 24-hour rolling daily allowance.' },
+  9: { name: 'ExceedsDailyCap', message: 'Amount exceeds the current continuous token-bucket allowance.' },
   10: { name: 'EmptyAllowlist', message: 'Agent policy must include at least one allowed recipient.' },
   11: { name: 'MathOverflow', message: 'Checked arithmetic overflow prevented.' },
+  12: { name: 'DuplicateInvoice', message: 'Invoice memo hash was already paid (replay blocked).' },
+  13: { name: 'InvalidExpiry', message: 'Policy expiry timestamp must be in the future.' },
 };
 
 export const REAL_VS_SIMULATED_MATRIX = [
   {
-    component: 'OrbitVaultContract v2 WASM (Stellar Testnet)',
+    component: 'OrbitVaultContract v3 WASM (Primary + Frozen Sentinel)',
     mode: 'LIVE ON-CHAIN',
     detail:
-      'Deployed at CDNBS...YPOH (8,901 bytes, 11/11 Rust unit tests incl. negative auth tests, TTL management, owner withdraw, policy revocation, CEI).',
+      'Two Testnet contracts (CC3G7...DYJU and frozen CCUSC...5I7J), 11,988 bytes, 15/15 Rust tests, ~30d TTL extended on-chain.',
   },
   {
-    component: 'Vault Config, Policy, SAC Balance & Contract Events',
-    mode: 'LIVE RPC READ',
+    component: 'Vault Config, Token-Bucket Allowance, Balances & Events',
+    mode: 'LIVE RPC / HORIZON',
     detail:
-      'Fetched directly from soroban-testnet.stellar.org via Soroban RPC simulateTransaction + getEvents.',
+      'Read from soroban-testnet.stellar.org (simulateTransaction + getEvents) with Horizon API history for permanent TX verification.',
   },
   {
-    component: 'Agent Spend Guardrail Simulator (#DEMO)',
+    component: 'Guardrail Simulator (#DEMO & #3/#6/#8/#12)',
     mode: 'LIVE SOROBAN SIMULATION',
     detail:
-      'Executes real agent_spend() against Testnet WASM via Soroban RPC — returning genuine HostError #6/#7/#8/#9 or approved remaining allowance & fee footprint (zero wallet required).',
+      'Runs real agent_spend() simulations against deployed Testnet WASM v3 (including real #3 on the Frozen Sentinel Vault) with zero wallet required.',
   },
   {
-    component: 'Freighter Identity & Kill-Switch Preview',
-    mode: 'WALLET / PREVIEW',
+    component: 'Signed Agent Execution & Freighter Wallet',
+    mode: 'SIGNED CLI / WALLET',
     detail:
-      'Connect Freighter to inspect your Stellar Testnet address; the Emergency Freeze toggle runs a clearly labeled client-side preview of VaultError::VaultFrozen (#3) when you do not hold the vault owner key.',
+      'Freighter connects via @stellar/freighter-api; real signed Testnet spends & optional LLM tool-calling run via examples/billing-agent.mjs --sign.',
   },
 ] as const;

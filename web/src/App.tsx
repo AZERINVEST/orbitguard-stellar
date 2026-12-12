@@ -1,19 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { isConnected, requestAccess } from '@stellar/freighter-api';
 import { TopNav, AppTab } from './components/TopNav';
 import { VaultDashboard } from './components/VaultDashboard';
 import { ProofCenter } from './components/ProofCenter';
 import { fetchLiveVaultSnapshot, LiveVaultSnapshot } from './lib/stellar';
 import { STELLAR_CONFIG } from './data/proof';
-
-declare global {
-  interface Window {
-    freighterApi?: {
-      isConnected?: () => Promise<boolean | { isConnected: boolean }>;
-      requestAccess?: () => Promise<string | { address: string; error?: string }>;
-      getAddress?: () => Promise<{ address: string; error?: string }>;
-    };
-  }
-}
 
 function getInitialTabFromLocation(): { tab: AppTab; autoDemo: boolean } {
   const hash = window.location.hash.toLowerCase();
@@ -80,27 +71,28 @@ export function App() {
   };
 
   const handleConnectWallet = async () => {
-    const api = window.freighterApi;
-    if (!api) {
-      setWalletStatus(
-        'Freighter extension not detected. You can still run 100% live Soroban RPC simulations without a wallet.'
-      );
-      return;
-    }
     try {
-      const res = api.requestAccess ? await api.requestAccess() : await api.getAddress?.();
-      const addr = typeof res === 'string' ? res : res?.address;
-      if (addr) {
-        setWalletAddress(addr);
+      const conn = await isConnected();
+      if (!conn.isConnected) {
+        setWalletStatus(
+          'Freighter extension not installed. Live Soroban RPC simulations work without a wallet.'
+        );
+        return;
+      }
+      const access = await requestAccess();
+      if (access.error) {
+        setWalletStatus(`Freighter: ${access.error}`);
+        return;
+      }
+      if (access.address) {
+        setWalletAddress(access.address);
         const role =
-          addr === STELLAR_CONFIG.accounts.owner
+          access.address === STELLAR_CONFIG.accounts.owner
             ? 'Vault Owner'
-            : addr === STELLAR_CONFIG.accounts.agent
+            : access.address === STELLAR_CONFIG.accounts.agent
               ? 'Delegated Agent'
               : 'Observer';
-        setWalletStatus(`Connected Freighter (${role}): ${addr}`);
-      } else {
-        setWalletStatus('Freighter connection cancelled.');
+        setWalletStatus(`Connected via @stellar/freighter-api (${role}): ${access.address}`);
       }
     } catch (err) {
       setWalletStatus(err instanceof Error ? err.message : 'Freighter connection failed');
@@ -147,7 +139,7 @@ export function App() {
       <footer className="mt-10 border-t border-[#1E293B] bg-[#050914]/90 py-5">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 font-mono text-[11px] text-slate-500 sm:px-6 lg:px-8">
           <div>
-            OrbitGuard v2 · Stellar Hacks: Full Orbit · Soroban Contract{' '}
+            OrbitGuard v3 · Soroban Contract{' '}
             <a
               href={STELLAR_CONFIG.stellarExpertContractUrl}
               target="_blank"
@@ -158,8 +150,16 @@ export function App() {
             </a>
           </div>
           <div className="flex items-center gap-4">
+            <a
+              href={STELLAR_CONFIG.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#00E5C3]"
+            >
+              GitHub ↗
+            </a>
             <button onClick={() => handleSelectTab('proof')} className="hover:text-[#00E5C3]">
-              /proof
+              #proof
             </button>
             <button onClick={handleTriggerOneClickDemo} className="hover:text-[#00E5C3]">
               #DEMO

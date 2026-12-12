@@ -1,11 +1,15 @@
 {
-  "version": 2,
-  "capturedAt": "2026-12-12T16:59:30Z",
+  "version": 3,
+  "capturedAt": "2026-12-12T17:21:08Z",
   "network": "Stellar Testnet (Test SDF Network ; September 2015)",
-  "contractId": "CDNBSP2SAVIV62RADXAPBAKTI7UYMBRNCLC2FG54ODHJNQ3EIZELYPOH",
-  "stellarLabUrl": "https://lab.stellar.org/r/testnet/contract/CDNBSP2SAVIV62RADXAPBAKTI7UYMBRNCLC2FG54ODHJNQ3EIZELYPOH",
-  "wasmHash": "990f93609d270420d543532f566d98aeb8d034b920ef7557c18607e37c7bde8e",
-  "wasmBytes": 8901,
+  "contractId": "CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU",
+  "frozenSentinelContractId": "CCUSCLBWT36MFQ4CR33IAERNLNYPWH7DA44SYXTIOD7S4PXP3JUE5I7J",
+  "stellarLabUrl": "https://lab.stellar.org/r/testnet/contract/CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU",
+  "frozenSentinelLabUrl": "https://lab.stellar.org/r/testnet/contract/CCUSCLBWT36MFQ4CR33IAERNLNYPWH7DA44SYXTIOD7S4PXP3JUE5I7J",
+  "wasmHash": "afd086b060f6adf7aea132114f0a38bd2b77bae69bc74065e3a423a0b3d1ae53",
+  "wasmBytes": 11988,
+  "paidInvoiceMemo": "orbitguard-v3:cloud-gpu-invoice-001",
+  "paidInvoiceMemoHash": "f7eaf07a9b9d6f35ed63e2e308cd886aeb44d837fb65ab82bf20748710310a7f",
   "accounts": {
     "owner": "GB3PZNBD6APTNDNQD64JD2VMCCRKF7DGGYTG3SE4MZX7HJ6V7ACIO2XP",
     "agent": "GCJ7RJIBJLYJFYZRXW6HU2ANIA3YSTEU6I7LOHPENCI4QTNZZZSBCYB3",
@@ -15,53 +19,62 @@
   },
   "verifiedTransactions": [
     {
-      "step": "wasm_upload",
-      "txHash": "0e0fd069aed35cfbe8117f9372f225f6c8b6ecb646024cd814c3688dcf5912f1",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0e0fd069aed35cfbe8117f9372f225f6c8b6ecb646024cd814c3688dcf5912f1"
+      "step": "wasm_upload_v3",
+      "txHash": "4797f284d8bd49ce3ceba1fbe5b1317e61f8c823bc7f5fe9af3622dd29e0855f",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4797f284d8bd49ce3ceba1fbe5b1317e61f8c823bc7f5fe9af3622dd29e0855f"
     },
     {
-      "step": "contract_deploy",
-      "txHash": "5ad1c4fa1400f437e624e07dd6c364664cf1c3dd6ca5ac3a797321c23762a78d",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/5ad1c4fa1400f437e624e07dd6c364664cf1c3dd6ca5ac3a797321c23762a78d"
+      "step": "deploy_primary_vault_constructor",
+      "txHash": "0a288b552b7f9c572df1974af38ee447d72f12292a788040ace1663849cf9937",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0a288b552b7f9c572df1974af38ee447d72f12292a788040ace1663849cf9937"
     },
     {
-      "step": "init_vault",
-      "txHash": "2af7f9b409624717b38b8c30885d839f3a0f7e647bf89556d8b516d6626c1a5f",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/2af7f9b409624717b38b8c30885d839f3a0f7e647bf89556d8b516d6626c1a5f"
+      "step": "deploy_frozen_sentinel_vault",
+      "txHash": "02ac1f66fbf1662dd2a40864bdb26c4c264bec6e3f05dad7b957f1846c8ba4ee",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/02ac1f66fbf1662dd2a40864bdb26c4c264bec6e3f05dad7b957f1846c8ba4ee"
+    },
+    {
+      "step": "freeze_sentinel_vault",
+      "txHash": "d64588771a92afdc8e70083fa568e02ffcaf22aa41b9f08c1dd5db48deba0139",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d64588771a92afdc8e70083fa568e02ffcaf22aa41b9f08c1dd5db48deba0139"
     },
     {
       "step": "fund_vault_200_xlm",
-      "txHash": "04f55d746acf7e54acdf95555d035f9d489a2259c1cdd335866c453df4061518",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/04f55d746acf7e54acdf95555d035f9d489a2259c1cdd335866c453df4061518"
+      "txHash": "7decbb35937b56689a427baf6a5f6e0de212fb812b2881c4a2ae1382d87b41f6",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7decbb35937b56689a427baf6a5f6e0de212fb812b2881c4a2ae1382d87b41f6"
     },
     {
       "step": "set_agent_policy_15tx_25day",
-      "txHash": "f6218acf720c267c9ca031d6155a7b2f94cc03a5ea598c18037ffa2c3927a5cd",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f6218acf720c267c9ca031d6155a7b2f94cc03a5ea598c18037ffa2c3927a5cd"
+      "txHash": "7a3b658b3793b990f32aa64d8aaf3b6f1c77e7121eb200d682036de7599a6e48",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7a3b658b3793b990f32aa64d8aaf3b6f1c77e7121eb200d682036de7599a6e48"
     },
     {
       "step": "live_agent_spend_15_xlm",
-      "txHash": "8bd1c3b3c054ad6f7605f973c5bf05f6888f49a1883c9661d801ba54ec46a8ad",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8bd1c3b3c054ad6f7605f973c5bf05f6888f49a1883c9661d801ba54ec46a8ad"
+      "txHash": "08a55af19996fc0a6286b7404abecdbe2a61cb49ad004b5672d2989caf5e546f",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/08a55af19996fc0a6286b7404abecdbe2a61cb49ad004b5672d2989caf5e546f"
     },
     {
       "step": "owner_withdraw_5_xlm",
-      "txHash": "016ef0c89a5cbe2763203c0a77ae7700af7118245410f43b0096f861d9e307cc",
-      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/016ef0c89a5cbe2763203c0a77ae7700af7118245410f43b0096f861d9e307cc"
+      "txHash": "cbe1e711ecdd2bdf4dc912aa788a2c8bb1adfe8aad2c13be941e8da79a74b796",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/cbe1e711ecdd2bdf4dc912aa788a2c8bb1adfe8aad2c13be941e8da79a74b796"
     }
   ],
   "verifiedOnChainRejections": [
     {
-      "case": "RecipientNotAllowed (unapproved rogue address \u2014 time-invariant)",
+      "case": "VaultFrozen (live call against Frozen Sentinel Vault)",
+      "error": "HostError: Error(Contract, #3)"
+    },
+    {
+      "case": "RecipientNotAllowed (unapproved rogue address)",
       "error": "HostError: Error(Contract, #6)"
     },
     {
-      "case": "ExceedsPerTxCap (18 XLM > 15 XLM cap \u2014 time-invariant)",
+      "case": "ExceedsPerTxCap (18 XLM > 15 XLM per-tx cap)",
       "error": "HostError: Error(Contract, #8)"
     },
     {
-      "case": "ExceedsDailyCap (12 XLM when 10 XLM left in 24h window)",
-      "error": "HostError: Error(Contract, #9)"
+      "case": "DuplicateInvoice (replaying already-paid invoice SHA-256 memo)",
+      "error": "HostError: Error(Contract, #12)"
     }
   ]
 }

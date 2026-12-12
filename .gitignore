@@ -5,8 +5,11 @@
 
 # Node / Web
 node_modules/
+**/node_modules/
 web/dist/
 web/.vite/
+web/tsconfig.tsbuildinfo
+*.tsbuildinfo
 *.log
 
 # Environment & Secrets
