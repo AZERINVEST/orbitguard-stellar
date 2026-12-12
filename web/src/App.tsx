@@ -22,7 +22,7 @@ function getInitialTabFromLocation(): { tab: AppTab; autoDemo: boolean } {
     return { tab: 'proof', autoDemo: false };
   }
   if (hash.includes('demo')) {
-    return { tab: 'demo', autoDemo: true };
+    return { tab: 'vault', autoDemo: true };
   }
   return { tab: 'vault', autoDemo: false };
 }
@@ -70,17 +70,11 @@ export function App() {
 
   const handleSelectTab = (tab: AppTab) => {
     setActiveTab(tab);
-    if (tab === 'proof') {
-      window.history.replaceState(null, '', '#proof');
-    } else if (tab === 'demo') {
-      window.history.replaceState(null, '', '#DEMO');
-    } else {
-      window.history.replaceState(null, '', '#vault');
-    }
+    window.history.replaceState(null, '', tab === 'proof' ? '#proof' : '#vault');
   };
 
   const handleTriggerOneClickDemo = () => {
-    setActiveTab('demo');
+    setActiveTab('vault');
     window.history.replaceState(null, '', '#DEMO');
     setDemoTriggerCount((c) => c + 1);
   };
@@ -98,7 +92,13 @@ export function App() {
       const addr = typeof res === 'string' ? res : res?.address;
       if (addr) {
         setWalletAddress(addr);
-        setWalletStatus(`Connected Freighter: ${addr}`);
+        const role =
+          addr === STELLAR_CONFIG.accounts.owner
+            ? 'Vault Owner'
+            : addr === STELLAR_CONFIG.accounts.agent
+              ? 'Delegated Agent'
+              : 'Observer';
+        setWalletStatus(`Connected Freighter (${role}): ${addr}`);
       } else {
         setWalletStatus('Freighter connection cancelled.');
       }
@@ -139,7 +139,6 @@ export function App() {
             loadingSnapshot={loadingSnapshot}
             snapshotError={snapshotError}
             demoTriggerCount={demoTriggerCount}
-            focusSimulator={activeTab === 'demo'}
             onOpenProof={() => handleSelectTab('proof')}
           />
         )}
@@ -148,7 +147,7 @@ export function App() {
       <footer className="mt-10 border-t border-[#1E293B] bg-[#050914]/90 py-5">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 font-mono text-[11px] text-slate-500 sm:px-6 lg:px-8">
           <div>
-            OrbitGuard · Stellar Hacks: Full Orbit · Soroban Contract{' '}
+            OrbitGuard v2 · Stellar Hacks: Full Orbit · Soroban Contract{' '}
             <a
               href={STELLAR_CONFIG.stellarExpertContractUrl}
               target="_blank"

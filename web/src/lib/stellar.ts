@@ -10,6 +10,8 @@ import {
 } from '@stellar/stellar-sdk';
 import { STELLAR_CONFIG, VAULT_ERROR_MAP } from '../data/proof';
 
+export const DAY_SECONDS = 86_400;
+
 export interface VaultConfigState {
   owner: string;
   token: string;
@@ -20,7 +22,7 @@ export interface VaultConfigState {
 
 export interface AgentPolicyState {
   agent: string;
-  allowedRecipient: string;
+  allowedRecipients: string[];
   perTxCapStroops: bigint;
   dailyCapStroops: bigint;
   spentTodayStroops: bigint;
@@ -29,7 +31,18 @@ export interface AgentPolicyState {
   txCount: number;
 }
 
+export interface OnChainContractEvent {
+  id: string;
+  ledger: number;
+  ledgerClosedAt: string;
+  txHash: string;
+  topic: string;
+  summary: string;
+  explorerUrl: string;
+}
+
 export interface LiveVaultSnapshot {
+  contractVersion: number;
   latestLedger: number;
   ledgerCloseTime: number;
   rpcHealthy: boolean;
@@ -37,12 +50,16 @@ export interface LiveVaultSnapshot {
   merchantBalanceStroops: bigint;
   config: VaultConfigState;
   policy: AgentPolicyState;
+  isWindowRolledOver: boolean;
+  effectiveSpentTodayStroops: bigint;
+  events: OnChainContractEvent[];
   fetchedAt: string;
   latencyMs: number;
 }
 
 export interface SpendSimulationResult {
   approved: boolean;
+  isLocalPreview?: boolean;
   contractErrorCode?: number;
   contractErrorName?: string;
   verdictTitle: string;
@@ -96,11 +113,77 @@ async function simulateRead(
   return scValToNative(sim.result.retval);
 }
 
+async function fetchLiveContractEvents(latestLedger: number): Promise<OnChainContractEvent[]> {
+  try {
+    const startLedger = Math.max(1, latestLedger - 10_000);
+    const res = await server.getEvents({
+      startLedger,
+      filters: [{ type: 'contract', contractIds: [STELLAR_CONFIG.contractId] }],
+      limit: 20,
+    });
+
+    return (res.events ?? [])
+      .map((ev) => {
+        const topics = (ev.topic ?? []).map((t) => {
+          try {
+            return scValToNative(t);
+          } catch {
+            return '?';
+          }
+        });
+        let val: unknown = null;
+        try {
+          val = scValToNative(ev.value);
+        } catch {
+          val = null;
+        }
+        const kind = String(topics[0] ?? 'event');
+        let summary = kind;
+
+        if (kind === 'spend' && Array.isArray(val)) {
+          const amtXlm = stroopsToXlm(BigInt(val[0] ?? 0));
+          const rec = typeof topics[2] === 'string' ? shortAddr(topics[2], 5, 4) : 'merchant';
+          summary = `${amtXlm.toFixed(2)} XLM → ${rec}`;
+        } else if (kind === 'withdraw') {
+          const amtXlm = stroopsToXlm(BigInt((val as bigint | number) ?? 0));
+          const to = typeof topics[1] === 'string' ? shortAddr(topics[1], 5, 4) : 'owner';
+          summary = `Owner swept ${amtXlm.toFixed(2)} XLM → ${to}`;
+        } else if (kind === 'policy' && Array.isArray(val)) {
+          const perTx = stroopsToXlm(BigInt(val[0] ?? 0));
+          const daily = stroopsToXlm(BigInt(val[1] ?? 0));
+          summary = `Set caps ${perTx.toFixed(0)} XLM/tx · ${daily.toFixed(0)} XLM/24h`;
+        } else if (kind === 'freeze') {
+          summary = `Vault frozen = ${String(val)}`;
+        } else if (kind === 'revoke') {
+          summary = `Revoked agent ${typeof topics[1] === 'string' ? shortAddr(topics[1], 5, 4) : ''}`;
+        } else if (kind === 'init') {
+          summary = `Initialized vault owner ${typeof val === 'string' ? shortAddr(val, 5, 4) : ''}`;
+        }
+
+        return {
+          id: ev.id,
+          ledger: ev.ledger,
+          ledgerClosedAt: ev.ledgerClosedAt,
+          txHash: ev.txHash,
+          topic: kind,
+          summary,
+          explorerUrl: `https://stellar.expert/explorer/testnet/tx/${ev.txHash}`,
+        };
+      })
+      .reverse();
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchLiveVaultSnapshot(): Promise<LiveVaultSnapshot> {
   const t0 = performance.now();
   const health = await server.getHealth();
+  const healthExtra = health as { latestLedgerCloseTime?: string | number };
+  const ledgerCloseTime = Number(healthExtra.latestLedgerCloseTime ?? Math.floor(Date.now() / 1000));
 
-  const [rawConfig, rawPolicy, rawVaultBal, rawMerchantBal] = await Promise.all([
+  const [rawVersion, rawConfig, rawPolicy, rawVaultBal, rawMerchantBal, events] = await Promise.all([
+    simulateRead(STELLAR_CONFIG.contractId, 'version'),
     simulateRead(STELLAR_CONFIG.contractId, 'get_config'),
     simulateRead(STELLAR_CONFIG.contractId, 'get_policy', [
       new Address(STELLAR_CONFIG.accounts.agent).toScVal(),
@@ -111,6 +194,7 @@ export async function fetchLiveVaultSnapshot(): Promise<LiveVaultSnapshot> {
     simulateRead(STELLAR_CONFIG.accounts.xlmSacToken, 'balance', [
       new Address(STELLAR_CONFIG.accounts.merchant).toScVal(),
     ]),
+    fetchLiveContractEvents(health.latestLedger),
   ]);
 
   const cfg = rawConfig as {
@@ -122,7 +206,8 @@ export async function fetchLiveVaultSnapshot(): Promise<LiveVaultSnapshot> {
   };
   const pol = rawPolicy as {
     agent: string;
-    allowed_recipient: string;
+    allowed_recipients?: string[];
+    allowed_recipient?: string;
     per_tx_cap: bigint;
     daily_cap: bigint;
     spent_today: bigint;
@@ -131,10 +216,21 @@ export async function fetchLiveVaultSnapshot(): Promise<LiveVaultSnapshot> {
     tx_count: number;
   };
 
-  const healthExtra = health as { latestLedgerCloseTime?: string | number };
+  const allowedRecipients = Array.isArray(pol.allowed_recipients)
+    ? pol.allowed_recipients
+    : pol.allowed_recipient
+      ? [pol.allowed_recipient]
+      : [];
+
+  const windowStart = Number(pol.window_start);
+  const isWindowRolledOver = ledgerCloseTime >= windowStart + DAY_SECONDS;
+  const spentTodayStroops = BigInt(pol.spent_today);
+  const effectiveSpentTodayStroops = isWindowRolledOver ? 0n : spentTodayStroops;
+
   return {
+    contractVersion: Number(rawVersion ?? 2),
     latestLedger: health.latestLedger,
-    ledgerCloseTime: Number(healthExtra.latestLedgerCloseTime ?? Math.floor(Date.now() / 1000)),
+    ledgerCloseTime,
     rpcHealthy: health.status === 'healthy',
     vaultBalanceStroops: BigInt(rawVaultBal as bigint),
     merchantBalanceStroops: BigInt(rawMerchantBal as bigint),
@@ -147,14 +243,17 @@ export async function fetchLiveVaultSnapshot(): Promise<LiveVaultSnapshot> {
     },
     policy: {
       agent: pol.agent,
-      allowedRecipient: pol.allowed_recipient,
+      allowedRecipients,
       perTxCapStroops: BigInt(pol.per_tx_cap),
       dailyCapStroops: BigInt(pol.daily_cap),
-      spentTodayStroops: BigInt(pol.spent_today),
-      windowStart: Number(pol.window_start),
+      spentTodayStroops,
+      windowStart,
       expiresAt: Number(pol.expires_at),
       txCount: Number(pol.tx_count),
     },
+    isWindowRolledOver,
+    effectiveSpentTodayStroops,
+    events,
     fetchedAt: new Date().toISOString(),
     latencyMs: Math.round(performance.now() - t0),
   };
@@ -187,15 +286,16 @@ export async function simulateAgentSpend(params: {
   if (params.localFreezePreview) {
     return {
       approved: false,
+      isLocalPreview: true,
       contractErrorCode: 3,
       contractErrorName: 'VaultError::VaultFrozen',
-      verdictTitle: 'BLOCKED BY KILL-SWITCH — Error(Contract, #3)',
+      verdictTitle: '[LOCAL SIMULATION PREVIEW] Kill-Switch — Error(Contract, #3)',
       verdictDetail:
-        'Local Emergency Freeze preview is ON. On-chain emergency_freeze(true) immediately halts all agent_spend() calls with VaultError::VaultFrozen (#3).',
+        'Client-side preview of emergency_freeze(true): when the owner activates the on-chain kill-switch, Soroban immediately blocks every agent_spend() call with VaultError::VaultFrozen (#3) while owner withdraw() remains available.',
       latestLedger: 0,
       latencyMs: Math.round(performance.now() - t0),
       rawRpcPayload: {
-        mode: 'LOCAL_KILLSWITCH_PREVIEW',
+        mode: 'LOCAL_KILLSWITCH_PREVIEW_NOT_ONCHAIN',
         contractId: STELLAR_CONFIG.contractId,
         method: 'agent_spend',
         args: {
@@ -204,7 +304,7 @@ export async function simulateAgentSpend(params: {
           amount_stroops: amountStroops.toString(),
           memo_hash: `0x${memoHex}`,
         },
-        result: 'HostError: Error(Contract, #3) — VaultError::VaultFrozen',
+        simulatedOutcome: 'HostError: Error(Contract, #3) — VaultError::VaultFrozen',
       },
     };
   }
@@ -270,7 +370,7 @@ export async function simulateAgentSpend(params: {
   return {
     approved: true,
     verdictTitle: `APPROVED BY SOROBAN — ${params.amountXlm.toFixed(2)} XLM Within Policy`,
-    verdictDetail: `Live Testnet simulation succeeded! Vault would transfer ${params.amountXlm.toFixed(2)} XLM to verified merchant and leave ${remainingXlm.toFixed(2)} XLM in today's 24h bucket.`,
+    verdictDetail: `Live Testnet simulation succeeded! Vault would transfer ${params.amountXlm.toFixed(2)} XLM to whitelisted merchant and leave ${remainingXlm.toFixed(2)} XLM in today's 24h bucket.`,
     remainingDailyXlm: remainingXlm,
     minResourceFeeStroops: sim.minResourceFee,
     latestLedger: sim.latestLedger,

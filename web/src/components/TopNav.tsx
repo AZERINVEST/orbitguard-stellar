@@ -3,7 +3,7 @@ import { Shield, Copy, Check, Zap, Wallet, RefreshCw } from 'lucide-react';
 import { STELLAR_CONFIG } from '../data/proof';
 import { shortAddr } from '../lib/stellar';
 
-export type AppTab = 'vault' | 'demo' | 'proof';
+export type AppTab = 'vault' | 'proof';
 
 interface TopNavProps {
   activeTab: AppTab;
@@ -36,9 +36,8 @@ export const TopNav: React.FC<TopNavProps> = ({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#1E293B] bg-[#050914]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Left: Brand + Network Badge */}
-        <div className="flex items-center gap-3.5">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3">
           <button
             onClick={() => onSelectTab('vault')}
             className="flex items-center gap-2.5 text-left focus:outline-none"
@@ -46,25 +45,21 @@ export const TopNav: React.FC<TopNavProps> = ({
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#00E5C3]/40 bg-[#00E5C3]/10 text-[#00E5C3]">
               <Shield className="h-5 w-5" />
             </div>
-            <div>
-              <div className="font-display text-lg font-bold tracking-tight text-white">
-                OrbitGuard
-              </div>
+            <div className="font-display text-lg font-bold tracking-tight text-white">
+              OrbitGuard
             </div>
           </button>
 
           <div className="hidden items-center gap-2 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-[#34D399] xl:flex">
             <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse-dot" />
-            TESTNET · SOROBAN
+            TESTNET · SOROBAN v2
           </div>
         </div>
 
-        {/* Center: Primary Navigation Tabs */}
         <nav className="flex items-center gap-1 rounded-lg border border-[#1E293B] bg-[#0B1222]/90 p-1">
           {(
             [
-              { id: 'vault', label: 'Vault Command' },
-              { id: 'demo', label: 'Agent Simulator' },
+              { id: 'vault', label: 'Vault & Simulator' },
               { id: 'proof', label: 'Proof Center (/proof)' },
             ] as const
           ).map((item) => {
@@ -85,7 +80,6 @@ export const TopNav: React.FC<TopNavProps> = ({
           })}
         </nav>
 
-        {/* Right: Contract Chip, 1-Click #DEMO, Freighter Wallet */}
         <div className="flex items-center gap-2">
           <button
             onClick={handleCopyContract}

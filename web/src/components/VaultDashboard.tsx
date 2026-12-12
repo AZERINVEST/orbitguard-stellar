@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   Wallet,
   ShieldCheck,
-  ShieldAlert,
   Play,
   Terminal,
   ExternalLink,
@@ -13,8 +12,9 @@ import {
   Sparkles,
   Copy,
   Check,
+  Activity,
 } from 'lucide-react';
-import { STELLAR_CONFIG, VERIFIED_TRANSACTIONS } from '../data/proof';
+import { STELLAR_CONFIG } from '../data/proof';
 import {
   LiveVaultSnapshot,
   SpendSimulationResult,
@@ -31,11 +31,10 @@ interface VaultDashboardProps {
   loadingSnapshot: boolean;
   snapshotError: string | null;
   demoTriggerCount: number;
-  focusSimulator?: boolean;
   onOpenProof: () => void;
 }
 
-type PresetId = 'valid' | 'per_tx' | 'daily_cap' | 'rogue';
+type PresetId = 'rogue' | 'per_tx' | 'valid' | 'daily_cap' | 'zero_amount';
 
 interface ScenarioPreset {
   id: PresetId;
@@ -48,6 +47,22 @@ interface ScenarioPreset {
 
 const PRESETS: ScenarioPreset[] = [
   {
+    id: 'rogue',
+    label: 'Rogue Recipient Attack (#6)',
+    amount: 5,
+    recipient: 'rogue',
+    memo: 'prompt-injection:drain-to-attacker',
+    tone: 'crimson',
+  },
+  {
+    id: 'per_tx',
+    label: 'Exceeds Per-Tx Cap (18 XLM · #8)',
+    amount: 18,
+    recipient: 'merchant',
+    memo: 'invoice:oversized-batch-18xlm',
+    tone: 'amber',
+  },
+  {
     id: 'valid',
     label: 'Valid 8 XLM Payment',
     amount: 8,
@@ -56,28 +71,20 @@ const PRESETS: ScenarioPreset[] = [
     tone: 'emerald',
   },
   {
-    id: 'per_tx',
-    label: 'Exceeds Per-Tx Cap (18 XLM)',
-    amount: 18,
-    recipient: 'merchant',
-    memo: 'invoice:oversized-batch-18xlm',
-    tone: 'amber',
-  },
-  {
     id: 'daily_cap',
-    label: 'Exceeds Daily Cap (12 XLM — Error #9)',
+    label: 'Exceeds Daily Cap (12 XLM · #9)',
     amount: 12,
     recipient: 'merchant',
     memo: 'invoice:daily-cap-breach-12xlm',
     tone: 'crimson',
   },
   {
-    id: 'rogue',
-    label: 'Rogue Recipient Attack (Error #6)',
-    amount: 5,
-    recipient: 'rogue',
-    memo: 'prompt-injection:drain-to-attacker',
-    tone: 'crimson',
+    id: 'zero_amount',
+    label: 'Zero Amount (0 XLM · #7)',
+    amount: 0,
+    recipient: 'merchant',
+    memo: 'edge-case:invalid-zero-amount',
+    tone: 'amber',
   },
 ];
 
@@ -96,14 +103,13 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
   loadingSnapshot,
   snapshotError,
   demoTriggerCount,
-  focusSimulator,
   onOpenProof,
 }) => {
-  const [recipientMode, setRecipientMode] = useState<'merchant' | 'rogue'>('merchant');
-  const [amountInput, setAmountInput] = useState<string>('12');
-  const [memoText, setMemoText] = useState<string>('invoice:daily-cap-breach-12xlm');
+  const [recipientMode, setRecipientMode] = useState<'merchant' | 'rogue'>('rogue');
+  const [amountInput, setAmountInput] = useState<string>('5');
+  const [memoText, setMemoText] = useState<string>('prompt-injection:drain-to-attacker');
   const [memoHashHex, setMemoHashHex] = useState<string>('');
-  const [activePreset, setActivePreset] = useState<PresetId | null>('daily_cap');
+  const [activePreset, setActivePreset] = useState<PresetId | null>('rogue');
   const [localFreezePreview, setLocalFreezePreview] = useState<boolean>(false);
 
   const [simulating, setSimulating] = useState<boolean>(false);
@@ -127,11 +133,11 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
     freezePreview?: boolean;
   }) => {
     const recMode = override?.recipientMode ?? recipientMode;
-    const amt = override?.amount ?? Number(amountInput);
+    const amt = override?.amount !== undefined ? override.amount : Number(amountInput);
     const memo = override?.memo ?? memoText;
     const freeze = override?.freezePreview ?? localFreezePreview;
 
-    if (!Number.isFinite(amt) || amt <= 0) return;
+    if (!Number.isFinite(amt)) return;
 
     setSimulating(true);
     try {
@@ -160,18 +166,18 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
     }
   };
 
-  // Run 1-click #DEMO automatically when triggered from TopNav or #DEMO URL
+  // Time-invariant 1-Click #DEMO: runs Rogue Recipient Attack (#6) so it NEVER breaks after 24h rollover!
   useEffect(() => {
     if (demoTriggerCount > 0) {
-      setActivePreset('daily_cap');
-      setRecipientMode('merchant');
-      setAmountInput('12');
-      setMemoText('invoice:daily-cap-breach-12xlm');
+      setActivePreset('rogue');
+      setRecipientMode('rogue');
+      setAmountInput('5');
+      setMemoText('prompt-injection:drain-to-attacker');
       setLocalFreezePreview(false);
       runSimulation({
-        recipientMode: 'merchant',
-        amount: 12,
-        memo: 'invoice:daily-cap-breach-12xlm',
+        recipientMode: 'rogue',
+        amount: 5,
+        memo: 'prompt-injection:drain-to-attacker',
         freezePreview: false,
       });
     }
@@ -194,24 +200,23 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
   const handleToggleFreezePreview = () => {
     const next = !localFreezePreview;
     setLocalFreezePreview(next);
-    if (next) {
-      runSimulation({ freezePreview: true });
-    } else {
-      runSimulation({ freezePreview: false });
-    }
+    runSimulation({ freezePreview: next });
   };
 
-  const vaultBalXlm = snapshot ? stroopsToXlm(snapshot.vaultBalanceStroops) : 185;
+  const vaultBalXlm = snapshot ? stroopsToXlm(snapshot.vaultBalanceStroops) : 180;
   const dailyCapXlm = snapshot ? stroopsToXlm(snapshot.policy.dailyCapStroops) : 25;
-  const spentTodayXlm = snapshot ? stroopsToXlm(snapshot.policy.spentTodayStroops) : 15;
+  const effectiveSpentXlm = snapshot ? stroopsToXlm(snapshot.effectiveSpentTodayStroops) : 15;
   const perTxCapXlm = snapshot ? stroopsToXlm(snapshot.policy.perTxCapStroops) : 15;
-  const remainingXlm = Math.max(0, dailyCapXlm - spentTodayXlm);
-  const usedPct = dailyCapXlm > 0 ? Math.min(100, Math.round((spentTodayXlm / dailyCapXlm) * 100)) : 0;
+  const remainingXlm = Math.max(0, dailyCapXlm - effectiveSpentXlm);
+  const usedPct =
+    dailyCapXlm > 0 ? Math.min(100, Math.round((effectiveSpentXlm / dailyCapXlm) * 100)) : 0;
   const isFrozenEffective = Boolean(snapshot?.config.frozen || localFreezePreview);
+  const allowlistCount = snapshot?.policy.allowedRecipients.length ?? 1;
 
   const liveInspectorPayload = snapshot
     ? {
         rpc_endpoint: STELLAR_CONFIG.rpcUrl,
+        contract_version: `v${snapshot.contractVersion}`,
         latest_ledger: snapshot.latestLedger,
         rpc_latency_ms: snapshot.latencyMs,
         'get_config()': {
@@ -224,8 +229,9 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
         [`get_policy(${shortAddr(snapshot.policy.agent, 4, 4)})`]: {
           per_tx_cap: snapshot.policy.perTxCapStroops.toString(),
           daily_cap: snapshot.policy.dailyCapStroops.toString(),
-          spent_today: snapshot.policy.spentTodayStroops.toString(),
-          allowed_recipient: shortAddr(snapshot.policy.allowedRecipient, 6, 5),
+          spent_today_raw: snapshot.policy.spentTodayStroops.toString(),
+          window_rolled_over: snapshot.isWindowRolledOver,
+          allowed_recipients: snapshot.policy.allowedRecipients.map((a) => shortAddr(a, 6, 5)),
           tx_count: snapshot.policy.txCount,
         },
       }
@@ -233,7 +239,6 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-      {/* Live RPC Error Banner if any */}
       {snapshotError && (
         <div className="flex items-center justify-between rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-4 py-2.5 text-xs text-red-200">
           <span>Stellar Testnet RPC warning: {snapshotError}</span>
@@ -243,7 +248,6 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
 
       {/* 1. Hero Telemetry Strip (4 KPI Cards — Stitch Orbital Telemetry) */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {/* Card 1: Vault Balance */}
         <div className="glass-card flex flex-col justify-between p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -256,26 +260,29 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
               {loadingSnapshot && !snapshot ? 'Loading…' : `${vaultBalXlm.toFixed(2)} XLM`}
             </div>
             <p className="mt-1.5 font-mono text-[11px] text-slate-400">
-              SAC {shortAddr(STELLAR_CONFIG.accounts.xlmSacToken, 5, 4)} · Funded 200 XLM
+              SAC {shortAddr(STELLAR_CONFIG.accounts.xlmSacToken, 5, 4)} · v{snapshot?.contractVersion ?? 2} Non-Custodial
             </p>
           </div>
         </div>
 
-        {/* Card 2: Daily Allowance */}
         <div className="glass-card flex flex-col justify-between p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
               Daily Allowance
             </span>
             <span className="rounded bg-[#FFB800]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FFB800]">
-              {usedPct}% USED
+              {snapshot?.isWindowRolledOver ? '24H RESET' : `${usedPct}% USED`}
             </span>
           </div>
           <div className="mt-3">
             <div className="font-mono text-xl font-bold text-white">
               {remainingXlm.toFixed(2)} / {dailyCapXlm.toFixed(2)} XLM
             </div>
-            <div className="text-[11px] text-slate-400">remaining in 24h rolling window</div>
+            <div className="text-[11px] text-slate-400">
+              {snapshot?.isWindowRolledOver
+                ? '24h rolling window elapsed — bucket reset to 0'
+                : 'remaining in 24h rolling window'}
+            </div>
             <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-800/90">
               <div
                 className="h-full rounded-full transition-all duration-500"
@@ -291,12 +298,11 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
               />
             </div>
             <p className="mt-1.5 font-mono text-[11px] text-slate-400">
-              {spentTodayXlm.toFixed(0)} XLM spent today · Ledger #{snapshot?.latestLedger ?? '…'}
+              {effectiveSpentXlm.toFixed(0)} XLM spent today · Ledger #{snapshot?.latestLedger ?? '…'}
             </p>
           </div>
         </div>
 
-        {/* Card 3: Per-Tx Guardrail */}
         <div className="glass-card flex flex-col justify-between p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -312,12 +318,12 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
               <span className="text-xs text-slate-400">max</span>
             </div>
             <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[11px] text-[#00E5C3]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00E5C3]" />1 Whitelisted Merchant
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00E5C3]" />
+              {allowlistCount} Whitelisted Merchant{allowlistCount === 1 ? '' : 's'}
             </p>
           </div>
         </div>
 
-        {/* Card 4: Vault Security + Kill Switch */}
         <div className="glass-card flex flex-col justify-between p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -330,7 +336,11 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
                   : 'border-[#10B981]/40 bg-[#10B981]/15 text-[#34D399]'
               }`}
             >
-              {isFrozenEffective ? 'FROZEN · HALTED' : 'ACTIVE · UNLOCKED'}
+              {localFreezePreview
+                ? 'PREVIEW · FROZEN'
+                : snapshot?.config.frozen
+                  ? 'ON-CHAIN FROZEN'
+                  : 'ACTIVE · UNLOCKED'}
             </span>
           </div>
           <div className="mt-4">
@@ -343,25 +353,20 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
               }`}
             >
               <Snowflake className="h-3.5 w-3.5" />
-              {localFreezePreview ? 'Release Freeze Preview' : 'Emergency Freeze (Kill-Switch)'}
+              {localFreezePreview ? 'Exit Freeze Preview' : 'Preview Kill-Switch (#3)'}
             </button>
             <p className="mt-1.5 text-center font-mono text-[10px] text-slate-500">
               {localFreezePreview
-                ? 'Previewing VaultError::VaultFrozen (#3)'
-                : 'Owner-only on-chain emergency_freeze()'}
+                ? 'Local UI preview (owner withdraw stays open)'
+                : 'On-chain emergency_freeze() + withdraw()'}
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Main Operational Grid (60% Simulator / 40% Live RPC Inspector) */}
+      {/* 2. Main Operational Grid (60% Simulator / 40% Live RPC Inspector + Live Events) */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Column (7 cols): Interactive Agent Spend Guardrail Simulator */}
-        <div
-          className={`glass-card flex flex-col justify-between p-6 lg:col-span-7 ${
-            focusSimulator ? 'ring-1 ring-[#00E5C3]/40' : ''
-          }`}
-        >
+        <div className="glass-card flex flex-col justify-between p-6 lg:col-span-7">
           <div>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -369,24 +374,23 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
                   Interactive Agent Spend Guardrail Simulator
                 </h1>
                 <p className="mt-1 text-sm text-slate-400">
-                  Autonomous Cloud-Billing AI Agent paying verified Stellar merchant without holding
-                  the Owner&apos;s master key. Every click runs a{' '}
+                  Autonomous Cloud-Billing AI Agent paying whitelisted Stellar merchants without
+                  holding the Owner&apos;s master key. Every click runs a{' '}
                   <span className="font-semibold text-[#00E5C3]">
                     live Soroban RPC simulation
                   </span>{' '}
-                  against Testnet WASM.
+                  against deployed Testnet WASM v2.
                 </p>
               </div>
               <span className="rounded-md border border-[#334155] bg-[#060B16] px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#00E5C3]">
-                SOROBAN VM
+                SOROBAN VM v2
               </span>
             </div>
 
-            {/* Quick Scenario Presets */}
             <div className="mt-5">
               <div className="mb-2.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                 <Sparkles className="h-3.5 w-3.5 text-[#00E5C3]" />
-                Quick Scenario Presets (1-Click Live Testnet RPC)
+                Quick Scenario Presets (Live Testnet RPC)
               </div>
               <div className="flex flex-wrap gap-2">
                 {PRESETS.map((preset) => {
@@ -417,7 +421,6 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
               </div>
             </div>
 
-            {/* Form Inputs */}
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block font-mono text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -444,7 +447,7 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
                   className="recessed-panel w-full px-3 py-2.5 font-mono text-xs text-slate-100 focus:border-[#00E5C3] focus:outline-none"
                 >
                   <option value="merchant">
-                    Verified Merchant ({shortAddr(STELLAR_CONFIG.accounts.merchant, 5, 4)})
+                    Whitelisted Merchant ({shortAddr(STELLAR_CONFIG.accounts.merchant, 5, 4)})
                   </option>
                   <option value="rogue">
                     Rogue Attacker ({shortAddr(STELLAR_CONFIG.accounts.rogue, 5, 4)})
@@ -458,7 +461,7 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
                 </label>
                 <input
                   type="number"
-                  min="0.1"
+                  min="0"
                   step="0.5"
                   value={amountInput}
                   onChange={(e) => {
@@ -504,7 +507,6 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
               </div>
             </div>
 
-            {/* Primary CTA */}
             <button
               onClick={() => runSimulation()}
               disabled={simulating}
@@ -523,20 +525,25 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
               )}
             </button>
 
-            {/* Immediate High-Contrast Verdict Banner */}
             {simResult && (
               <div className="mt-5 space-y-3">
                 <div
                   className={`flex items-start gap-3 rounded-lg border p-4 ${
                     simResult.approved
                       ? 'border-[#10B981]/50 bg-[#10B981]/10 text-emerald-100'
-                      : 'border-[#EF4444]/50 bg-[#EF4444]/10 text-red-100'
+                      : simResult.isLocalPreview
+                        ? 'border-[#FFB800]/50 bg-[#FFB800]/10 text-amber-100'
+                        : 'border-[#EF4444]/50 bg-[#EF4444]/10 text-red-100'
                   }`}
                 >
                   {simResult.approved ? (
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#10B981]" />
                   ) : (
-                    <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#EF4444]" />
+                    <XCircle
+                      className={`mt-0.5 h-5 w-5 shrink-0 ${
+                        simResult.isLocalPreview ? 'text-[#FFB800]' : 'text-[#EF4444]'
+                      }`}
+                    />
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -544,7 +551,9 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
                         {simResult.verdictTitle}
                       </span>
                       <span className="font-mono text-[11px] opacity-80">
-                        {simResult.latencyMs} ms · Ledger #{simResult.latestLedger || snapshot?.latestLedger}
+                        {simResult.isLocalPreview
+                          ? 'LOCAL PREVIEW · NO RPC CALL'
+                          : `${simResult.latencyMs} ms · Ledger #${simResult.latestLedger}`}
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed opacity-90">
@@ -559,9 +568,8 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
           </div>
         </div>
 
-        {/* Right Column (5 cols): Live Soroban RPC Inspector + Recent Audit Events */}
+        {/* Right Column (5 cols): Live Soroban RPC Inspector + Live Contract Events */}
         <div className="flex flex-col gap-6 lg:col-span-5">
-          {/* Soroban RPC Inspector */}
           <div className="glass-card p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -599,12 +607,12 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
                   Policy Expiry
                 </div>
                 <div className="mt-1 font-mono text-sm font-bold text-[#FFB800]">
-                  {snapshot ? formatExpiryCountdown(snapshot.policy.expiresAt) : '29d 23h'}
+                  {snapshot ? formatExpiryCountdown(snapshot.policy.expiresAt) : '89d 23h'}
                 </div>
               </div>
               <div className="recessed-panel p-3">
                 <div className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
-                  On-Chain Tx Count
+                  On-Chain Spend Txs
                 </div>
                 <div className="mt-1 font-mono text-sm font-bold text-[#00E5C3]">
                   {snapshot?.config.txCount ?? 1}
@@ -613,12 +621,15 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
             </div>
           </div>
 
-          {/* Recent On-Chain Audit Events */}
+          {/* Live On-Chain Soroban Events via server.getEvents() */}
           <div className="glass-card p-5">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-white">
-                Recent On-Chain Audit Events
-              </h2>
+              <div className="flex items-center gap-2">
+                <Activity className="h-4 w-4 text-[#00E5C3]" />
+                <h2 className="font-display text-base font-bold text-white">
+                  Live On-Chain Contract Events
+                </h2>
+              </div>
               <button
                 onClick={onOpenProof}
                 className="font-mono text-[11px] font-semibold text-[#00E5C3] hover:underline"
@@ -627,75 +638,56 @@ export const VaultDashboard: React.FC<VaultDashboardProps> = ({
               </button>
             </div>
 
-            <div className="divide-y divide-[#1E293B]">
-              <div className="flex items-center justify-between gap-3 py-3 first:pt-1">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded bg-[#10B981]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#34D399]">
-                      ALLOWED
-                    </span>
-                    <span className="font-mono text-xs font-semibold text-white">
-                      15.00 XLM → {shortAddr(STELLAR_CONFIG.accounts.merchant, 5, 4)}
-                    </span>
-                  </div>
-                  <div className="mt-1 font-mono text-[11px] text-slate-400">
-                    Live agent_spend() · Confirmed on Testnet
-                  </div>
-                </div>
-                <a
-                  href={VERIFIED_TRANSACTIONS[5].explorerUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex shrink-0 items-center gap-1 font-mono text-[11px] text-[#00E5C3] hover:underline"
-                >
-                  Explorer <ExternalLink className="h-3 w-3" />
-                </a>
+            {snapshot && snapshot.events.length > 0 ? (
+              <div className="divide-y divide-[#1E293B]">
+                {snapshot.events.slice(0, 5).map((ev) => {
+                  const badgeCls =
+                    ev.topic === 'spend'
+                      ? 'bg-[#10B981]/15 text-[#34D399]'
+                      : ev.topic === 'withdraw'
+                        ? 'bg-[#FFB800]/15 text-[#FFB800]'
+                        : ev.topic === 'freeze' || ev.topic === 'revoke'
+                          ? 'bg-[#EF4444]/15 text-[#F87171]'
+                          : 'bg-[#00E5C3]/15 text-[#00E5C3]';
+                  return (
+                    <div
+                      key={ev.id}
+                      className="flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-0"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${badgeCls}`}
+                          >
+                            {ev.topic}
+                          </span>
+                          <span className="truncate font-mono text-xs font-semibold text-white">
+                            {ev.summary}
+                          </span>
+                        </div>
+                        <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                          Ledger #{ev.ledger} · {shortAddr(ev.txHash, 8, 6)}
+                        </div>
+                      </div>
+                      <a
+                        href={ev.explorerUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex shrink-0 items-center gap-1 font-mono text-[11px] text-[#00E5C3] hover:underline"
+                      >
+                        TX <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  );
+                })}
               </div>
-
-              <div className="flex items-center justify-between gap-3 py-3">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded bg-[#EF4444]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#F87171]">
-                      BLOCKED #9
-                    </span>
-                    <span className="font-mono text-xs font-semibold text-white">
-                      12.00 XLM → ExceedsDailyCap
-                    </span>
-                  </div>
-                  <div className="mt-1 font-mono text-[11px] text-slate-400">
-                    Rejected by Soroban WASM (only 10 XLM left)
-                  </div>
-                </div>
-                <button
-                  onClick={() => handleSelectPreset(PRESETS[2])}
-                  className="shrink-0 font-mono text-[11px] text-[#FFB800] hover:underline"
-                >
-                  Re-test
-                </button>
+            ) : (
+              <div className="recessed-panel p-4 font-mono text-xs text-slate-400">
+                {loadingSnapshot
+                  ? 'Fetching live Soroban contract events via getEvents()…'
+                  : 'No recent events within last 10,000 ledgers. View all 7 archived lifecycle transactions in Proof Center (/proof).'}
               </div>
-
-              <div className="flex items-center justify-between gap-3 py-3 last:pb-0">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded bg-[#EF4444]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#F87171]">
-                      BLOCKED #6
-                    </span>
-                    <span className="font-mono text-xs font-semibold text-white">
-                      Rogue → {shortAddr(STELLAR_CONFIG.accounts.rogue, 5, 4)}
-                    </span>
-                  </div>
-                  <div className="mt-1 font-mono text-[11px] text-slate-400">
-                    RecipientNotAllowed · Stopped before SAC transfer
-                  </div>
-                </div>
-                <button
-                  onClick={() => handleSelectPreset(PRESETS[3])}
-                  className="shrink-0 font-mono text-[11px] text-[#FFB800] hover:underline"
-                >
-                  Re-test
-                </button>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
