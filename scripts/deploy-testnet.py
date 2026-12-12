@@ -339,7 +339,7 @@ def main():
             "xlmSacToken": SAC,
         },
         "verifiedTransactions": txs,
-        "verifiedOnChainRejections": [
+        "simulatedGuardrailRejections": [
             {"case": "VaultFrozen (live call against Frozen Sentinel Vault)", "error": r3},
             {"case": "RecipientNotAllowed (unapproved rogue address)", "error": r6},
             {"case": "ExceedsPerTxCap (18 XLM > 15 XLM per-tx cap)", "error": r8},

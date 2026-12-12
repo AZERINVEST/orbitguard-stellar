@@ -74,6 +74,8 @@ export interface HorizonTxCheck {
   successful: boolean;
   ledger: number;
   createdAt: string;
+  sourceAccount?: string;
+  operationType?: string;
   error?: string;
 }
 
@@ -223,20 +225,34 @@ async function fetchLiveContractEvents(latestLedger: number): Promise<OnChainCon
 
 export async function verifyTransactionOnHorizon(txHash: string): Promise<HorizonTxCheck> {
   try {
-    const resp = await fetch(`${STELLAR_CONFIG.horizonUrl}/transactions/${txHash}`);
-    if (!resp.ok) {
-      return { txHash, successful: false, ledger: 0, createdAt: '', error: `HTTP ${resp.status}` };
+    const [txResp, opsResp] = await Promise.all([
+      fetch(`${STELLAR_CONFIG.horizonUrl}/transactions/${txHash}`),
+      fetch(`${STELLAR_CONFIG.horizonUrl}/transactions/${txHash}/operations?limit=5`),
+    ]);
+    if (!txResp.ok) {
+      return { txHash, successful: false, ledger: 0, createdAt: '', error: `HTTP ${txResp.status}` };
     }
-    const data = (await resp.json()) as {
+    const data = (await txResp.json()) as {
       successful: boolean;
       ledger: number;
       created_at: string;
+      source_account?: string;
     };
+    let opType: string | undefined;
+    if (opsResp.ok) {
+      const opsData = (await opsResp.json()) as {
+        _embedded?: { records?: Array<{ type?: string; function?: string }> };
+      };
+      const first = opsData._embedded?.records?.[0];
+      opType = first?.function ? `${first.type} (${first.function})` : first?.type;
+    }
     return {
       txHash,
       successful: Boolean(data.successful),
       ledger: data.ledger,
       createdAt: data.created_at,
+      sourceAccount: data.source_account,
+      operationType: opType,
     };
   } catch (err) {
     return {

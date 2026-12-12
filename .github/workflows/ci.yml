@@ -27,3 +27,5 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - working-directory: web
         run: npm ci && npm run build
+      - name: Verify Proof JSON & Frontend Sync
+        run: node scripts/verify-proof-sync.mjs

@@ -738,6 +738,69 @@ mod test {
     }
 
     #[test]
+    fn test_adversarial_policy_downgrade_and_revocation_takes_effect_immediately() {
+        let (env, _, client, _, _, agent, merchant1, merchant2) = setup();
+
+        // 1. Agent receives initial generous policy allowing both merchant1 & merchant2
+        client.set_agent_policy(
+            &agent,
+            &15_0000000,
+            &25_0000000,
+            &vec![&env, merchant1.clone(), merchant2.clone()],
+            &(1_700_000_000 + 86_400),
+        );
+        client.agent_spend(
+            &agent,
+            &merchant1,
+            &5_0000000,
+            &BytesN::from_array(&env, &[51u8; 32]),
+        );
+
+        // 2. Owner lowers per-tx cap to 4 XLM & removes merchant2 from allowlist
+        client.set_agent_policy(
+            &agent,
+            &4_0000000,
+            &10_0000000,
+            &vec![&env, merchant1.clone()],
+            &(1_700_000_000 + 86_400),
+        );
+
+        // 3. Agent attempts spend under old 15 XLM cap -> immediately blocked (#8)
+        assert_eq!(
+            client.try_agent_spend(
+                &agent,
+                &merchant1,
+                &5_0000000,
+                &BytesN::from_array(&env, &[52u8; 32]),
+            ),
+            Err(Ok(VaultError::ExceedsPerTxCap))
+        );
+
+        // 4. Agent attempts spend to removed merchant2 -> immediately blocked (#6)
+        assert_eq!(
+            client.try_agent_spend(
+                &agent,
+                &merchant2,
+                &2_0000000,
+                &BytesN::from_array(&env, &[53u8; 32]),
+            ),
+            Err(Ok(VaultError::RecipientNotAllowed))
+        );
+
+        // 5. Owner revokes policy -> even tiny spend to merchant1 is immediately blocked (#4)
+        client.revoke_agent_policy(&agent);
+        assert_eq!(
+            client.try_agent_spend(
+                &agent,
+                &merchant1,
+                &1_0000000,
+                &BytesN::from_array(&env, &[54u8; 32]),
+            ),
+            Err(Ok(VaultError::PolicyNotFound))
+        );
+    }
+
+    #[test]
     #[should_panic(expected = "HostError: Error(Auth, InvalidAction)")]
     fn test_unauthorized_set_policy_panics() {
         let (env, _, client, _, _, agent, merchant1, _) = setup();

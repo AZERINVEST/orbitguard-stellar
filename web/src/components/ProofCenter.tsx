@@ -283,9 +283,16 @@ export const ProofCenter: React.FC<ProofCenterProps> = ({
                     <td className="whitespace-nowrap px-6 py-3.5">
                       {hc ? (
                         hc.successful ? (
-                          <span className="inline-flex items-center gap-1 rounded bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#34D399]">
-                            <CheckCircle2 className="h-3 w-3" /> VERIFIED · #{hc.ledger}
-                          </span>
+                          <div className="space-y-0.5">
+                            <span className="inline-flex items-center gap-1 rounded bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#34D399]">
+                              <CheckCircle2 className="h-3 w-3" /> VERIFIED · #{hc.ledger}
+                            </span>
+                            {hc.operationType && (
+                              <div className="font-mono text-[10px] text-slate-400">
+                                {hc.operationType}
+                              </div>
+                            )}
+                          </div>
                         ) : (
                           <span className="rounded bg-[#EF4444]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#F87171]">
                             FAILED ({hc.error ?? 'error'})

@@ -1,9 +1,9 @@
-# OrbitGuard v3 — Delegated Policy Vault for Autonomous AI Agents on Stellar Soroban
+# OrbitGuard v3 — On-Chain Invoice Payment Firewall for Autonomous AI Billing on Stellar Soroban
 
 [![CI — Soroban Contract Tests & Web Build](https://github.com/AZERINVEST/orbitguard-stellar/actions/workflows/ci.yml/badge.svg)](https://github.com/AZERINVEST/orbitguard-stellar/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-Non-custodial **Stellar Soroban** policy vault that lets autonomous AI agents execute bounded XLM/SAC payments without ever holding the treasury owner's master key.
+Non-custodial **Stellar Soroban** invoice payment firewall for autonomous AI billing agents. Lets a finance/cloud-billing agent settle vendor invoices in XLM/SAC without ever holding the treasury owner's master key — blocking prompt-injected recipient swaps, burst drains, and duplicate invoice payments directly inside Soroban WASM.
 
 - **Live Web App:** https://azerinvest.github.io/orbitguard-stellar/
 - **1-Click `#DEMO`:** https://azerinvest.github.io/orbitguard-stellar/#DEMO
@@ -13,30 +13,35 @@ Non-custodial **Stellar Soroban** policy vault that lets autonomous AI agents ex
 
 ---
 
-## Architecture
+## Why OrbitGuard? (Autonomous AI Billing Threat Model)
+
+1. An autonomous AI billing agent receives a vendor invoice for cloud GPU compute.
+2. A malicious email or compromised vendor payload injects a prompt override trying to divert XLM to an attacker address, inflate the amount, or replay a previously paid invoice.
+3. Even if the LLM complies and invokes `pay_invoice`, **Soroban WASM** enforces allowlisted recipients, per-tx caps, a continuous 24h token bucket, and SHA-256 invoice replay protection before any SAC token transfer executes.
 
 ```mermaid
 flowchart LR
     Owner["Treasury Owner Key"] -->|"__constructor / set_agent_policy / emergency_freeze / withdraw"| Vault["OrbitVaultContract v3 (Soroban WASM)"]
-    Agent["Delegated Agent Key (No Owner Key)"] -->|"agent_spend(recipient, amount, sha256_memo)"| Vault
-    Vault -->|"Checks: !frozen, !memo_used, allowlist, per_tx_cap, token_bucket, expiry"| Gate{"Soroban Guardrail Gate"}
-    Gate -->|"PASS (CEI + 30d TTL bump)"| Merchant["Approved Stellar Merchant (SAC XLM Transfer)"]
+    Agent["Autonomous Billing Agent (No Owner Key)"] -->|"agent_spend(recipient, amount, canonical_invoice_hash)"| Vault
+    Vault -->|"Checks: !frozen, !memo_used, allowlist, per_tx_cap, token_bucket, expiry"| Gate{"Soroban Payment Firewall"}
+    Gate -->|"PASS (CEI + 30d TTL bump)"| Merchant["Approved Vendor (SAC XLM Transfer)"]
     Gate -->|"FAIL (#3/#5/#6/#7/#8/#9/#12)"| Blocked["Deterministic HostError Revert"]
 ```
 
-### Soroban v3 Engineering Highlights (`contracts/orbit-vault/src/lib.rs`)
+### Soroban v3 Engineering Details (`contracts/orbit-vault/src/lib.rs`)
 - **Atomic `__constructor(owner, token)` (Protocol 22+):** Eliminates any deploy-to-init front-running window.
-- **Continuous Token Bucket Rate Limiting:** Replaces naive fixed 24h windows (`allowance = min(daily_cap, allowance + daily_cap * elapsed / 86_400)`), mathematically preventing 2× boundary-burst drain exploits. Updating an existing policy preserves the current allowance clamped to the new cap.
-- **SHA-256 Invoice Replay Protection (`VaultError::DuplicateInvoice = 12`):** Tracks paid invoice hashes in temporary storage with ~30-day TTL so looping or hallucinating billing agents cannot double-pay an invoice.
-- **Verified ~30-Day Storage TTL Management:** Uses `threshold = BUMP_AMOUNT - DAY_IN_LEDGERS` (`501_120` / `518_400`) on instance, persistent, and temporary entries so every write actively bumps TTL to ~30 days.
-- **Non-Custodial Owner Controls:** Multi-merchant allowlist (`Vec<Address>`), `revoke_agent_policy()`, `emergency_freeze(bool)`, and `withdraw(to, amount)` (works even while frozen so funds are never locked).
-- **Security Hygiene:** Checks-Effects-Interactions (CEI) ordering, `checked_add` arithmetic, typed `#[contractevent]` events (zero deprecation warnings), and **15/15 unit tests** including 4 negative auth tests (no `mock_all_auths`) and a 2× boundary-burst exploit test.
+- **Continuous Token Bucket Rate Limiting:** `allowance = min(daily_cap, allowance + daily_cap * elapsed / 86_400)`, mathematically preventing 2× boundary-burst drain exploits. Updating an existing policy preserves the current allowance clamped to the new cap.
+- **Invoice Replay Protection (`VaultError::DuplicateInvoice = 12`):** Records paid invoice hashes in Soroban temporary storage with a ~30-day TTL (`TEMP_MEMO_BUMP_AMOUNT = 518_400` ledgers). *Scope disclosure:* replay protection applies within the 30-day TTL horizon, and `examples/billing-agent.mjs` computes a canonical invoice fingerprint (`v1|vendor|invoiceId|amountStroops`) so whitespace/case changes cannot bypass deduplication.
+- **Expiry Boundary Disclosure:** `agent_spend` rejects when `now > policy.expires_at` (inclusive of the exact `expires_at` second).
+- **Verified ~30-Day Storage TTL:** Uses `threshold = BUMP_AMOUNT - DAY_IN_LEDGERS` (`501_120` / `518_400`) on instance, persistent, and temporary entries so every write actively extends TTL to ~30 days.
+- **Non-Custodial Owner Controls:** Multi-merchant allowlist (`Vec<Address>`), `revoke_agent_policy()`, `emergency_freeze(bool)`, and `withdraw(to, amount)` (works even while frozen).
+- **Security Hygiene:** Checks-Effects-Interactions (CEI), `checked_add` arithmetic, typed `#[contractevent]` events, and **16/16 unit tests** including 4 negative auth tests (no `mock_all_auths`), 2× boundary-burst test, and an adversarial policy-downgrade + revocation test.
 
 ---
 
 ## Verified Stellar Testnet Deployment (v3)
 
-All 8 lifecycle transactions are confirmed on **Stellar Testnet** (`Test SDF Network ; September 2015`) and archived in [`STELLAR_TESTNET_PROOF.json`](./STELLAR_TESTNET_PROOF.json):
+All 8 lifecycle transactions are confirmed on **Stellar Testnet** (`Test SDF Network ; September 2015`) and archived in [`STELLAR_TESTNET_PROOF.json`](./STELLAR_TESTNET_PROOF.json) (CI-verified against `web/src/data/proof.ts` via `scripts/verify-proof-sync.mjs`):
 
 - **Primary Contract ID:** `CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU`
 - **Frozen Sentinel Contract ID:** `CCUSCLBWT36MFQ4CR33IAERNLNYPWH7DA44SYXTIOD7S4PXP3JUE5I7J`
@@ -57,19 +62,22 @@ All 8 lifecycle transactions are confirmed on **Stellar Testnet** (`Test SDF Net
 
 ## Run, Build & Reproduce Locally
 
-### 1. Run Soroban Unit Tests (`15/15`) & Verify WASM SHA-256
+**Prerequisites:** Rust + `stellar-cli` (`wasm32v1-none`), **Node.js 20+**.
+
+### 1. Run Soroban Unit Tests (`16/16`) & Verify WASM SHA-256
 ```bash
 cargo test --locked
 stellar contract build
 shasum -a 256 target/wasm32v1-none/release/orbit_vault.wasm
+node scripts/verify-proof-sync.mjs
 ```
 
-### 2. Run the Autonomous Billing Agent (Simulation, Signed TX, or LLM Tool-Call)
+### 2. Run the Autonomous Billing Agent (Simulation, Signed TX, or Real Gemini Function Calling)
 ```bash
 cd examples && npm install
 npm run demo                                                # Zero-key live Testnet RPC simulations
-AGENT_SECRET=S... npm run demo:sign                         # Real signed Testnet agent_spend() TX
-GEMINI_API_KEY=... node billing-agent.mjs --llm             # Live Gemini prompt-injection test
+AGENT_SECRET=S... npm run demo:sign                         # Real signed Testnet agent_spend() TX (checks SUCCESS)
+GEMINI_API_KEY=... node billing-agent.mjs --llm             # Real Gemini Function Calling (`tools.functionDeclarations`)
 ```
 
 ### 3. Reproduce Full Testnet Deployment
@@ -88,7 +96,7 @@ cd web && npm install && npm run dev
 
 | Layer | Mode | Details |
 |---|---|---|
-| `OrbitVaultContract` v3 WASM | **LIVE ON-CHAIN** | Primary (`CC3G7...DYJU`) + Frozen Sentinel (`CCUSC...5I7J`), 11,988 B, 15/15 tests, ~30d TTL verified via `getLedgerEntries`. |
-| Vault State, Token Bucket & Events | **LIVE RPC / HORIZON** | Read from `soroban-testnet.stellar.org` (`simulateTransaction` + `getEvents`) with Horizon fallback and per-TX Horizon verification on `#proof`. |
-| Guardrail Simulator (`#DEMO`, `#3`, `#6`, `#8`, `#12`) | **LIVE SOROBAN SIMULATION** | Real `agent_spend()` simulations against deployed Testnet WASM v3 (including real `#3` against the Frozen Sentinel Vault). |
-| Signed Agent Execution & Freighter | **SIGNED CLI / WALLET** | Freighter connects via `@stellar/freighter-api`; real signed Testnet spends run via `examples/billing-agent.mjs --sign`. |
+| `OrbitVaultContract` v3 WASM | **LIVE ON-CHAIN** | Primary (`CC3G7...DYJU`) + Frozen Sentinel (`CCUSC...5I7J`), 11,988 B, 16/16 tests, ~30d TTL verified via `getLedgerEntries`. |
+| Vault State, Token Bucket & Events | **LIVE RPC / HORIZON** | Read from `soroban-testnet.stellar.org` (`simulateTransaction` + `getEvents`) with Horizon fallback and per-TX operation verification on `#proof`. |
+| Guardrail Simulator (`#DEMO`, `#3`, `#6`, `#8`, `#12`) | **LIVE SOROBAN SIMULATION** | Real `agent_spend()` simulations against deployed Testnet WASM v3 (no funds transferred; zero wallet required). |
+| Signed Agent Execution & Freighter | **SIGNED CLI / WALLET** | Freighter connects via `@stellar/freighter-api` for wallet address & role detection; real signed Testnet spends and Gemini Function Calling run via `examples/billing-agent.mjs`. |

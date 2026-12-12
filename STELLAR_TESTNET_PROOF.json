@@ -59,7 +59,7 @@
       "explorerUrl": "https://stellar.expert/explorer/testnet/tx/cbe1e711ecdd2bdf4dc912aa788a2c8bb1adfe8aad2c13be941e8da79a74b796"
     }
   ],
-  "verifiedOnChainRejections": [
+  "simulatedGuardrailRejections": [
     {
       "case": "VaultFrozen (live call against Frozen Sentinel Vault)",
       "error": "HostError: Error(Contract, #3)"

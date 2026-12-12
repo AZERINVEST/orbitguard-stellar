@@ -33,7 +33,7 @@ export const STELLAR_CONFIG = {
   wasmHash: 'afd086b060f6adf7aea132114f0a38bd2b77bae69bc74065e3a423a0b3d1ae53',
   wasmBytes: 11988,
   paidInvoiceMemo: 'orbitguard-v3:cloud-gpu-invoice-001',
-  paidInvoiceMemoHash: '8492e85437c6670a6bc9985a820ef4160e374833540a5256b65e0d41a24336bc',
+  paidInvoiceMemoHash: 'f7eaf07a9b9d6f35ed63e2e308cd886aeb44d837fb65ab82bf20748710310a7f',
   capturedAt: '2026-12-12T17:21:08Z',
   accounts: {
     owner: 'GB3PZNBD6APTNDNQD64JD2VMCCRKF7DGGYTG3SE4MZX7HJ6V7ACIO2XP',
@@ -186,9 +186,9 @@ export const REAL_VS_SIMULATED_MATRIX = [
       'Runs real agent_spend() simulations against deployed Testnet WASM v3 (including real #3 on the Frozen Sentinel Vault) with zero wallet required.',
   },
   {
-    component: 'Signed Agent Execution & Freighter Wallet',
+    component: 'Signed Agent Execution & Freighter Connection',
     mode: 'SIGNED CLI / WALLET',
     detail:
-      'Freighter connects via @stellar/freighter-api; real signed Testnet spends & optional LLM tool-calling run via examples/billing-agent.mjs --sign.',
+      'Freighter connects via @stellar/freighter-api to detect wallet address & role (Owner/Agent/Observer); real signed Testnet spends and Gemini Function Calling run via examples/billing-agent.mjs.',
   },
 ] as const;
