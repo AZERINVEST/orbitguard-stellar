@@ -8,6 +8,7 @@ Non-custodial **Stellar Soroban** invoice payment firewall for autonomous AI bil
 - **Live Web App:** https://azerinvest.github.io/orbitguard-stellar/
 - **1-Click `#DEMO`:** https://azerinvest.github.io/orbitguard-stellar/#DEMO
 - **Proof & Verification (`#proof`):** https://azerinvest.github.io/orbitguard-stellar/#proof
+- **Demo Video (2:30, Voiced):** https://youtu.be/mcebkvW37PM
 - **Primary Vault v3 (Testnet):** [`CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU`](https://stellar.expert/explorer/testnet/contract/CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU) ([Stellar Lab](https://lab.stellar.org/r/testnet/contract/CC3G7JC6YB3WFLPDZQLDXVPMJSMCD6Y4MY7BA2ADCOT46AFBNYCHDYJU))
 - **Frozen Sentinel Vault v3 (Testnet, `#3`):** [`CCUSCLBWT36MFQ4CR33IAERNLNYPWH7DA44SYXTIOD7S4PXP3JUE5I7J`](https://stellar.expert/explorer/testnet/contract/CCUSCLBWT36MFQ4CR33IAERNLNYPWH7DA44SYXTIOD7S4PXP3JUE5I7J)
 
